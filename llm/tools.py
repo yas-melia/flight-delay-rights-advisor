@@ -16,14 +16,14 @@ CARRIERS = {
 
 STUB_VERSION = "stub"
 
-# Nama kolom flights_clean -> nama field di kontrak POST /predict.
-PREDICT_FIELDS = {
-    "airline": "carrier",
-    "origin_airport": "origin",
-    "destination_airport": "dest",
-    "flight_date": "date",
-    "scheduled_departure": "time",
-}
+# Sama dengan nama kolom tabel flights_clean, termasuk di request POST /predict.
+FLIGHT_FIELDS = (
+    "airline",
+    "origin_airport",
+    "destination_airport",
+    "flight_date",
+    "scheduled_departure",
+)
 
 TOOLS = [
     {
@@ -121,7 +121,7 @@ def _matches(value: str, pattern: str, date_format: str) -> bool:
 
 
 def validate_flight(arguments: dict) -> dict:
-    flight = {name: str(arguments.get(name) or "").strip() for name in PREDICT_FIELDS}
+    flight = {name: str(arguments.get(name) or "").strip() for name in FLIGHT_FIELDS}
     missing = [name for name, value in flight.items() if not value]
     if missing:
         raise ToolError("MISSING_DETAILS", f"Ask the user for: {', '.join(missing)}")
@@ -151,8 +151,13 @@ def predict_delay(
     """Panggil /predict. Tanpa PREDICT_URL, kembalikan nilai stub yang ditandai jelas."""
     if not config.PREDICT_URL:
         return {"probability": 0.5, "label": 0, "model_version": STUB_VERSION}
-    values = (airline, origin_airport, destination_airport, flight_date, scheduled_departure)
-    flight = dict(zip(PREDICT_FIELDS.values(), values, strict=True))
+    flight = {
+        "airline": airline,
+        "origin_airport": origin_airport,
+        "destination_airport": destination_airport,
+        "flight_date": flight_date,
+        "scheduled_departure": scheduled_departure,
+    }
     try:
         response = httpx.post(config.PREDICT_URL, json=flight, timeout=15)
         body = response.json()

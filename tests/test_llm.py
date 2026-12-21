@@ -174,7 +174,7 @@ def test_flight_fields_match_flights_clean():
         assert f"\n {column} " in schema
 
 
-def test_predict_request_uses_contract_names(monkeypatch):
+def test_predict_request_uses_flights_clean_names(monkeypatch):
     sent = {}
 
     def post(url, json, timeout):
@@ -185,9 +185,7 @@ def test_predict_request_uses_contract_names(monkeypatch):
     monkeypatch.setattr(config, "PREDICT_URL", "http://api/predict")
     monkeypatch.setattr(tools.httpx, "post", post)
     assert tools.predict_delay(**FLIGHT)["model_version"] == "3"
-    assert sent == {
-        "carrier": "AA", "origin": "JFK", "dest": "LAX", "date": "2027-01-05", "time": "18:30",
-    }  # fmt: skip
+    assert sent == FLIGHT
 
 
 def test_unreachable_prediction_is_an_error_not_a_number(monkeypatch):

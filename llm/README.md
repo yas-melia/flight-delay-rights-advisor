@@ -50,10 +50,14 @@ chat(session_id, message)  # {answer, sources[], prediction, tool_trace[]}
 sitasi `[1]` di jawaban. Riwayat sesi disimpan di memori proses, jadi jalankan API dengan
 satu worker.
 
-Parameter `predict_delay` memakai nama kolom `flights_clean`: `airline`, `origin_airport`,
-`destination_airport`, `flight_date`, `scheduled_departure`. Saat memanggil `POST PREDICT_URL`,
-namanya diterjemahkan ke kontrak `/predict` lewat `PREDICT_FIELDS` di `tools.py`. Selama
-`PREDICT_URL` kosong, hasilnya stub tetap dengan `model_version: "stub"`, bukan prediksi.
+Parameter `predict_delay` dan request ke `POST PREDICT_URL` memakai nama kolom `flights_clean`:
+
+```json
+{"airline": "AA", "origin_airport": "JFK", "destination_airport": "LAX",
+ "flight_date": "2027-01-05", "scheduled_departure": "18:30"}
+```
+
+Selama `PREDICT_URL` kosong, hasilnya stub tetap dengan `model_version: "stub"`, bukan prediksi.
 
 ## Pengaman
 
