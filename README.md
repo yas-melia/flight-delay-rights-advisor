@@ -94,3 +94,27 @@ Jangan unggah .env, data, model, Learn-Journey atau laporan lokal.
 
 CI menguji dua kali load fixture kecil dalam database pipeline_test.
 Verifikasi dataset penuh dengan perintah di atas sebelum demo.
+
+## Ekspor untuk anggota tim tanpa Docker
+
+Setelah pipeline sukses, jalankan dari PowerShell di root repo:
+
+```powershell
+Get-Content -Raw pipeline/export_clean.py | docker compose run --rm --no-deps -T pipeline python -
+```
+
+Kirim reports/flights_clean.csv.gz dan reports/manifest.json melalui folder
+privat tim jika diizinkan oleh ketentuan dataset. Jangan kirim .env.
+Di Python, buka langsung file terkompresi dalam batch agar hemat memori:
+
+```python
+import pandas as pd
+
+for batch in pd.read_csv("flights_clean.csv.gz", chunksize=100_000,
+                         parse_dates=["flight_date"]):
+    train = batch[batch.month < 12]
+    test = batch[batch.month == 12]
+    # Kumpulkan atau proses tiap bagian sesuai kebutuhan model.
+```
+
+Urutan baris tidak dijamin. Gunakan flight_date untuk pemisahan waktu.
