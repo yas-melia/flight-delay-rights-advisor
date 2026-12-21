@@ -28,6 +28,17 @@ docker compose run --rm pipeline
 docker compose exec postgres psql -U postgres -d gatewise -c "SELECT count(*) FROM flights_clean"
 ```
 
+## Chat LLM dan RAG
+
+`docker compose up` juga menyalakan Qdrant dan mengindeks aturan US DOT serta EU 261/2004. Isi
+`OPENROUTER_API_KEY` di `.env`, lalu mulai percakapan di terminal:
+
+```powershell
+docker compose run --rm chat
+```
+
+Detailnya ada di [llm/README.md](llm/README.md).
+
 ## Data untuk training
 
 Gunakan Januari sampai November 2015 untuk training dan Desember untuk test.
