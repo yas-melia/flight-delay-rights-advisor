@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gatewise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d gatewise"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  pipeline:
+    build: ./pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGDATABASE: gatewise
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Isi .env}
+      APP_PASSWORD: ${APP_PASSWORD:?Isi .env}
+      START_MONTH: ${START_MONTH:-2015-01}
+      END_MONTH: ${END_MONTH:-2015-12}
+    volumes:
+      - ${RAW_DIR:-./data}:/work/data
+      - ./reports:/work/reports
+volumes:
+  pgdata:
