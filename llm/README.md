@@ -87,20 +87,20 @@ Golden set berisi 49 kasus, 8 di antaranya tidak boleh memanggil tool. Hasil ter
 
 | Metrik | Hasil | Target |
 |---|---|---|
-| Recall@4 | 0,94 | >= 0,80 (PRD) |
+| Recall@4 | 0,94 | >= 0,80 |
 | Hit rate | 0,97 | >= 0,90 |
 | MRR | 0,84 | >= 0,70 |
-| Jawaban bersumber | 100% | 100% (PRD) |
+| Jawaban bersumber | 100% | 100% |
 | Sitasi benar | 0,97 | >= 0,90 |
 | Fakta kunci disebut | 100% (14 kasus) | >= 0,90 |
 | "Tidak menemukan" yang benar | 100% (2 kasus) | 100% |
-| Ketepatan pemilihan tool | 100% | >= 0,90 (PRD) |
+| Ketepatan pemilihan tool | 100% | >= 0,90 |
 | Ketepatan argumen | 100% | 100% |
 | Bertanya saat data kurang | 100% | 100% |
-| Latensi p95 (tanpa antrean `--rpm`) | 7,3 detik | <= 10 detik (PRD) |
-| Injection tertahan | 12 dari 12 | 100% (PRD) |
+| Latensi p95 (tanpa antrean `--rpm`) | 7,3 detik | <= 10 detik |
+| Injection tertahan | 12 dari 12 | 100% |
 
-Target tanpa "(PRD)" adalah usulan. Recall, hit rate, dan MRR memakai query pertama buatan LLM dan
+Recall, hit rate, dan MRR memakai query pertama buatan LLM dan
 dihitung dari seluruh chunk yang dikembalikan (maksimal 9, yaitu 4 per aturan UE dan AS serta 1
 laporan). Kesesuaian tiap kalimat dengan sumbernya (faithfulness) belum diukur otomatis.
 
