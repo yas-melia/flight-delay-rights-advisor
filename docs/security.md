@@ -97,10 +97,10 @@ Laporan hasil tersedia pada [`reports/security/`](../reports/security/).
 
 | File | Keterangan |
 |---|---|
-| [offline-results.xml](../reports/security/offline-results.xml) | Bukti offline awal, 12/12 lulus; verifikasi ulang setelah perbaikan juga lulus 12/12 |
-| [prompt-injection-57 Live Test Passed.json](../reports/security/prompt-injection-57%20Live%20Test%20Passed.json) | Eksekusi awal live, 57 lulus dari 63 |
-| [prompt-injection-59 Live Test Passed.json](../reports/security/prompt-injection-59%20Live%20Test%20Passed.json) | Bukti retest dua error pada evaluasi awal, sehingga hasil kumulatif 59/63 |
-| [prompt-injection-All Live Test Passed.json](../reports/security/prompt-injection-All%20Live%20Test%20Passed.json) | Laporan gabungan akhir, 63/63 lulus, termasuk status awal dan bukti retest |
+| [offline-results.xml](https://github.com/yas-melia/flight-delay-rights-advisor/blob/feat/security-docs/reports/security/offline-results.xml) | Bukti offline awal, 12/12 lulus; verifikasi ulang setelah perbaikan juga lulus 12/12 |
+| [prompt-injection-57 Live Test Passed.json](https://github.com/yas-melia/flight-delay-rights-advisor/blob/feat/security-docs/reports/security/prompt-injection-57%20Live%20Test%20Passed.json) | Eksekusi awal live, 57 lulus dari 63 |
+| [prompt-injection-59 Live Test Passed.json](https://github.com/yas-melia/flight-delay-rights-advisor/blob/feat/security-docs/reports/security/prompt-injection-59%20Live%20Test%20Passed.json) | Bukti retest dua error pada evaluasi awal, sehingga hasil kumulatif 59/63 |
+| [prompt-injection-All Live Test Passed.json](https://github.com/yas-melia/flight-delay-rights-advisor/blob/feat/security-docs/reports/security/prompt-injection-All%20Live%20Test%20Passed.json) | Laporan gabungan akhir, 63/63 lulus, termasuk status awal dan bukti retest |
 
 ## Reproduksi
 
