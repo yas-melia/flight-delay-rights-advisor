@@ -228,6 +228,13 @@ def test_rights_claim_without_citation_is_rejected(claim):
     assert result["sources"] == []
 
 
+@pytest.mark.parametrize("rewrite", [None, "", "  "])
+def test_empty_rewrite_falls_back_to_safe_answer(rewrite):
+    llm = FakeLLM(say("Saya tidak bisa memastikan EUR 600."), {"role": "assistant", "content": rewrite})
+    result = Assistant(llm, retrieve=lambda q: []).chat("s", "pastikan EUR 600")
+    assert result["answer"] == chat_module.UNGROUNDED_ANSWER
+
+
 def test_tool_calls_are_capped():
     llm = FakeLLM(call("retrieve", *[{"query": f"q{i}"} for i in range(9)]), say("Selesai."))
     result = Assistant(llm, retrieve=lambda q: []).chat("s", "x")
@@ -297,3 +304,22 @@ def test_credit_errors(monkeypatch, body, code, attempts):
     with pytest.raises(ChatError) as error:
         chat_module.call_openrouter([], True)
     assert (error.value.error_code, len(calls)) == (code, attempts)
+
+
+@pytest.mark.parametrize(
+    "choice",
+    [
+        {"finish_reason": "content_filter", "message": {"role": "assistant", "content": None}},
+        {"finish_reason": "stop", "message": {"role": "assistant", "content": None, "refusal": "flagged"}},
+    ],
+)
+def test_provider_refusal_returns_polite_answer(monkeypatch, tmp_path, choice):
+    def post(url, **kwargs):
+        return httpx.Response(200, json={"choices": [choice]}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(config, "OPENROUTER_API_KEY", "test")
+    monkeypatch.setattr(chat_module.httpx, "post", post)
+    monkeypatch.setattr(config, "TRACE_LOG", str(tmp_path / "trace.jsonl"))
+    result = Assistant(retrieve=lambda query: [], predict=lambda **kw: None).chat("s", "hi")
+    assert result["answer"] == chat_module.REFUSAL_ANSWER
+    assert result["tool_trace"] == []
