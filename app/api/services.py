@@ -266,7 +266,19 @@ def run_chat(session_id: str, message: str) -> ChatResponse:
                 500, "CHAT_INTERNAL_ERROR", "Terjadi kesalahan saat memproses chat"
             ) from exc
 
-    # Fallback mode standalone (ketika branch feat/agent-rag belum digabung ke workspace ini)
+    # Mode standalone dengan OPENROUTER_API_KEY aktif (sebelum modul llm/ digabung)
+    if config.OPENROUTER_API_KEY:
+        from .standalone_llm import run_standalone_openrouter_chat
+
+        try:
+            return run_standalone_openrouter_chat(session_id, message, run_prediction)
+        except httpx.HTTPError as exc:
+            log.warning("OpenRouter API gagal: %s", exc)
+            raise APIError(
+                502, "LLM_UPSTREAM_ERROR", "Gagal menghubungi OpenRouter LLM"
+            ) from exc
+
+    # Fallback mode offline (ketika modul llm dan OPENROUTER_API_KEY belum terpasang)
     return _standalone_chat_fallback(message)
 
 
@@ -438,6 +450,10 @@ def check_dependencies() -> dict[str, ServiceCheck]:
         checks["llm"] = ServiceCheck(status="ok", detail=config.OPENROUTER_MODEL)
     elif llm_installed:
         checks["llm"] = ServiceCheck(status="degraded", detail="OPENROUTER_API_KEY belum diisi")
+    elif config.OPENROUTER_API_KEY:
+        checks["llm"] = ServiceCheck(
+            status="ok", detail=f"standalone-openrouter ({config.OPENROUTER_MODEL})"
+        )
     else:
         checks["llm"] = ServiceCheck(status="standalone", detail="Modul llm belum terpasang")
 
