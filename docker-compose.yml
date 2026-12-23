@@ -27,5 +27,41 @@ services:
     volumes:
       - ${RAW_DIR:-./data}:/work/data
       - ./reports:/work/reports
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    ports: ["127.0.0.1:6333:6333"]
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  rag-ingest:
+    build: ./llm
+    image: gatewise-llm
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      QDRANT_URL: http://qdrant:6333
+  chat:
+    image: gatewise-llm
+    profiles: ["cli"]
+    command: ["python", "-m", "llm.cli"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      rag-ingest:
+        condition: service_completed_successfully
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      PREDICT_URL: ${PREDICT_URL:-}
+    volumes:
+      - ./llm/logs:/app/logs
+      - ./llm/eval/results:/app/llm/eval/results
 volumes:
   pgdata:
+  qdrant_data:
