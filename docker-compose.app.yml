@@ -15,8 +15,8 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost}
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
       RATE_LIMIT_CHAT_PER_MINUTE: ${RATE_LIMIT_CHAT_PER_MINUTE:-10}
-      MODEL_SERVICE_URL: ${MODEL_SERVICE_URL:-}
-      QDRANT_URL: ${QDRANT_URL:-}
+      MODEL_SERVICE_URL: ""
+      QDRANT_URL: ""
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-5.5}
     ports:

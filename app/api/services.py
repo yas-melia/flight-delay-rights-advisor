@@ -402,7 +402,7 @@ def check_dependencies() -> dict[str, ServiceCheck]:
     # 1. Model service
     if config.MODEL_SERVICE_URL:
         try:
-            resp = httpx.get(f"{config.MODEL_SERVICE_URL}/health", timeout=3.0)
+            resp = httpx.get(f"{config.MODEL_SERVICE_URL}/health", timeout=1.0)
             ok = resp.status_code == 200
             checks["model"] = ServiceCheck(
                 status="ok" if ok else "degraded",
@@ -416,7 +416,7 @@ def check_dependencies() -> dict[str, ServiceCheck]:
     # 2. Qdrant
     if config.QDRANT_URL:
         try:
-            resp = httpx.get(f"{config.QDRANT_URL}/readyz", timeout=3.0)
+            resp = httpx.get(f"{config.QDRANT_URL}/readyz", timeout=1.0)
             checks["qdrant"] = ServiceCheck(
                 status="ok" if resp.status_code == 200 else "degraded",
                 detail=f"HTTP {resp.status_code}",
