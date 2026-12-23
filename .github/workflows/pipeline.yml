@@ -1,0 +1,29 @@
+name: Pipeline
+on: [push, pull_request]
+jobs:
+  pipeline-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: pipeline_test
+          POSTGRES_PASSWORD: test_only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 15
+    env:
+      PGHOST: localhost
+      PGDATABASE: pipeline_test
+      PGUSER: postgres
+      PGPASSWORD: test_only
+      APP_PASSWORD: reader_test
+      POSTGRES_PASSWORD: test_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r pipeline/requirements.txt ruff
+      - run: ruff check --select F pipeline tests/test_pipeline.py
+      - run: docker compose config -q
+      - run: python -m unittest discover -s tests -p test_pipeline.py
