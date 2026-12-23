@@ -67,3 +67,34 @@ Caddy akan otomatis menerbitkan & memperbarui sertifikat TLS Let's Encrypt untuk
 ```bash
 curl -fsS https://gatewise.domainanda.com/health
 ```
+
+---
+
+## 4. Deploy Gratis 24/7 via Render + Vercel + Cloudflare (`gatewise.spatialbase.id`)
+
+Alternatif tanpa VPS yang tetap auto-deploy dari GitHub dan memenuhi seluruh kriteria URL publik (`HTTPS`, `/health`, secret di platform):
+
+### A. Backend API di Render
+1. Buka [dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint** (atau **Web Service**).
+2. Hubungkan repo GitHub `flight-delay-rights-advisor` (pilih branch `main` atau `feat/app-deploy`).
+3. Render otomatis membaca `render.yaml` (`deploy/api.Dockerfile`, healthcheck `/health`).
+4. Isi Environment Variable rahasia di dashboard Render (mis. `OPENROUTER_API_KEY`, dan nanti `QDRANT_URL` bila pakai Qdrant Cloud).
+5. Catat URL backend yang dihasilkan, mis. `https://gatewise-api.onrender.com`.
+
+### B. Frontend Next.js di Vercel
+1. Buka [vercel.com/new](https://vercel.com/new) → import repo GitHub `flight-delay-rights-advisor`.
+2. Set **Root Directory** ke `app/ui`.
+3. Tambahkan Environment Variables di Vercel:
+   - `NEXT_PUBLIC_API_URL` = `/api`
+   - `BACKEND_URL` = `https://gatewise-api.onrender.com` *(URL Render Anda)*
+4. Klik **Deploy**.
+
+### C. Hubungkan Domain `gatewise.spatialbase.id` di Cloudflare
+1. Di Vercel project → **Settings → Domains** → tambahkan `gatewise.spatialbase.id`.
+2. Di **Cloudflare Dashboard (`spatialbase.id` → DNS → Records)**, tambahkan record yang diminta Vercel:
+   - **Type:** `CNAME` | **Name:** `gatewise` | **Target:** `cname.vercel-dns.com` | **Proxy status:** `DNS only` (awan abu-abu) agar SSL Vercel terbit otomatis.
+3. Verifikasi live:
+   - UI: `https://gatewise.spatialbase.id`
+   - Healthcheck: `https://gatewise.spatialbase.id/health`
+
+> **Tips Render Free Tier:** Agar service tidak *sleep* saat penilaian, tambahkan monitor HTTP gratis (mis. UptimeRobot) ke `https://gatewise.spatialbase.id/health` setiap 5 menit.
