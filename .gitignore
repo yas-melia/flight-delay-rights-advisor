@@ -1,14 +1,35 @@
-.env*
+# Environment & secrets
+.env
+.env.*
 !.env.example
+*.pem
+*.key
+*.secret
+*.p12
+*.pfx
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+app/ui/node_modules/
+app/ui/.next/
+app/ui/out/
+*.tsbuildinfo
+
+# Data, models, logs, private transcripts
 data/
 reports/
-Learn-Journey/
-models/
-mlruns/
-*.pkl
-*.joblib
-*.onnx
-__pycache__/
-.venv/
-*.pdf
+*.csv
+*.csv.gz
 *.zip
+*.log
+Learn-Journey/
+!tests/reports/
+!tests/reports/*
