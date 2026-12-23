@@ -1,157 +1,134 @@
-<mxfile host="app.diagrams.net" modified="2026-12-23T09:30:00.000Z" agent="Gatewise" version="24.7.17" type="device">
-  <diagram id="runtime-deploy" name="1. Runtime &amp; Deployment Architecture">
-    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="820" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-12-23T12:25:00.000Z" agent="Gatewise" version="24.7.17" type="device">
+  <diagram id="live-vercel" name="1. Live Public Deploy (Vercel + Cloudflare)">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <!-- Title -->
-        <mxCell id="title1" value="Gatewise: Flight Delay Passenger Rights Advisor — Runtime &amp; Deployment Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
-          <mxGeometry x="30" y="20" width="900" height="36" as="geometry" />
+        <mxCell id="title1" value="Gatewise — Live Public Deployment Saat Ini (Vercel + Cloudflare, 24/7 HTTPS)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="980" height="36" as="geometry" />
         </mxCell>
 
         <!-- Group: Public Edge -->
-        <mxCell id="grp_edge" value="Public Access &amp; Edge (HTTPS)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontStyle=1;fontColor=#1e3a8a;startSize=28;" vertex="1" parent="1">
-          <mxGeometry x="30" y="80" width="260" height="310" as="geometry" />
+        <mxCell id="grp_edge" value="Public Edge &amp; DNS" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontStyle=1;fontColor=#1e3a8a;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="250" height="260" as="geometry" />
         </mxCell>
         <mxCell id="user" value="Traveler (Browser / Mobile)&#xa;https://gatewise.spatialbase.id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontStyle=1;fontSize=12;" vertex="1" parent="grp_edge">
-          <mxGeometry x="25" y="48" width="210" height="62" as="geometry" />
+          <mxGeometry x="20" y="50" width="210" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="cloudflare" value="Cloudflare DNS&#xa;CNAME gatewise.spatialbase.id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;fontStyle=1;fontSize=12;" vertex="1" parent="grp_edge">
-          <mxGeometry x="25" y="135" width="210" height="58" as="geometry" />
-        </mxCell>
-        <mxCell id="proxy" value="Caddy HTTPS (VM)&#xa;or Vercel Edge Rewrites&#xa;(/ → UI, /api/* &amp; /health → API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontStyle=1;fontSize=11;" vertex="1" parent="grp_edge">
-          <mxGeometry x="25" y="220" width="210" height="68" as="geometry" />
+        <mxCell id="cloudflare" value="Cloudflare DNS&#xa;CNAME gatewise.spatialbase.id&#xa;→ Vercel Edge (SSL Auto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;fontStyle=1;fontSize=11;" vertex="1" parent="grp_edge">
+          <mxGeometry x="20" y="150" width="210" height="75" as="geometry" />
         </mxCell>
 
-        <!-- Group: App Layer -->
-        <mxCell id="grp_app" value="Application Layer (feat/app-deploy)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontColor=#713f12;startSize=28;" vertex="1" parent="1">
-          <mxGeometry x="340" y="80" width="320" height="310" as="geometry" />
+        <!-- Group: Vercel Cloud -->
+        <mxCell id="grp_vercel" value="Vercel Cloud (Hobby Free — 24/7 Serverless)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontColor=#713f12;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="330" y="80" width="600" height="260" as="geometry" />
         </mxCell>
-        <mxCell id="ui" value="Gatewise Next.js UI (:3000)&#xa;• Departure Board + Delay Risk&#xa;• Quick Delay Predictor Form&#xa;• Chat UI + Clickable Sources [1]&#xa;• Tool Trace &amp; UI States" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_app">
-          <mxGeometry x="25" y="45" width="270" height="105" as="geometry" />
+        <mxCell id="vui" value="gatewise-ui (Next.js App Router)&#xa;• Departure Board + Delay Risk&#xa;• Quick Predictor Form&#xa;• Chat UI + Clickable Sources [1]&#xa;• Rewrites: /health &amp; /api/* → API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_vercel">
+          <mxGeometry x="25" y="55" width="255" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="api" value="FastAPI Gateway (:8000)&#xa;• GET /health · GET /departures&#xa;• POST /predict · POST /chat&#xa;• Pydantic Validation &amp; {error_code, message}&#xa;• Sliding-Window Rate Limiter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_app">
-          <mxGeometry x="25" y="175" width="270" height="115" as="geometry" />
-        </mxCell>
-
-        <!-- Group: AI & ML Runtime -->
-        <mxCell id="grp_ai" value="LLM Tool Calling, RAG &amp; ML Serving" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;fontColor=#4c1d95;startSize=28;" vertex="1" parent="1">
-          <mxGeometry x="710" y="80" width="640" height="310" as="geometry" />
-        </mxCell>
-        <mxCell id="llm" value="OpenRouter LLM&#xa;(Native Tool Calling)&#xa;Decides: retrieve / predict_delay / direct" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontStyle=1;fontSize=11;" vertex="1" parent="grp_ai">
-          <mxGeometry x="25" y="120" width="220" height="78" as="geometry" />
-        </mxCell>
-        <mxCell id="qdrant" value="Qdrant Vector Store (:6333)&#xa;FastEmbed 384-d Embeddings&#xa;US DOT + EU 261/2004 Chunks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6d28d9;fontSize=11;" vertex="1" parent="grp_ai">
-          <mxGeometry x="345" y="42" width="265" height="72" as="geometry" />
-        </mxCell>
-        <mxCell id="mlapi" value="ML Serving (ml-api) + MLflow (:5000)&#xa;Model Registry: flight-delay@champion&#xa;Target: DepDel15 (Delay &gt;= 15 min)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="grp_ai">
-          <mxGeometry x="345" y="132" width="265" height="72" as="geometry" />
-        </mxCell>
-        <mxCell id="pg" value="PostgreSQL (:5432)&#xa;Table: flights_clean (read-only role)&#xa;Route Distance &amp; Departure Lookup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=11;" vertex="1" parent="grp_ai">
-          <mxGeometry x="345" y="222" width="265" height="68" as="geometry" />
+        <mxCell id="vapi" value="gatewise-api (FastAPI Serverless)&#xa;• GET /health · GET /departures&#xa;• POST /predict · POST /chat&#xa;• Pydantic + {error_code, message}&#xa;• Sliding-Window Rate Limiter&#xa;• Secret: OPENROUTER_API_KEY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_vercel">
+          <mxGeometry x="320" y="55" width="255" height="150" as="geometry" />
         </mxCell>
 
-        <!-- Group: CI/CD & Security -->
-        <mxCell id="grp_ci" value="CI/CD, Security &amp; Clean Clone Verification" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontStyle=1;fontColor=#334155;startSize=28;" vertex="1" parent="1">
-          <mxGeometry x="30" y="430" width="1320" height="145" as="geometry" />
+        <!-- Group: Runtime Tools on Vercel -->
+        <mxCell id="grp_tools" value="Tool Calling Runtime (Mode Standalone Vercel)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;fontColor=#4c1d95;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="980" y="80" width="370" height="260" as="geometry" />
         </mxCell>
-        <mxCell id="gh" value="GitHub Repo&#xa;main + feature branches&#xa;(.env ignored, .aiexclude)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;fontSize=11;" vertex="1" parent="grp_ci">
-          <mxGeometry x="30" y="48" width="220" height="72" as="geometry" />
+        <mxCell id="llm" value="OpenRouter LLM (LIVE)&#xa;anthropic/claude-sonnet-5.5&#xa;Native Tool Calling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontStyle=1;fontSize=11;" vertex="1" parent="grp_tools">
+          <mxGeometry x="25" y="45" width="320" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="ci" value="GitHub Actions CI&#xa;• ruff lint + pytest (API &amp; Injection)&#xa;• Next.js tsc + production build&#xa;• docker compose config -q" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_ci">
-          <mxGeometry x="320" y="44" width="280" height="80" as="geometry" />
+        <mxCell id="corp" value="tool: retrieve → Korpus Ringkas In-Memory&#xa;EU 261/2004 + US DOT (Sitasi [1] + URL Resmi)&#xa;*(Qdrant 173 chunk aktif di Docker Compose)*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontSize=10;" vertex="1" parent="grp_tools">
+          <mxGeometry x="25" y="118" width="320" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="compose" value="Docker Compose (Clean Clone)&#xa;postgres → pipeline → mlflow → trainer → ml-api&#xa;qdrant → doc-ingest → api → ui → caddy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="grp_ci">
-          <mxGeometry x="670" y="44" width="320" height="80" as="geometry" />
+        <mxCell id="stub" value="tool: predict_delay → Stub Predictor&#xa;model_version: &quot;stub&quot; (Simulasi)&#xa;*(MLflow @champion + Postgres aktif di Docker Compose)*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#e11d48;fontSize=10;" vertex="1" parent="grp_tools">
+          <mxGeometry x="25" y="188" width="320" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="live" value="24/7 Cloud Hosting&#xa;Vercel (UI + FastAPI)&#xa;https://gatewise.spatialbase.id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontStyle=1;fontSize=11;" vertex="1" parent="grp_ci">
-          <mxGeometry x="1055" y="48" width="235" height="72" as="geometry" />
+
+        <!-- Group: Limitations & Roadmap -->
+        <mxCell id="grp_note" value="Catatan Limitasi Vercel &amp; Rencana Migrasi M3 (24–26 Des)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontStyle=1;fontColor=#334155;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="30" y="380" width="1320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="1. Belum Terhubung di Vercel:&#xa;PostgreSQL (flights_clean), Qdrant (173 chunk), dan MLflow (@champion) tidak dijalankan di serverless free tier." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#e11d48;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_note">
+          <mxGeometry x="25" y="42" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="2. Sudah Lulus Clean Clone (Branch main):&#xa;Seluruh stack penuh (10 service Docker Compose) sudah terintegrasi di main dan teruji clean clone." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_note">
+          <mxGeometry x="455" y="42" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" value="3. Target Revisi M3 (AWS EC2 + Caddy):&#xa;Training awal di EC2 (RAM >= 4 GB / filter bulan), lalu alihkan DNS gatewise.spatialbase.id → A Record EC2." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="grp_note">
+          <mxGeometry x="885" y="42" width="410" height="60" as="geometry" />
         </mxCell>
 
         <!-- Edges -->
         <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=2;" edge="1" parent="grp_edge" source="user" target="cloudflare">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=2;" edge="1" parent="grp_edge" source="cloudflare" target="proxy">
+        <mxCell id="e2" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="cloudflare" target="vui">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="HTTPS /" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="proxy" target="ui">
+        <mxCell id="e3" value="/health &amp; /api/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d97706;strokeWidth=2;fontSize=10;" edge="1" parent="grp_vercel" source="vui" target="vapi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="/api/* &amp; /health" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="proxy" target="api">
+        <mxCell id="e4" value="POST /chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="vapi" target="llm">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="fetch /api/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d97706;strokeWidth=1.5;fontSize=10;" edge="1" parent="grp_app" source="ui" target="api">
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;" edge="1" parent="grp_tools" source="llm" target="corp">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="POST /chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="api" target="llm">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e7" value="tool: retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=10;" edge="1" parent="grp_ai" source="llm" target="qdrant">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e8" value="tool: predict_delay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284c7;strokeWidth=1.5;fontSize=10;" edge="1" parent="grp_ai" source="llm" target="mlapi">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e9" value="POST /predict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284c7;strokeWidth=1.5;dashed=1;fontSize=10;" edge="1" parent="1" source="api" target="mlapi">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e10" value="SQL SELECT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0f766e;strokeWidth=1.5;dashed=1;fontSize=10;" edge="1" parent="1" source="api" target="pg">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="grp_ci" source="gh" target="ci">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;" edge="1" parent="grp_ci" source="ci" target="compose">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;" edge="1" parent="grp_ci" source="compose" target="live">
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#e11d48;strokeWidth=1.5;dashed=1;" edge="1" parent="grp_tools" source="llm" target="stub">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
 
-  <diagram id="data-training-rag" name="2. Data Pipeline, ML Training &amp; RAG Ingest">
-    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="620" math="0" shadow="0">
+  <diagram id="full-compose" name="2. Full Stack Docker Compose (main / Target EC2)">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="660" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <mxCell id="t2" value="Gatewise — Startup Data Pipeline, MLflow Training &amp; RAG Ingestion Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
-          <mxGeometry x="30" y="20" width="900" height="36" as="geometry" />
+        <mxCell id="t2" value="Gatewise — Full Stack Docker Compose (Clean Clone di main &amp; Target VM Cloud / EC2)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="980" height="36" as="geometry" />
         </mxCell>
 
-        <!-- Row 1: ML Pipeline -->
-        <mxCell id="kaggle" value="Kaggle US DOT 2015&#xa;(flights, airports, airlines CSV)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="100" width="220" height="75" as="geometry" />
+        <!-- Row 1: Data & ML Pipeline -->
+        <mxCell id="kaggle" value="Kaggle US DOT 2015&#xa;(5,81 jt baris CSV)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="190" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="pipe" value="Pipeline Service (Yasmin)&#xa;Clean, IATA Join, Drop Leakage&#xa;Pandera Validation + Idempotent Load" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="320" y="100" width="240" height="75" as="geometry" />
+        <mxCell id="pipe" value="pipeline (Yasmin)&#xa;Clean + Pandera&#xa;5.231.130 baris valid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="90" width="195" height="70" as="geometry" />
         </mxCell>
         <mxCell id="pg2" value="PostgreSQL&#xa;flights_clean&#xa;+ gatewise_reader (RO)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ecfdf5;strokeColor=#0f766e;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="620" y="92" width="165" height="90" as="geometry" />
+          <mxGeometry x="530" y="82" width="170" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="train" value="Trainer Service (Nurmanaman)&#xa;Time Split (Dec 2015 Test)&#xa;LR · RF · HistGB + Optuna (PR-AUC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="845" y="100" width="235" height="75" as="geometry" />
+        <mxCell id="train" value="trainer (Nurmanaman)&#xa;Time Split + Optuna&#xa;LR · RF · HistGB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="90" width="195" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="mlflow" value="MLflow Registry&#xa;flight-delay@champion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="100" width="200" height="75" as="geometry" />
+        <mxCell id="mlflow" value="mlflow + ml-api&#xa;flight-delay@champion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="90" width="190" height="70" as="geometry" />
         </mxCell>
 
         <!-- Row 2: RAG Pipeline -->
-        <mxCell id="pdfs" value="Official PDFs (Snapshot)&#xa;EU 261/2004 + US DOT Rules&#xa;(Refunds, Bumping, Dashboard, OIG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="40" y="270" width="220" height="80" as="geometry" />
+        <mxCell id="pdfs" value="PDF Resmi (Snapshot)&#xa;EU 261 + US DOT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="190" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="ingest" value="Doc-Ingest Service (Bintang)&#xa;Section/Heading Chunking&#xa;Metadata (title, section, URL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="320" y="270" width="240" height="80" as="geometry" />
+        <mxCell id="ingest" value="doc-ingest (Bintang)&#xa;Chunking + FastEmbed&#xa;(384 dimensi)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="230" width="195" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="embed" value="FastEmbed (Local)&#xa;BAAI/bge-small-en-v1.5&#xa;384-dim Vectors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#9333ea;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="620" y="270" width="165" height="80" as="geometry" />
+        <mxCell id="qdrant2" value="Qdrant Vector DB&#xa;173 Chunks&#xa;Top-k = 4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f5f3ff;strokeColor=#6d28d9;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="530" y="222" width="170" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="qdrant2" value="Qdrant Vector DB&#xa;Indexed Corpus&#xa;Top-k = 4 Retrieval" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f5f3ff;strokeColor=#6d28d9;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="860" y="265" width="190" height="90" as="geometry" />
+
+        <!-- Row 3: App Serving -->
+        <mxCell id="api2" value="api (FastAPI :8000)&#xa;/health · /predict · /chat&#xa;+ Rate Limiter + OpenRouter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="230" width="215" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ui2" value="ui (Next.js :3000)&#xa;Departure Board + Chat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="230" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="caddy2" value="Caddy (HTTPS)&#xa;:80 / :443&#xa;gatewise.spatialbase.id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="230" width="145" height="75" as="geometry" />
         </mxCell>
 
         <!-- Edges -->
@@ -170,10 +147,19 @@
         <mxCell id="d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;" edge="1" parent="1" source="pdfs" target="ingest">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="d6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;" edge="1" parent="1" source="ingest" target="embed">
+        <mxCell id="d6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;" edge="1" parent="1" source="ingest" target="qdrant2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="d7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6d28d9;strokeWidth=2;" edge="1" parent="1" source="embed" target="qdrant2">
+        <mxCell id="d7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6d28d9;strokeWidth=2;" edge="1" parent="1" source="qdrant2" target="api2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284c7;strokeWidth=2;" edge="1" parent="1" source="mlflow" target="api2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ca8a04;strokeWidth=2;" edge="1" parent="1" source="api2" target="ui2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="ui2" target="caddy2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
