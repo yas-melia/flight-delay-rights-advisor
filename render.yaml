@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: gatewise-api
+    runtime: docker
+    dockerfilePath: ./deploy/api.Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://gatewise.spatialbase.id
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: RATE_LIMIT_CHAT_PER_MINUTE
+        value: "10"
+      - key: OPENROUTER_MODEL
+        value: anthropic/claude-sonnet-5.5
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: MODEL_SERVICE_URL
+        sync: false
