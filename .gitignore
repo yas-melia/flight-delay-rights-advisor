@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+security-integration/
+.venv/
+.venv-*/
+__pycache__/
+.pytest_cache/
+*.pyc
