@@ -1,0 +1,68 @@
+name: CI - App & Deploy
+
+on:
+  push:
+    branches: [main, feat/app-deploy]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-lint-test:
+    name: API Lint & Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Install API dependencies
+        run: uv pip install --system "./app/api[dev]"
+
+      - name: Lint with ruff
+        run: ruff check app/api tests/test_app.py
+
+      - name: Run pytest
+        run: python -m pytest -v tests/test_app.py
+
+  ui-typecheck-build:
+    name: UI Typecheck & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/ui
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        env:
+          NEXT_PUBLIC_API_URL: /api
+        run: npm run build
+
+  compose-validate:
+    name: Docker Compose Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        env:
+          POSTGRES_PASSWORD: ci_dummy_password
+          APP_PASSWORD: ci_dummy_app_password
+        run: docker compose config -q
+
+      - name: Validate docker-compose.app.yml
+        run: docker compose -f docker-compose.app.yml config -q

@@ -1,0 +1,21 @@
+# Exclude secrets, credentials, and private files from AI indexing
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*.p12
+*.pfx
+secrets/
+Learn-Journey/
+data/
+reports/
+*.csv
+*.csv.gz
+*.zip
+*.log
+node_modules/
+app/ui/.next/
+.venv/
+__pycache__/

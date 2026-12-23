@@ -1,0 +1,25 @@
+{$DOMAIN:localhost} {
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Healthcheck langsung di root /health (sesuai kriteria penerimaan)
+    handle /health {
+        reverse_proxy api:8000
+    }
+
+    # Proxy semua request /api/* ke FastAPI (strip prefix /api)
+    handle_path /api/* {
+        reverse_proxy api:8000
+    }
+
+    # Frontend Next.js (Gatewise Departure Board + Chat UI)
+    handle {
+        reverse_proxy ui:3000
+    }
+}
