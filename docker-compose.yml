@@ -1,0 +1,254 @@
+# ==============================================================================
+# Gatewise: Flight Delay Passenger Rights Advisor
+# Orkestrasi penuh seluruh service dari clean clone:
+#   postgres -> pipeline -> mlflow -> trainer -> ml-api
+#   qdrant   -> doc-ingest
+#   api (FastAPI) -> ui (Next.js) -> caddy (HTTPS otomatis)
+# ==============================================================================
+name: gatewise-integration
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gatewise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d gatewise"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    ports: ["127.0.0.1:${QDRANT_HOST_PORT:-6334}:6333"]
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  pipeline:
+    build: ./pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGDATABASE: gatewise
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}
+      APP_PASSWORD: ${APP_PASSWORD:?Isi APP_PASSWORD di .env}
+      START_MONTH: ${START_MONTH:-2015-01}
+      END_MONTH: ${END_MONTH:-2015-12}
+    volumes:
+      - ./pipeline/data:/work/data
+      - ./pipeline/reports:/work/reports
+
+  doc-ingest:
+    build: ./llm
+    image: gatewise-integration-llm
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      QDRANT_URL: http://qdrant:6333
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    restart: unless-stopped
+    entrypoint: ["mlflow"]
+    command:
+      - "server"
+      - "--host=0.0.0.0"
+      - "--port=5000"
+      - "--backend-store-uri=sqlite:////mlflow/db/mlflow.db"
+      - "--default-artifact-root=mlflow-artifacts:/"
+      - "--artifacts-destination=/mlflow/artifacts"
+    ports:
+      - "127.0.0.1:${MLFLOW_HOST_PORT:-5001}:5000"
+    volumes:
+      - mlflowdb:/mlflow/db
+      - mlflowartifacts:/mlflow/artifacts
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5000/health', timeout=3).status==200 else 1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  trainer:
+    build: ./ml
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pipeline:
+        condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: gatewise
+      PGUSER: gatewise_reader
+      PGPASSWORD: ${APP_PASSWORD:?Isi APP_PASSWORD di .env}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT: flight-delay-dep15
+      MODEL_NAME: ${MODEL_NAME:-flight-delay}
+      TRAIN_MAX_ROWS: ${TRAIN_MAX_ROWS:-1000000}
+      DATA_DIR: /data
+      REPORTS_DIR: /reports
+      CSV_SNAPSHOT: /pipeline-reports/flights_clean.csv.gz
+    volumes:
+      - ./pipeline/data:/data
+      - ./ml/reports:/reports
+      - ./pipeline/reports:/pipeline-reports:ro
+    command: ["python", "-m", "src.run_training", "--if-missing"]
+
+  ml-api:
+    build: ./ml
+    restart: unless-stopped
+    depends_on:
+      mlflow:
+        condition: service_healthy
+      trainer:
+        condition: service_completed_successfully
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: ${MODEL_NAME:-flight-delay}
+      CHAMPION_ALIAS: ${CHAMPION_ALIAS:-champion}
+    command: ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      doc-ingest:
+        condition: service_completed_successfully
+      ml-api:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      API_PORT: 8000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+      RATE_LIMIT_CHAT_PER_MINUTE: ${RATE_LIMIT_CHAT_PER_MINUTE:-10}
+      MAX_MESSAGE_CHARS: ${MAX_MESSAGE_CHARS:-1000}
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: gatewise
+      PGUSER: gatewise_reader
+      APP_PASSWORD: ${APP_PASSWORD:?Isi APP_PASSWORD di .env}
+      QDRANT_URL: http://qdrant:6333
+      MODEL_SERVICE_URL: http://ml-api:8000
+      PREDICT_URL: http://127.0.0.1:8000/predict
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-5.5}
+    ports:
+      - "127.0.0.1:${PREDICT_HOST_PORT:-8001}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  ui:
+    build:
+      context: .
+      dockerfile: deploy/ui.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${UI_HOST_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      ui:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    ports:
+      - "127.0.0.1:${PUBLIC_HTTP_PORT:-8080}:80"
+      - "127.0.0.1:${PUBLIC_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  chat:
+    image: gatewise-integration-llm
+    profiles: ["cli"]
+    command: ["python", "-m", "llm.cli"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      doc-ingest:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-5.5}
+      PREDICT_URL: http://api:8000/predict
+    volumes:
+      - ./llm/logs:/app/logs
+      - ./llm/eval/results:/app/llm/eval/results
+
+volumes:
+  pgdata:
+  qdrant_data:
+  mlflowdb:
+  mlflowartifacts:
+  caddy_data:
+  caddy_config:
