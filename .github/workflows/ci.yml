@@ -16,17 +16,16 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
-      - name: Set up Python 3.11
-        run: uv python install 3.11
-
-      - name: Install API dependencies
-        run: uv pip install --system "./app/api[dev]"
+      - name: Create virtualenv and install API dependencies
+        run: |
+          uv venv .venv --python 3.11
+          uv pip install --python .venv/bin/python "./app/api[dev]"
 
       - name: Lint with ruff
-        run: ruff check app/api tests/test_app.py
+        run: .venv/bin/ruff check app/api tests/test_app.py
 
       - name: Run pytest
-        run: python -m pytest -v tests/test_app.py
+        run: .venv/bin/python -m pytest -v tests/test_app.py
 
   ui-typecheck-build:
     name: UI Typecheck & Build
