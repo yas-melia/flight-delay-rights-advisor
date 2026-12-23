@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gatewise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d gatewise"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  pipeline:
+    build: ./pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGDATABASE: gatewise
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Isi .env}
+      APP_PASSWORD: ${APP_PASSWORD:?Isi .env}
+      START_MONTH: ${START_MONTH:-2015-01}
+      END_MONTH: ${END_MONTH:-2015-12}
+    volumes:
+      - ${RAW_DIR:-./data}:/work/data
+      - ./reports:/work/reports
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    entrypoint: ["mlflow"]
+    command:
+      - "server"
+      - "--host=0.0.0.0"
+      - "--port=5000"
+      - "--backend-store-uri=sqlite:////mlflow/db/mlflow.db"
+      - "--default-artifact-root=mlflow-artifacts:/"
+      - "--artifacts-destination=/mlflow/artifacts"
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflowdb:/mlflow/db
+      - mlflowartifacts:/mlflow/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5000/health', timeout=3).status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # Trainer: baca flights_clean dari PostgreSQL (role read-only), latih 3 kandidat,
+  # eksperimen di MLflow, lalu registrasi champion. Exit 0 sebagai syarat bagi `api`.
+  ml-train:
+    build: ./model-mlflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pipeline:
+        condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: gatewise
+      PGUSER: gatewise_reader
+      PGPASSWORD: ${APP_PASSWORD:?Isi .env}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT: flight-delay-dep15
+      MODEL_NAME: flight-delay
+      DATA_DIR: /data
+      REPORTS_DIR: /reports
+      CSV_SNAPSHOT: /reports/flights_clean.csv.gz
+    volumes:
+      - ${RAW_DIR:-./data}:/data
+      - ./reports:/reports
+    command: ["python", "-m", "src.run_training", "--if-missing"]
+
+  # API: memuat model champion dari registry saat start, lalu melayani /predict.
+  api:
+    build: ./model-mlflow
+    depends_on:
+      mlflow:
+        condition: service_healthy
+      ml-train:
+        condition: service_completed_successfully
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: flight-delay
+      CHAMPION_ALIAS: champion
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  pgdata:
+  mlflowdb:
+  mlflowartifacts:
