@@ -2,17 +2,14 @@
 
 Chatbot dan papan keberangkatan (*Departure Board*) untuk traveler di hari keberangkatan yang memprediksi risiko keterlambatan keberangkatan ($\ge 15$ menit) serta menjelaskan hak penumpang berdasarkan dokumen resmi (**US DOT** dan **Regulation (EC) No 261/2004**) lengkap dengan sitasi sumber.
 
-## URL Publik (Live) & Status Deployment
+## URL Publik (Live — AWS EC2 + Docker Compose + Caddy HTTPS)
 
 - **Aplikasi Web (Gatewise UI):** https://gatewise.spatialbase.id
 - **Healthcheck API:** https://gatewise.spatialbase.id/health
-- **Backend API (Direct):** https://gatewise-api.vercel.app/health
 
-> **Status Hosting Saat Ini (Pra-Revisi M3):**
-> - **URL Publik (`https://gatewise.spatialbase.id`)** saat ini di-host 24/7 di **Vercel (Next.js + FastAPI Serverless) + Cloudflare DNS** agar stabil saat presentasi:
->   - **Aktif live:** UI Departure Board + Chat Advisor, OpenRouter LLM (`anthropic/claude-sonnet-5.5`) dengan *tool calling* (`retrieve` & `predict_delay`), sitasi sumber resmi (`[1]`, EUR-Lex & US DOT), serta rate limiter.
->   - **Belum terhubung di Vercel Serverless:** PostgreSQL (`flights_clean`), Qdrant (173 chunk FastEmbed), dan MLflow (`flight-delay@champion`) — sehingga prediksi pada URL publik sementara memakai mode `stub` dan retrieval memakai korpus ringkas *in-memory*.
-> - **Stack Penuh (PostgreSQL + Qdrant + MLflow `@champion` + Caddy HTTPS)** sudah terintegrasi penuh di branch **`main`** via `docker compose up -d --build` (lulus *clean clone*), dan menjadi target migrasi penuh ke VM Cloud (AWS EC2) pada revisi M3 (24–26 Des).
+> **Status Infrastruktur Live (100% Sesuai PRD):**
+> - **Platform:** AWS EC2 (Ubuntu 24.04) + Docker Compose + **Caddy** (HTTPS Let's Encrypt otomatis) + **Cloudflare DNS** (`A Record` → `gatewise.spatialbase.id`).
+> - **Seluruh service aktif penuh:** PostgreSQL (`flights_clean`, 5.231.130 baris), Qdrant (173 chunk EU 261 & US DOT, FastEmbed 384-d), MLflow Registry (`flight-delay@champion`), `ml-api`, FastAPI Gateway (`api`), Next.js UI (`ui`), dan Caddy (`restart: unless-stopped`).
 
 ---
 
@@ -20,37 +17,24 @@ Chatbot dan papan keberangkatan (*Departure Board*) untuk traveler di hari keber
 
 Diagram arsitektur editable (Draw.io, 2 halaman) tersedia di [docs/architecture.drawio](docs/architecture.drawio) (buka di [app.diagrams.net](https://app.diagrams.net)).
 
-### 1. Deployment Publik Saat Ini (Vercel + Cloudflare)
-
 ```mermaid
 flowchart LR
-  U["Traveler (Browser)"] --> CF["Cloudflare DNS\ngatewise.spatialbase.id (CNAME)"]
-  CF --> VUI["Vercel Next.js UI\n(gatewise-ui)\n/health & /api/* rewrite"]
-  VUI --> VAPI["Vercel FastAPI\n(gatewise-api)\n+ Rate Limiter"]
-  VAPI --> LLM["OpenRouter LLM\n(Tool Calling)"]
-  LLM -->|tool: retrieve| CORP["Korpus Ringkas In-Memory\nEU 261/2004 & US DOT"]
-  LLM -->|tool: predict_delay| STUB["Stub Predictor\n(model_version: stub)"]
-```
-
-### 2. Arsitektur Penuh — Clean Clone / Target VM Cloud (Docker Compose di `main`)
-
-```mermaid
-flowchart LR
-  U["Traveler (Browser)"] --> CADDY["Caddy HTTPS"]
-  CADDY --> UI["Next.js UI (:3000)"]
-  CADDY --> API["FastAPI Gateway (:8000)\n+ Rate Limiter"]
+  U["Traveler (Browser)"] --> CF["Cloudflare DNS\ngatewise.spatialbase.id (A Record)"]
+  CF --> CADDY["Caddy HTTPS (:80/:443)\nAWS EC2"]
+  CADDY --> UI["Next.js UI (:3000)\nDeparture Board + Chat"]
+  CADDY --> API["FastAPI Gateway (:8000)\n/health · /predict · /chat · /departures\n+ Rate Limiter"]
   API --> LLM["OpenRouter LLM\n(Tool Calling)"]
-  LLM -->|tool: retrieve| QD["Qdrant (384-d)\n173 Chunks EU 261 & US DOT"]
+  LLM -->|tool: retrieve| QD["Qdrant (:6333)\n173 Chunks EU 261 & US DOT"]
   LLM -->|tool: predict_delay| ML["ml-api + MLflow (:5000)\nflight-delay@champion"]
   API --> PG["PostgreSQL (:5432)\nflights_clean (5,23 jt baris, RO)"]
 ```
 
 ### Tech Stack
-- **Data Pipeline:** Python, pandas + Pandera, PostgreSQL (`flights_clean`)
+- **Data Pipeline:** Python, pandas + Pandera, PostgreSQL (`flights_clean`, user read-only `gatewise_reader`)
 - **ML & Experiment Tracking:** scikit-learn (Logistic Regression, Random Forest, HistGradientBoosting), Optuna, MLflow Registry (`flight-delay@champion`)
 - **LLM & RAG:** OpenRouter API (native tool calling tanpa framework agent), FastEmbed (384 dimensi), Qdrant
 - **App / API & UI:** FastAPI (`uv`), Next.js (App Router, TypeScript, Tailwind CSS)
-- **Container, Proxy & CI/CD:** Docker Compose, Caddy (HTTPS otomatis), Vercel + Cloudflare, GitHub Actions (`ruff`, `pytest`, `tsc`, `next build`, `docker compose config`)
+- **Container, Proxy & CI/CD:** Docker Compose, Caddy (HTTPS otomatis), AWS EC2 + Cloudflare DNS, GitHub Actions (`ruff`, `pytest`, `tsc`, `next build`, `docker compose config`)
 
 ---
 
@@ -80,25 +64,20 @@ Format error standar di seluruh endpoint:
 git clone https://github.com/yas-melia/flight-delay-rights-advisor.git
 cd flight-delay-rights-advisor
 cp .env.example .env
-# Isi POSTGRES_PASSWORD, APP_PASSWORD, OPENROUTER_API_KEY di .env
+# Isi POSTGRES_PASSWORD, APP_PASSWORD, OPENROUTER_API_KEY, DOMAIN di .env
 docker compose up -d --build
 ```
 
-Urutan start otomatis:
+Urutan start otomatis (`depends_on` + `healthcheck`):
 `postgres` + `qdrant` + `mlflow` (healthy) → `pipeline` + `doc-ingest` → `trainer` → `ml-api` → `api` → `ui` → `caddy`.
 
-### 2. Mode Cepat Standalone (`api` + `ui` + `caddy`)
+### 2. Deploy / Deploy Ulang di VM Cloud (AWS EC2)
 ```bash
-cp .env.example .env
-docker compose -f docker-compose.app.yml up -d --build
+git pull origin main
+chmod +x deploy/deploy.sh
+./deploy/deploy.sh
 ```
-Akses lokal:
-- UI Gatewise: http://localhost (atau http://localhost:3000)
-- Healthcheck: http://localhost:8000/health
-- Swagger OpenAPI: http://localhost:8000/docs
-
-### 3. Deployment Publik
-Panduan lengkap untuk **Vercel + Cloudflare (`gatewise.spatialbase.id`)** maupun **VM Cloud (AWS EC2 + Docker Compose + Caddy HTTPS)** tersedia di [deploy/README.md](deploy/README.md).
+Panduan lengkap tersedia di [deploy/README.md](deploy/README.md).
 
 ---
 
@@ -112,8 +91,8 @@ Salin dari [.env.example](.env.example). **Jangan pernah commit file `.env` atau
 | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Kunci API & model OpenRouter untuk `/chat` |
 | `QDRANT_URL`, `MODEL_SERVICE_URL` | Endpoint internal Qdrant dan layanan model MLflow |
 | `RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_CHAT_PER_MINUTE` | Batas laju request per IP untuk menjaga biaya LLM |
-| `NEXT_PUBLIC_API_URL`, `BACKEND_URL` | URL API untuk frontend Next.js & rewrite Vercel |
-| `DOMAIN`, `CORS_ORIGINS` | Domain publik HTTPS (Caddy / CORS) |
+| `NEXT_PUBLIC_API_URL` | `/api` (di belakang Caddy) |
+| `DOMAIN`, `CORS_ORIGINS` | `gatewise.spatialbase.id` & `https://gatewise.spatialbase.id` |
 
 ---
 
