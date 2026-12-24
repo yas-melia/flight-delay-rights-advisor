@@ -156,10 +156,14 @@ def _lookup_route_distance_db(origin: str, destination: str) -> int | None:
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT ROUND(AVG(distance))::int
+                    SELECT distance
                     FROM flights_clean
-                    WHERE (origin_airport = %s AND destination_airport = %s)
-                       OR (origin_airport = %s AND destination_airport = %s)
+                    WHERE month = 12
+                      AND (
+                        (origin_airport = %s AND destination_airport = %s)
+                        OR (origin_airport = %s AND destination_airport = %s)
+                      )
+                    LIMIT 1
                     """,
                     (origin, destination, destination, origin),
                 )
@@ -333,8 +337,7 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            WHERE origin_airport = %s
-                            ORDER BY scheduled_departure ASC
+                            WHERE month = 12 AND origin_airport = %s
                             LIMIT %s
                             """,
                             (origin_filter, limit),
@@ -345,7 +348,7 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            ORDER BY flight_date DESC, scheduled_departure ASC
+                            WHERE month = 12
                             LIMIT %s
                             """,
                             (limit,),
