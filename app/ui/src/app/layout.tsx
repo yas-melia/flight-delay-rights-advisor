@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className="dark">
-      <body className="min-h-screen antialiased selection:bg-amber-400/30 selection:text-amber-200">
+      <body className="min-h-screen antialiased selection:bg-zinc-700 selection:text-zinc-100">
         {children}
       </body>
     </html>

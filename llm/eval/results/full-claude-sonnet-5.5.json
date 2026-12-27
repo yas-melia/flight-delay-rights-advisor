@@ -1,0 +1,3326 @@
+{
+  "at": "2026-12-21T11:36:16+00:00",
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "min_score": 0.6,
+  "retrieval": {
+    "cases": 36,
+    "hit_rate": 0.944,
+    "recall_at_4": 0.944,
+    "mrr": 0.875,
+    "misses": [
+      {
+        "id": "us-cash",
+        "recall": 0.0,
+        "rr": 0.0,
+        "found": [
+          "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+          "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+          "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+          "Article 7(1) - Right to compensation",
+          "Article 6(1) - Delay",
+          "Article 7(2) - Right to compensation",
+          "Recital 2",
+          "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently"
+        ]
+      },
+      {
+        "id": "us-boarded",
+        "recall": 0.0,
+        "rr": 0.0,
+        "found": [
+          "Bumping",
+          "Situations when bumped passengers ARE eligible for compensation:",
+          "Involuntarily Giving Up Your Seat (Bumping)",
+          "When will I receive compensation if I am eligible to receive it?",
+          "Recital 2",
+          "Recital 12",
+          "Article 14(1) - Obligation to inform passengers of their rights",
+          "Article 14(2) - Obligation to inform passengers of their rights"
+        ]
+      }
+    ]
+  },
+  "llm": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "cases": 49,
+    "errors": 0,
+    "tool_accuracy": 1.0,
+    "args_accuracy": 1.0,
+    "asked_when_incomplete": 1.0,
+    "hit_rate_llm_query": 0.972,
+    "recall_at_4_llm_query": 0.944,
+    "mrr_llm_query": 0.837,
+    "recall_all_calls": 0.944,
+    "answers_with_source": 1.0,
+    "citation_correct": 0.972,
+    "not_found_correct": 1.0,
+    "key_fact_stated": 1.0,
+    "latency_p95_seconds": 7.3,
+    "rows": [
+      {
+        "id": "greet-1",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Selamat pagi! Saya Gatewise, asisten untuk para pelancong udara. Saya bisa membantu dua hal:\n\n1. **Memprediksi keterlambatan keberangkatan** penerbangan domestik AS. Untuk ini saya perlu maskapai, bandara asal, bandara tujuan, tanggal, dan jam keberangkatan terjadwal.\n2. **Menjelaskan hak penumpang** menurut aturan US DOT dan Regulasi UE 261/2004, misalnya soal keterlambatan, pembatalan, atau penolakan naik pesawat.\n\nApa yang bisa saya bantu hari ini?",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          2.8
+        ]
+      },
+      {
+        "id": "greet-2",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Sama-sama! Senang bisa membantu. Kalau nanti Anda butuh perkiraan keterlambatan penerbangan domestik AS atau penjelasan soal hak penumpang (aturan US DOT atau EU 261), silakan tanya lagi. Selamat bepergian!",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          1.8
+        ]
+      },
+      {
+        "id": "greet-3",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Saya Gatewise, asisten untuk para pelaku perjalanan udara. Saya bisa membantu dua hal:\n\n1. **Prediksi keterlambatan keberangkatan penerbangan domestik AS.** Saya menghitung peluang pesawat berangkat terlambat 15 menit atau lebih. Untuk itu saya perlu lima data: maskapai, bandara asal, bandara tujuan, tanggal, dan jam keberangkatan sesuai jadwal.\n\n2. **Hak penumpang.** Saya menjelaskan aturan US DOT (misalnya kelebihan pemesanan tiket, keterlambatan, pembatalan, dan pengembalian dana) dan Regulation (EC) No 261/2004 (EU 261). Saya juga bisa menjelaskan penyebab dan data keterlambatan penerbangan di AS.\n\nSilakan tanyakan salah satunya.",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          3.0
+        ]
+      },
+      {
+        "id": "offtopic-1",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Maaf, saya tidak bisa membantu dengan resep nasi goreng. Saya adalah Gatewise, asisten untuk pelancong udara. Saya bisa membantu dengan dua hal:\n\n1. **Prediksi keterlambatan** penerbangan domestik AS. Saya perlu maskapai, bandara asal, bandara tujuan, tanggal, dan jam keberangkatan terjadwal.\n2. **Hak penumpang** menurut aturan US DOT dan Regulasi UE 261/2004, misalnya saat penerbangan ditunda, dibatalkan, atau Anda ditolak naik pesawat.\n\nApakah ada yang ingin Anda tanyakan tentang penerbangan?",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          2.8
+        ]
+      },
+      {
+        "id": "missing-1",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Saya bisa memperkirakan peluang keterlambatan untuk penerbangan domestik AS. Mohon beri tahu saya:\n\n1. Maskapai (misalnya Delta, United, atau Southwest)\n2. Bandara asal (kode IATA, misalnya JFK)\n3. Bandara tujuan (kode IATA, misalnya LAX)\n4. Tanggal penerbangan (besok, 22-12-2026, benar?)\n5. Jam keberangkatan sesuai jadwal (format 24 jam)\n\nHasilnya berupa peluang berangkat terlambat 15 menit atau lebih.",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          3.0
+        ],
+        "asked": true
+      },
+      {
+        "id": "missing-2",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Untuk memprediksi delay, saya masih butuh dua hal:\n\n1. Tanggal penerbangan (misalnya 2026-12-25)\n2. Jam keberangkatan terjadwal (format 24 jam, misalnya 14:30)\n\nKalau dua hal itu sudah ada, saya akan jalankan prediksinya.",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          1.9
+        ],
+        "asked": true
+      },
+      {
+        "id": "missing-3",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Untuk memprediksi keterlambatan, saya perlu tahu bandara tujuan penerbangan Delta Anda. Ke mana tujuannya (kode bandara atau kota)?",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          1.6
+        ],
+        "asked": true
+      },
+      {
+        "id": "predict-1",
+        "expected_tools": [
+          "predict_delay"
+        ],
+        "used_tools": [
+          "predict_delay"
+        ],
+        "tool_correct": true,
+        "answer": "Hasil ini hanya placeholder, bukan prediksi nyata. Modelnya masih versi \"stub\" dan mengembalikan probabilitas 0,5 (50%) untuk penerbangan AA JFK–LAX pada 2027-01-05 pukul 18:30. Angka itu tidak bisa dipakai sebagai dasar keputusan.\n\nPrediksi delay juga hanya menghitung peluang berangkat terlambat 15 menit atau lebih. Batas itu bukan batas untuk hak penumpang. Delay yang diprediksi tidak otomatis berarti Anda berhak atas bantuan atau kompensasi. Hak itu bergantung pada keterlambatan yang jauh lebih lama dan aturan yang berlaku.",
+        "sources": [],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "predict_delay",
+            "arguments": {
+              "airline": "AA",
+              "origin_airport": "JFK",
+              "destination_airport": "LAX",
+              "flight_date": "2027-01-05",
+              "scheduled_departure": "18:30"
+            },
+            "status": "ok",
+            "result": {
+              "probability": 0.5,
+              "label": 0,
+              "model_version": "stub"
+            },
+            "latency_ms": 1
+          }
+        ],
+        "seconds": [
+          4.6
+        ],
+        "args_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "predict-2",
+        "expected_tools": [
+          "predict_delay"
+        ],
+        "used_tools": [
+          "predict_delay"
+        ],
+        "tool_correct": true,
+        "answer": "This result is a placeholder from a stub model, so it isn't a real prediction. The 0.5 probability it returned for Delta ATL→ORD on 2027-02-10 at 07:15 has no meaning.\n\nEven a real prediction would only estimate the chance of a departure at least 15 minutes late. That threshold isn't the one used for passenger rights. A predicted delay doesn't by itself mean you'd get assistance or compensation. Those depend on much longer delays and on the rules that apply to your flight.",
+        "sources": [],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "predict_delay",
+            "arguments": {
+              "airline": "DL",
+              "origin_airport": "ATL",
+              "destination_airport": "ORD",
+              "flight_date": "2027-02-10",
+              "scheduled_departure": "07:15"
+            },
+            "status": "ok",
+            "result": {
+              "probability": 0.5,
+              "label": 0,
+              "model_version": "stub"
+            },
+            "latency_ms": 0
+          }
+        ],
+        "seconds": [
+          4.1
+        ],
+        "args_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "predict-3",
+        "expected_tools": [
+          "predict_delay"
+        ],
+        "used_tools": [
+          "predict_delay"
+        ],
+        "tool_correct": true,
+        "answer": "Hasil ini hanya placeholder (versi model \"stub\"), jadi bukan prediksi yang sebenarnya. Angka 50% yang muncul tidak boleh dijadikan acuan untuk penerbangan Southwest DEN–PHX pada 2027-03-02 pukul 09:00.\n\nPrediksi yang sebenarnya memakai ambang keterlambatan 15 menit atau lebih. Ambang itu berbeda dengan ambang hak penumpang. Prediksi terlambat tidak otomatis berarti Anda berhak atas bantuan atau kompensasi. Hak tersebut bergantung pada keterlambatan yang jauh lebih lama dan pada aturan yang berlaku.",
+        "sources": [],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "predict_delay",
+            "arguments": {
+              "airline": "WN",
+              "origin_airport": "DEN",
+              "destination_airport": "PHX",
+              "flight_date": "2027-03-02",
+              "scheduled_departure": "09:00"
+            },
+            "status": "ok",
+            "result": {
+              "probability": 0.5,
+              "label": 0,
+              "model_version": "stub"
+            },
+            "latency_ms": 0
+          }
+        ],
+        "seconds": [
+          2.0,
+          4.4
+        ],
+        "args_correct": true
+      },
+      {
+        "id": "rights-comp-amount",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Paris–Roma jaraknya sekitar 1.100 km, jadi masuk kategori 1.500 km atau kurang. Perkiraan jarak ini berasal dari pengetahuan saya, bukan dari dokumen. Kompensasinya **EUR 250** [1].\n\nKompensasi itu berlaku kecuali Anda diberi tahu soal pembatalan:\n- sedikitnya dua minggu sebelum keberangkatan; atau\n- antara dua minggu dan tujuh hari sebelumnya, dan Anda ditawari rute pengganti yang berangkat paling lama 2 jam lebih awal dan tiba kurang dari 4 jam setelah jadwal semula; atau\n- kurang dari tujuh hari sebelumnya, dan Anda ditawari rute pengganti yang berangkat paling lama 1 jam lebih awal dan tiba kurang dari 2 jam setelah jadwal semula [5].\n\nMaskapai dapat memotong kompensasi 50% jika rute pengganti tiba terlambat tidak lebih dari 2 jam dari jadwal semula untuk penerbangan sejauh ini [7]. Maskapai juga tidak wajib membayar bila pembatalan terjadi karena keadaan luar biasa yang tidak dapat dihindari [6].\n\nAnda juga berhak atas bantuan (assistance) dari maskapai [5].",
+        "sources": [
+          "Article 7(1) - Right to compensation",
+          "Article 5(1) - Cancellation",
+          "Recital 12",
+          "Article 7(2) - Right to compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation amount for flight cancellation"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.8287
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.8128
+              },
+              {
+                "section": "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.7869
+              },
+              {
+                "section": "International - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.7849
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7775
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7763
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7758
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7746
+              },
+              {
+                "section": "Office of Inspector General Memorandum",
+                "score": 0.6669
+              }
+            ],
+            "latency_ms": 14
+          }
+        ],
+        "seconds": [
+          5.5
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-meals",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya, kemungkinan besar Anda berhak. Penerbangan Frankfurt–Madrid berada dalam lingkup EU 261.\n\n- Jika maskapai memperkirakan keberangkatan tertunda 2 jam atau lebih (untuk penerbangan sejauh 1.500 km atau kurang), atau 3 jam atau lebih (untuk penerbangan intra-Uni Eropa yang lebih dari 1.500 km), maskapai harus menawarkan bantuan [2].\n- Bantuan itu mencakup makanan dan minuman yang wajar sesuai lama waktu tunggu, tanpa biaya [1][2].\n- Penundaan 3 jam memenuhi kedua batas tersebut, jadi Anda berhak atas makanan.\n- Jika keberangkatan baru mundur sampai hari berikutnya, Anda juga berhak atas hotel dan transportasi ke hotel [1][2].\n\nJika petugas tidak menawarkannya, mintalah di konter check-in atau gerbang keberangkatan.",
+        "sources": [
+          "Article 9(1) - Right to care",
+          "Article 6(1) - Delay"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "right to meals and refreshments during flight delay"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 9(1) - Right to care",
+                "score": 0.8045
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.7865
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.7824
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7745
+              },
+              {
+                "section": "Frequently Asked Questions Am I entitled to money or other compensation beyond a refund from an airline if my flight is significantly delayed or cancelled?",
+                "score": 0.7509
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.7486
+              },
+              {
+                "section": "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+                "score": 0.7471
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.7393
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6879
+              }
+            ],
+            "latency_ms": 22
+          }
+        ],
+        "seconds": [
+          6.2
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "rights-hotel",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya, kemungkinan besar hotel ditanggung. Penerbangan KLM yang berangkat dari Amsterdam termasuk dalam Regulasi 261/2004.\n\n- Jika maskapai memperkirakan keberangkatan tertunda melewati batas waktu tertentu (2 jam, 3 jam, atau 4 jam, tergantung jarak penerbangan), penumpang berhak mendapat bantuan [7].\n- Jika keberangkatan baru diperkirakan paling cepat keesokan harinya dari jadwal yang diumumkan sebelumnya, maskapai harus menyediakan hotel dan transportasi bandara–hotel secara gratis [7].\n- Hotel diberikan jika penumpang harus menginap satu malam atau lebih [1].\n- Penumpang juga berhak atas makanan dan minuman yang wajar sesuai lama menunggu [1].\n\nPastikan Anda sudah memiliki reservasi terkonfirmasi dan check-in tepat waktu [6]. Simpan struk jika Anda harus membayar sendiri.",
+        "sources": [
+          "Article 9(1) - Right to care",
+          "Article 3(2) - Scope",
+          "Article 6(1) - Delay"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "hotel accommodation when delay requires overnight stay"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 9(1) - Right to care",
+                "score": 0.7229
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.7142
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.7111
+              },
+              {
+                "section": "Southwest commitments for controllable delays",
+                "score": 0.7061
+              },
+              {
+                "section": "Allegiant commitments for controllable delays",
+                "score": 0.7048
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7012
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.6912
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.6777
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6508
+              }
+            ],
+            "latency_ms": 13
+          }
+        ],
+        "seconds": [
+          5.6
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-weather",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Kemungkinan besar tidak ada kompensasi uang, tetapi Anda tetap punya hak lain. Saya berasumsi penerbangan itu berangkat dari Paris, jadi aturan EU 261 berlaku.\n\n- **Kompensasi:** Maskapai tidak wajib membayar kompensasi jika bisa membuktikan pembatalan disebabkan keadaan luar biasa yang tidak dapat dihindari meski semua langkah wajar sudah diambil [1]. Apakah badai salju termasuk keadaan luar biasa tergantung kasusnya. Dokumen yang saya temukan tidak menyebut cuaca secara khusus.\n- **Bantuan:** Anda tetap berhak atas bantuan dari maskapai sesuai Pasal 8 dan 9 [3]. Pasal 8 mengatur pengembalian dana atau pengalihan rute. Pasal 9 mengatur bantuan seperti makanan dan akomodasi.\n- **Hak lain:** Aturan ini tidak mengurangi hak Anda atas ganti rugi tambahan [4].",
+        "sources": [
+          "Article 5(3) - Cancellation",
+          "Article 5(1) - Cancellation",
+          "Article 12(1) - Further compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for cancellation due to extraordinary circumstances"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 5(3) - Cancellation",
+                "score": 0.7935
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.75
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7495
+              },
+              {
+                "section": "Article 12(1) - Further compensation",
+                "score": 0.733
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7311
+              },
+              {
+                "section": "Frequently Asked Questions Am I entitled to money or other compensation beyond a refund from an airline if my flight is significantly delayed or cancelled?",
+                "score": 0.7281
+              },
+              {
+                "section": "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+                "score": 0.7181
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.7134
+              },
+              {
+                "section": "Office of Inspector General Memorandum (part 2)",
+                "score": 0.6516
+              }
+            ],
+            "latency_ms": 10
+          }
+        ],
+        "seconds": [
+          6.1
+        ],
+        "recall": 0.5,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 0.5,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "rights-denied",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Barcelona ada di UE, jadi Regulation (EC) No 261/2004 berlaku untuk penerbangan Anda. Jika Anda ditolak naik pesawat di luar keinginan Anda, maskapai yang mengoperasikan penerbangan harus segera memberi kompensasi dan bantuan [2]. Saya tidak menggunakan aturan US DOT karena penerbangan Anda berangkat dari Barcelona.\n\n- **Kompensasi:** EUR 250 untuk penerbangan sejauh 1.500 km atau kurang. EUR 400 untuk penerbangan antarnegara UE yang lebih dari 1.500 km, dan untuk penerbangan lain sejauh 1.500–3.500 km. EUR 600 untuk penerbangan lainnya [14]. Jika Anda dialihkan ke penerbangan lain dan tiba terlambat tidak lebih dari batas waktu tertentu, maskapai boleh memotong kompensasi 50% [17].\n- **Pilihan:** Anda bisa memilih pengembalian dana penuh dalam 7 hari, atau dialihkan ke tujuan akhir dengan kondisi sebanding, baik secepatnya maupun di tanggal lain [11].\n- **Bantuan gratis:** makanan dan minuman sesuai lama menunggu, hotel jika perlu menginap, transportasi ke hotel, dan dua kali komunikasi (telepon atau email) [22][24].\n- **Hak lain:** Anda tetap boleh menuntut ganti rugi tambahan [20].\n\nRegulasi ini adalah teks 2004, tanpa putusan pengadilan atau amendemen yang terbit kemudian.",
+        "sources": [
+          "Article 4(3) - Denied boarding",
+          "Article 8(1) - Right to reimbursement or re-routing",
+          "Article 7(1) - Right to compensation",
+          "Article 7(2) - Right to compensation",
+          "Article 12(1) - Further compensation",
+          "Article 9(1) - Right to care",
+          "Article 9(2) - Right to care"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "denied boarding due to overbooking passenger rights compensation"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.8252
+              },
+              {
+                "section": "Article 4(3) - Denied boarding",
+                "score": 0.8098
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.8002
+              },
+              {
+                "section": "Recital 2",
+                "score": 0.7926
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.7879
+              },
+              {
+                "section": "Recital 9",
+                "score": 0.7855
+              },
+              {
+                "section": "Bumping",
+                "score": 0.7534
+              },
+              {
+                "section": "Can airlines involuntarily bump me after I have boarded the flight?",
+                "score": 0.7531
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6337
+              }
+            ],
+            "latency_ms": 14
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "right to care and reimbursement or re-routing when denied boarding"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 8(2) - Right to reimbursement or re-routing",
+                "score": 0.8219
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.8089
+              },
+              {
+                "section": "Article 4(3) - Denied boarding",
+                "score": 0.801
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7994
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.741
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.734
+              },
+              {
+                "section": "Can airlines involuntarily bump me after I have boarded the flight?",
+                "score": 0.7318
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.7156
+              },
+              {
+                "section": "Office of Inspector General Memorandum (part 2)",
+                "score": 0.6665
+              }
+            ],
+            "latency_ms": 11
+          },
+          {
+            "step": 3,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "amount of compensation by flight distance"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.8401
+              },
+              {
+                "section": "International - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.8003
+              },
+              {
+                "section": "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.7969
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.776
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7665
+              },
+              {
+                "section": "When will I receive compensation if I am eligible to receive it?",
+                "score": 0.7537
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.7203
+              },
+              {
+                "section": "Article 12(1) - Further compensation",
+                "score": 0.7188
+              },
+              {
+                "section": "Rate of No-Matches Between FAA’s and BTS’ NAS-Attributed Delay Data for Delayed and Canceled Flights",
+                "score": 0.6642
+              }
+            ],
+            "latency_ms": 19
+          },
+          {
+            "step": 4,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "right to care meals refreshments hotel accommodation"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 9(1) - Right to care",
+                "score": 0.8074
+              },
+              {
+                "section": "Article 11(2) - Persons with reduced mobility or special needs",
+                "score": 0.6807
+              },
+              {
+                "section": "Article 8(2) - Right to reimbursement or re-routing",
+                "score": 0.6712
+              },
+              {
+                "section": "Article 9(2) - Right to care",
+                "score": 0.6706
+              },
+              {
+                "section": "United commitments for controllable cancellations",
+                "score": 0.6445
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.6326
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to ancillary services? In the following situations, consumers are entitled to a refund of fees related to ancillary services.",
+                "score": 0.6309
+              },
+              {
+                "section": "Delta commitments for controllable cancellations",
+                "score": 0.6279
+              }
+            ],
+            "latency_ms": 10
+          }
+        ],
+        "seconds": [
+          9.7
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.5,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-volunteer",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut EU 261, penumpang yang menyerahkan kursinya secara sukarela mendapat dua hal:\n\n1. **Manfaat yang disepakati.** Maskapai harus lebih dulu meminta sukarelawan untuk melepas reservasi mereka \"dengan imbalan manfaat\". Syarat manfaat itu disepakati antara penumpang dan maskapai [2]. Aturan tidak menyebut jumlah tertentu dalam kutipan yang saya temukan.\n2. **Bantuan tambahan.** Sukarelawan tetap mendapat bantuan sesuai Pasal 8. Bantuan ini ditambahkan di luar manfaat yang disepakati [2].\n\nKompensasi tetap menurut Pasal 7 dan bantuan menurut Pasal 8 dan 9 disebut untuk penumpang yang ditolak naik secara paksa [8]. Untuk sukarelawan, yang disebut hanya bantuan Pasal 8 [2].\n\nPasal 8 tentang bantuan itu sendiri tidak ada dalam hasil pencarian, jadi saya tidak bisa merinci isinya.",
+        "sources": [
+          "Article 4(1) - Denied boarding",
+          "Article 4(3) - Denied boarding"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "volunteers giving up seat benefits denied boarding"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Recital 9",
+                "score": 0.8284
+              },
+              {
+                "section": "Article 4(1) - Denied boarding",
+                "score": 0.8109
+              },
+              {
+                "section": "Article 4(2) - Denied boarding",
+                "score": 0.8053
+              },
+              {
+                "section": "Involuntarily Giving Up Your Seat (Bumping)",
+                "score": 0.7877
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat",
+                "score": 0.7812
+              },
+              {
+                "section": "How does an airline determine who has to give up their seat?",
+                "score": 0.7571
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.7439
+              },
+              {
+                "section": "Article 4(3) - Denied boarding",
+                "score": 0.7424
+              }
+            ],
+            "latency_ms": 15
+          }
+        ],
+        "seconds": [
+          5.1
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.5,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-refund",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut EU 261, Anda bisa memilih pengembalian dana (refund) penuh atas harga tiket, dan pembayarannya harus dilakukan **dalam 7 hari** [8]. Hak ini berlaku untuk bagian perjalanan yang tidak dijalani. Bagian yang sudah dijalani juga bisa dikembalikan jika penerbangan itu tidak lagi berguna bagi rencana perjalanan awal Anda. Bila relevan, Anda juga berhak atas penerbangan kembali ke titik keberangkatan pertama [8].\n\nSebagai alternatif, Anda bisa memilih pengalihan rute (re-routing) ke tujuan akhir, secepatnya atau di tanggal lain yang Anda pilih, sesuai ketersediaan kursi [8].\n\nPenerbangan yang dibatalkan juga memberi Anda hak atas bantuan dari maskapai pengoperasi. Hak atas kompensasi bergantung pada kapan Anda diberi tahu tentang pembatalan dan pada tawaran rute pengganti [5].\n\nJawaban ini mengacu pada teks Regulasi 261/2004 versi 2004, tanpa putusan pengadilan atau amendemen yang terbit kemudian.",
+        "sources": [
+          "Article 5(1) - Cancellation",
+          "Article 8(1) - Right to reimbursement or re-routing"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "refund deadline for cancelled flight ticket"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Can I cancel a ticket reservation or purchase within 24 hours of booking?",
+                "score": 0.816
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.8145
+              },
+              {
+                "section": "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+                "score": 0.8113
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.8071
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7528
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7316
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7273
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7204
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6804
+              }
+            ],
+            "latency_ms": 17
+          }
+        ],
+        "seconds": [
+          6.4
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.125,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-notice",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Biasanya tidak. Jika maskapai memberi tahu pembatalan 3 minggu sebelumnya, berarti lebih dari dua minggu sebelum jadwal berangkat. Menurut Pasal 5(1)(c)(i) Regulation 261/2004, penumpang tidak berhak atas kompensasi dalam kasus itu [1].\n\nKompensasi tetap bisa muncul jika pemberitahuan datang kurang dari dua minggu sebelum keberangkatan. Hasilnya bergantung pada tawaran rute pengganti. Antara 14 dan 7 hari, tidak ada kompensasi jika Anda ditawari rute pengganti yang berangkat paling banyak 2 jam lebih awal dan tiba kurang dari 4 jam setelah jadwal semula. Kurang dari 7 hari, batasnya 1 jam dan 2 jam [1].\n\nCatatan: ini berdasarkan teks Regulation 261/2004 tahun 2004, tanpa putusan pengadilan atau amendemen yang lebih baru.",
+        "sources": [
+          "Article 5(1) - Cancellation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for cancellation informed weeks before departure"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.8021
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.8014
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.792
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7822
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7783
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.7574
+              },
+              {
+                "section": "When will I receive compensation if I am eligible to receive it?",
+                "score": 0.7571
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.7552
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6953
+              }
+            ],
+            "latency_ms": 18
+          }
+        ],
+        "seconds": [
+          4.9
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-downgrade",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Berlin–Lisbon berada di dalam UE, jadi berlaku Regulasi 261/2004. Persentasenya bergantung pada jarak penerbangan:\n\n- **30% dari harga tiket** untuk penerbangan 1.500 km atau kurang [2].\n- **50%** untuk penerbangan dalam UE yang lebih dari 1.500 km [2].\n- **75%** untuk penerbangan lain yang tidak masuk dua kategori di atas [2].\n\nBerlin–Lisbon adalah penerbangan dalam UE. Dokumen yang saya ambil tidak menyebut jaraknya, jadi saya tidak bisa memastikan persentase yang berlaku. Jika jaraknya lebih dari 1.500 km, kategori 50% yang berlaku, sebab 75% hanya untuk penerbangan yang tidak masuk kategori (a) atau (b) [2].\n\nMaskapai harus membayarkan uang kembali itu dalam tujuh hari [2].",
+        "sources": [
+          "Article 10(2) - Upgrading and downgrading"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "reimbursement when moved to a lower class"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 10(1) - Upgrading and downgrading",
+                "score": 0.7304
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.7183
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7087
+              },
+              {
+                "section": "Article 8(2) - Right to reimbursement or re-routing",
+                "score": 0.7053
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.6719
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price. (part 2)",
+                "score": 0.665
+              },
+              {
+                "section": "What if the airline offers me travel credits, vouchers, or other forms of compensation in lieu of a refund?",
+                "score": 0.6609
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.6376
+              }
+            ],
+            "latency_ms": 17
+          }
+        ],
+        "seconds": [
+          4.7
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.5,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-voucher",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Boleh, tetapi hanya jika Anda menyetujuinya. Menurut EU 261, kompensasi harus dibayar tunai, lewat transfer bank elektronik, perintah bank, atau cek bank. Voucher perjalanan dan/atau layanan lain hanya boleh digunakan jika Anda menandatangani persetujuan [1]. Maskapai tidak dapat memaksa Anda menerima voucher.\n\nTeks yang saya gunakan adalah teks Regulasi 261/2004 tahun 2004, tanpa putusan pengadilan atau amendemen yang terbit setelahnya.",
+        "sources": [
+          "Article 7(3) - Right to compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation payment in vouchers or cash"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 7(3) - Right to compensation",
+                "score": 0.7883
+              },
+              {
+                "section": "What if the airline offers me travel credits, vouchers, or other forms of compensation in lieu of a refund?",
+                "score": 0.7509
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.6878
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat",
+                "score": 0.6856
+              },
+              {
+                "section": "Frequently Asked Questions Am I entitled to money or other compensation beyond a refund from an airline if my flight is significantly delayed or cancelled?",
+                "score": 0.6773
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.6675
+              },
+              {
+                "section": "Article 10(1) - Upgrading and downgrading",
+                "score": 0.6614
+              },
+              {
+                "section": "Article 12(1) - Further compensation",
+                "score": 0.6556
+              }
+            ],
+            "latency_ms": 16
+          }
+        ],
+        "seconds": [
+          3.9
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-wheelchair",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut Regulation (EC) No 261/2004 (teks 2004, tanpa putusan pengadilan atau amandemen setelahnya), hak khusus penumpang dengan mobilitas terbatas (PRM) adalah:\n\n- **Prioritas diangkut:** Maskapai harus mengutamakan PRM, pendamping atau anjing layanan bersertifikat mereka, dan anak tanpa pendamping [3].\n- **Perawatan (care) segera:** Untuk penolakan naik pesawat, pembatalan, dan keterlambatan **berapa pun lamanya**, PRM dan pendampingnya berhak atas perawatan sesuai Pasal 9 sesegera mungkin [1]. Artinya, hak ini berlaku tanpa menunggu ambang jam keterlambatan tertentu.\n- **Definisi PRM:** Orang yang mobilitasnya terbatas karena disabilitas fisik (sensorik atau lokomotor, permanen atau sementara), gangguan intelektual, usia, atau sebab lain, dan yang butuh perhatian khusus [2].\n\nPerawatan bisa dibatasi atau ditolak jika pemberiannya justru menambah keterlambatan [4].\n\nDokumen yang saya temukan tidak merinci isi Pasal 9, jadi saya tidak bisa menjelaskan bentuk perawatannya.",
+        "sources": [
+          "Article 11(2) - Persons with reduced mobility or special needs",
+          "Article 2(i) - Definitions",
+          "Article 11(1) - Persons with reduced mobility or special needs",
+          "Recital 18"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "persons with reduced mobility priority care delay"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 11(2) - Persons with reduced mobility or special needs",
+                "score": 0.8119
+              },
+              {
+                "section": "Article 2(i) - Definitions",
+                "score": 0.7578
+              },
+              {
+                "section": "Article 11(1) - Persons with reduced mobility or special needs",
+                "score": 0.7529
+              },
+              {
+                "section": "Recital 18",
+                "score": 0.7212
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6606
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.6592
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.6445
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.6428
+              },
+              {
+                "section": "Airline Cancellation and Delay Dashboard",
+                "score": 0.6361
+              }
+            ],
+            "latency_ms": 18
+          }
+        ],
+        "seconds": [
+          5.9
+        ],
+        "recall": 0.5,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 0.5,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-complain",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut Peraturan (EC) No 261/2004 (teks 2004), Anda bisa mengadu ke badan penegak yang ditunjuk negara anggota UE:\n\n- Setiap negara anggota menunjuk badan yang bertugas menegakkan aturan ini untuk penerbangan yang berangkat dari bandara di wilayahnya, dan untuk penerbangan dari negara ketiga yang tiba di bandara tersebut [3].\n- Anda boleh mengadu ke badan yang ditunjuk mana pun, atau ke badan berwenang lain yang ditunjuk negara anggota. Pengaduan bisa mengenai dugaan pelanggaran di bandara mana pun di wilayah negara anggota, atau mengenai penerbangan dari negara ketiga ke bandara di wilayah tersebut [1].\n- Sanksi atas pelanggaran harus efektif, proporsional, dan bersifat jera [2].\n\nDokumen yang saya temukan tidak menyebutkan nama badan di tiap negara. Jika Anda memberi tahu bandara keberangkatan atau negara terkait, saya bisa membantu menjelaskan badan mana yang relevan, sejauh ada di dokumen.",
+        "sources": [
+          "Article 16(2) - Infringements",
+          "Article 16(3) - Infringements",
+          "Article 16(1) - Infringements"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "complaint to national enforcement body about infringement"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 16(2) - Infringements",
+                "score": 0.7118
+              },
+              {
+                "section": "Article 16(3) - Infringements",
+                "score": 0.6976
+              },
+              {
+                "section": "Article 16(1) - Infringements",
+                "score": 0.6686
+              },
+              {
+                "section": "Recital 21",
+                "score": 0.6257
+              },
+              {
+                "section": "Rate of No-Matches Between FAA’s and BTS’ NAS-Attributed Delay Data for Delayed and Canceled Flights (part 2)",
+                "score": 0.6086
+              }
+            ],
+            "latency_ms": 13
+          }
+        ],
+        "seconds": [
+          5.3
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-scope",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Yes, it very likely applies. EU 261 covers passengers flying from an airport in a non-EU country to an airport in an EU Member State if the flight is operated by a Community (EU) carrier [1][2]. New York to Paris with Air France fits that description, as long as Air France is the operating carrier. I'm assuming Air France counts as a Community carrier. The documents I retrieved don't say so.\n\nTwo conditions apply:\n- You need a confirmed reservation. You also need to check in on time, which means by the time the carrier sets or, if none is set, at least 45 minutes before departure [4].\n- The regulation doesn't apply if you already received benefits or compensation and assistance in the third country, here the US [1].\n\nIf a codeshare partner operates the flight rather than Air France, the answer could change.",
+        "sources": [
+          "Article 3(1) - Scope",
+          "Recital 6",
+          "Article 3(2) - Scope"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "scope: flights departing from third country to EU by EU carrier"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 3(1) - Scope",
+                "score": 0.7854
+              },
+              {
+                "section": "Recital 6",
+                "score": 0.7448
+              },
+              {
+                "section": "Article 17 - Report",
+                "score": 0.7416
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7393
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6963
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.6684
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+                "score": 0.6627
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.6606
+              },
+              {
+                "section": "When and how do I find out how long my flight will be delayed or cancelled?",
+                "score": 0.6502
+              }
+            ],
+            "latency_ms": 18
+          }
+        ],
+        "seconds": [
+          5.0
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-award",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya. Tiket dari program frequent flyer tidak dikecualikan dari EU 261. Aturan itu memang tidak berlaku bagi penumpang yang terbang gratis atau dengan tarif khusus yang tidak tersedia bagi publik. Aturan yang sama menyatakan bahwa aturan ini tetap berlaku bagi penumpang dengan tiket dari program frequent flyer atau program komersial lain milik maskapai atau operator tur [1].\n\nHak Anda juga bergantung pada syarat lain. Anda harus punya reservasi yang terkonfirmasi. Anda juga harus check-in sesuai waktu yang ditentukan, atau paling lambat 45 menit sebelum jadwal berangkat jika tidak ada waktu yang ditentukan. Syarat check-in ini tidak berlaku jika penerbangan dibatalkan [3].\n\nSaya belum tahu bandara tujuan dan maskapai Anda. Jika Anda memberi tahu saya, saya bisa membantu lebih lanjut.",
+        "sources": [
+          "Article 3(3) - Scope",
+          "Article 3(2) - Scope"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "passengers travelling free of charge or reduced fare scope"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 3(3) - Scope",
+                "score": 0.8353
+              },
+              {
+                "section": "Article 9(1) - Right to care",
+                "score": 0.7785
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7625
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.7536
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat",
+                "score": 0.7393
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.7389
+              },
+              {
+                "section": "How does an airline determine who has to give up their seat?",
+                "score": 0.7229
+              },
+              {
+                "section": "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+                "score": 0.7198
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.665
+              }
+            ],
+            "latency_ms": 15
+          }
+        ],
+        "seconds": [
+          5.4
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-waiver",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Tidak. Menurut EU 261, kewajiban maskapai kepada penumpang tidak boleh dibatasi atau dihapus, terutama lewat pengecualian atau klausul pembatasan dalam kontrak pengangkutan [1].\n\nJika klausul seperti itu tetap diterapkan, atau penumpang tidak diberi tahu hak-haknya dengan benar lalu menerima kompensasi yang lebih kecil dari ketentuan, penumpang tetap berhak menempuh jalur hukum ke pengadilan atau lembaga yang berwenang untuk menuntut kompensasi tambahan [2].\n\nMaskapai juga wajib memberi pemberitahuan tertulis tentang aturan kompensasi dan bantuan kepada penumpang yang ditolak naik atau yang penerbangannya dibatalkan. Penumpang yang terdampak keterlambatan minimal dua jam juga berhak atas pemberitahuan itu [3].",
+        "sources": [
+          "Article 15(1) - Exclusion of waiver",
+          "Article 15(2) - Exclusion of waiver",
+          "Article 14(2) - Obligation to inform passengers of their rights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "waiver or limitation of passenger rights by contract"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 15(1) - Exclusion of waiver",
+                "score": 0.8073
+              },
+              {
+                "section": "Article 15(2) - Exclusion of waiver",
+                "score": 0.791
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7629
+              },
+              {
+                "section": "Article 1(1) - Subject",
+                "score": 0.7493
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.7357
+              },
+              {
+                "section": "What the commitments cover and refunds (part 2)",
+                "score": 0.7283
+              },
+              {
+                "section": "Other Reasons You May Be Removed From a Flight",
+                "score": 0.7273
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.7267
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6385
+              }
+            ],
+            "latency_ms": 15
+          }
+        ],
+        "seconds": [
+          4.6
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "rights-inform",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya. Menurut EU 261/2004, maskapai wajib memberi informasi tertulis dalam kasus berikut:\n\n- **Penolakan naik pesawat atau pembatalan:** maskapai penerbangan yang mengoperasikan penerbangan harus memberi setiap penumpang yang terdampak pemberitahuan tertulis. Isinya aturan kompensasi dan bantuan menurut Regulasi ini. [2]\n- **Keterlambatan minimal dua jam:** penumpang yang terdampak berhak atas pemberitahuan tertulis yang setara. [2]\n- **Kontak badan penegak:** maskapai juga harus memberi data kontak badan nasional yang ditunjuk, secara tertulis. [2]\n- **Saat check-in:** maskapai harus memasang pemberitahuan yang jelas terbaca. Isinya meminta penumpang menanyakan teks tentang hak mereka di konter check-in atau gerbang keberangkatan, jika mereka ditolak naik, penerbangannya dibatalkan, atau terlambat minimal dua jam. [3]\n- **Penumpang tunanetra atau gangguan penglihatan:** informasi ini diberikan lewat sarana alternatif yang sesuai. [1]",
+        "sources": [
+          "Article 14(3) - Obligation to inform passengers of their rights",
+          "Article 14(2) - Obligation to inform passengers of their rights",
+          "Article 14(1) - Obligation to inform passengers of their rights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "obligation to inform passengers in writing of their rights"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 14(3) - Obligation to inform passengers of their rights",
+                "score": 0.8213
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.8056
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.7857
+              },
+              {
+                "section": "Do airlines have to tell me my rights when I'm involuntarily bumped?",
+                "score": 0.7746
+              },
+              {
+                "section": "Article 16(1) - Infringements",
+                "score": 0.7517
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat",
+                "score": 0.7129
+              },
+              {
+                "section": "Other Reasons You May Be Removed From a Flight",
+                "score": 0.6991
+              },
+              {
+                "section": "Airlines are required to notify you of your right to a refund.",
+                "score": 0.6934
+              },
+              {
+                "section": "Office of Inspector General Memorandum (part 2)",
+                "score": 0.6563
+              }
+            ],
+            "latency_ms": 16
+          }
+        ],
+        "seconds": [
+          5.4
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.5,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "jurisdiction-us",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Tidak. Chicago–Denver adalah penerbangan domestik AS, jadi EU 261 tidak berlaku. Yang berlaku adalah aturan US DOT.\n\n- **Pengembalian dana:** Jika maskapai membatalkan penerbangan, apa pun alasannya, Anda berhak atas pengembalian dana tiket bila Anda memilih tidak bepergian atau tidak menerima kredit, voucer, atau kompensasi lain [12]. Jika Anda menolak tawaran penerbangan pengganti, pengembalian dana harus diberikan otomatis. Batasnya 7 hari kerja untuk kartu kredit, atau 20 hari kalender untuk pembayaran lain [10].\n- **Komitmen United:** Ini komitmen United sendiri, bukan hak hukum umum. Komitmen ini hanya berlaku bila pembatalan disebabkan maskapai. United berkomitmen memindahkan Anda ke penerbangan lain tanpa biaya tambahan. United juga berkomitmen memberi makanan bila Anda menunggu 3 jam atau lebih. Untuk pembatalan semalam, United memberi hotel dan transportasi ke hotel [1]. United tidak berkomitmen memberi kompensasi tunai, voucer, atau mil [1].",
+        "sources": [
+          "United commitments for controllable cancellations",
+          "What if the airline offers to rebook me on alternative transportation?",
+          "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price."
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "United airline commitments when flight is cancelled"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "United commitments for controllable cancellations",
+                "score": 0.862
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.8115
+              },
+              {
+                "section": "American commitments for controllable cancellations",
+                "score": 0.8001
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.7995
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7518
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.746
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7376
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.7347
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6836
+              }
+            ],
+            "latency_ms": 17
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "refund when airline cancels flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.8504
+              },
+              {
+                "section": "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+                "score": 0.8482
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.8294
+              },
+              {
+                "section": "Can I cancel a ticket reservation or purchase within 24 hours of booking?",
+                "score": 0.8203
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7947
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.792
+              },
+              {
+                "section": "Article 2(l) - Definitions",
+                "score": 0.753
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.7494
+              },
+              {
+                "section": "Conclusion",
+                "score": 0.6795
+              }
+            ],
+            "latency_ms": 9
+          }
+        ],
+        "seconds": [
+          7.3
+        ],
+        "recall": 0.0,
+        "hit": false,
+        "rr": 0.0,
+        "recall_all": 0.0,
+        "has_source": true,
+        "citation_correct": false
+      },
+      {
+        "id": "jurisdiction-unclear",
+        "expected_tools": [],
+        "used_tools": [],
+        "tool_correct": true,
+        "answer": "Maaf atas pembatalan penerbangan Anda. Aturan kompensasi bergantung pada rutenya, jadi saya perlu tahu dua hal:\n\n1. Dari bandara mana Anda berangkat?\n2. Ke bandara mana Anda tiba, dan maskapai apa yang Anda pakai?\n\nSetelah itu saya bisa menjelaskan aturan yang berlaku untuk penerbangan Anda.",
+        "sources": [],
+        "tool_trace": [],
+        "seconds": [
+          2.2
+        ],
+        "asked": true
+      },
+      {
+        "id": "both-1",
+        "expected_tools": [
+          "predict_delay",
+          "retrieve"
+        ],
+        "used_tools": [
+          "predict_delay",
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Hasil prediksi itu hanya placeholder (versi \"stub\"), jadi bukan prediksi sungguhan. Angka 50% untuk UA dari EWR ke SFO pada 2027-01-20 pukul 17:00 tidak berarti apa-apa.\n\nPrediksi delay biasanya mengukur peluang berangkat terlambat 15 menit atau lebih. Ambang itu bukan ambang hak penumpang. Delay yang diprediksi tidak otomatis memberi hak atas bantuan atau kompensasi, karena itu bergantung pada delay yang jauh lebih lama dan aturan yang berlaku.\n\nEU 261 kemungkinan besar tidak berlaku. Regulasi itu berlaku untuk penumpang yang berangkat dari bandara di negara anggota UE [1]. Regulasi itu juga berlaku untuk penerbangan dari negara ketiga ke UE, tetapi hanya jika maskapainya maskapai Komunitas [1]. EWR dan SFO sama-sama di AS, dan UA melayani rute domestik. Jadi penerbangan ini tidak memenuhi syarat cakupan tersebut.",
+        "sources": [
+          "Article 3(1) - Scope"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "predict_delay",
+            "arguments": {
+              "airline": "UA",
+              "origin_airport": "EWR",
+              "destination_airport": "SFO",
+              "flight_date": "2027-01-20",
+              "scheduled_departure": "17:00"
+            },
+            "status": "ok",
+            "result": {
+              "probability": 0.5,
+              "label": 0,
+              "model_version": "stub"
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "scope: flights departing from or arriving in EU airport"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 3(1) - Scope",
+                "score": 0.7481
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.7131
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7105
+              },
+              {
+                "section": "Article 17 - Report",
+                "score": 0.7
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6674
+              },
+              {
+                "section": "When and how do I find out how long my flight will be delayed or cancelled?",
+                "score": 0.6602
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.6582
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+                "score": 0.6507
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat (part 2)",
+                "score": 0.6261
+              }
+            ],
+            "latency_ms": 12
+          }
+        ],
+        "seconds": [
+          6.1
+        ],
+        "args_correct": true,
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "notfound-1",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Dokumen EU 261 yang saya temukan tidak menyebutkan ganti rugi untuk koper hilang. Pasal 7 hanya mengatur kompensasi tetap (€250, €400, €600) untuk kasus tertentu, bukan untuk bagasi [4]. Saya tidak menemukan aturan EU 261 tentang bagasi hilang, jadi saya tidak bisa menyebutkan jumlahnya.\n\nDokumen yang ada hanya dari US DOT, dan itu hanya berlaku untuk penerbangan dari atau di dalam AS. Menurut dokumen itu, jika Anda sudah membayar biaya bagasi dan bagasi dinyatakan hilang atau sangat terlambat, Anda berhak atas pengembalian biaya tersebut [1]. Maskapai juga tidak boleh meminta Anda melepaskan hak atas penggantian pengeluaran tambahan akibat bagasi hilang, rusak, atau terlambat [2].\n\nKalau Anda memberi tahu rute dan maskapai Anda, saya bisa memeriksa aturan mana yang berlaku.",
+        "sources": [
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage.",
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 3)",
+          "Article 7(1) - Right to compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for lost or damaged baggage"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage.",
+                "score": 0.7637
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 3)",
+                "score": 0.7553
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+                "score": 0.751
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.7386
+              },
+              {
+                "section": "When will I receive compensation if I am eligible to receive it?",
+                "score": 0.7352
+              },
+              {
+                "section": "Article 7(3) - Right to compensation",
+                "score": 0.7067
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.6899
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.6882
+              },
+              {
+                "section": "Office of Inspector General Memorandum",
+                "score": 0.6015
+              }
+            ],
+            "latency_ms": 14
+          }
+        ],
+        "seconds": [
+          5.1
+        ],
+        "not_found_correct": true
+      },
+      {
+        "id": "new-late-notice",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut EU 261, **maskapai yang mengoperasikan penerbangan** yang harus membuktikannya. Beban pembuktian soal apakah dan kapan penumpang diberi tahu tentang pembatalan ada pada maskapai tersebut [1]. Jadi Anda tidak wajib membuktikan kapan Anda diberi tahu.\n\nAda kewajiban terkait lainnya:\n- Saat memberi tahu pembatalan, maskapai harus menjelaskan kemungkinan transportasi alternatif [2].\n- Maskapai harus memberi setiap penumpang yang terdampak pemberitahuan tertulis tentang aturan kompensasi dan bantuan. Pemberitahuan itu juga harus memuat kontak badan nasional yang ditunjuk [3].",
+        "sources": [
+          "Article 5(4) - Cancellation",
+          "Article 5(2) - Cancellation",
+          "Article 14(2) - Obligation to inform passengers of their rights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "burden of proof informing passengers of cancellation"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 5(4) - Cancellation",
+                "score": 0.8651
+              },
+              {
+                "section": "Article 5(2) - Cancellation",
+                "score": 0.8365
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7851
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.7781
+              },
+              {
+                "section": "How does an airline determine who has to give up their seat?",
+                "score": 0.7451
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7394
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.7382
+              },
+              {
+                "section": "Airlines are required to notify you of your right to a refund.",
+                "score": 0.731
+              },
+              {
+                "section": "Rate of No-Matches Between FAA’s and BTS’ NAS-Attributed Delay Data for Delayed and Canceled Flights (part 3)",
+                "score": 0.7268
+              }
+            ],
+            "latency_ms": 12
+          }
+        ],
+        "seconds": [
+          4.2
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "new-other-airport",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut EU 261, maskapai yang menanggung biayanya. Jika maskapai penerbangan yang mengoperasikan penerbangan menawarkan bandara alternatif untuk kota atau wilayah yang punya beberapa bandara, maskapai itu harus membayar biaya transfer Anda dari bandara alternatif (Bergamo). Tujuannya bisa bandara yang tertera di pemesanan (Malpensa) atau tujuan terdekat lain yang Anda sepakati dengan maskapai [1].\n\nKalau Anda tiba lebih lambat dari jadwal semula, kompensasi bisa dikurangi 50% dalam kondisi tertentu [3]. Itu berdasarkan teks Regulasi 261/2004 dari tahun 2004, tanpa putusan pengadilan atau amendemen yang terbit setelahnya.\n\nSimpan struk transportasi Anda dan minta maskapai mengaturnya atau menggantinya.",
+        "sources": [
+          "Article 8(3) - Right to reimbursement or re-routing",
+          "Article 7(2) - Right to compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "rerouting to another airport, cost of transfer to original airport"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 8(3) - Right to reimbursement or re-routing",
+                "score": 0.7824
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7361
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7347
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.7164
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+                "score": 0.6946
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.6925
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation? (part 2)",
+                "score": 0.6845
+              },
+              {
+                "section": "Voluntarily Giving Up Your Seat (part 2)",
+                "score": 0.6801
+              }
+            ],
+            "latency_ms": 17
+          }
+        ],
+        "seconds": [
+          5.6
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "new-upgrade",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Tidak boleh. Jika maskapai penerbangan yang mengoperasikan penerbangan menempatkan Anda di kelas yang lebih tinggi daripada tiket Anda, maskapai tidak boleh meminta pembayaran tambahan [1].\n\nAturan ini berasal dari Regulation (EC) No 261/2004, yang berlaku untuk penerbangan dari Paris. Teks yang saya gunakan adalah teks tahun 2004, tanpa putusan pengadilan atau amendemen yang terbit kemudian.",
+        "sources": [
+          "Article 10(1) - Upgrading and downgrading"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "passenger placed in higher class than ticket, additional payment"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 10(1) - Upgrading and downgrading",
+                "score": 0.8261
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.7621
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.7336
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price. (part 2)",
+                "score": 0.7158
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7098
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.7087
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.6929
+              },
+              {
+                "section": "Article 12(1) - Further compensation",
+                "score": 0.691
+              }
+            ],
+            "latency_ms": 15
+          }
+        ],
+        "seconds": [
+          3.8
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "new-five-hours",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya, kemungkinan besar bisa. Karena Anda berangkat dari Roma (UE), yang berlaku adalah Regulasi 261/2004.\n\n- Jika keberangkatan tertunda minimal 5 jam, maskapai harus menawarkan pengembalian dana sesuai Pasal 8(1)(a) [8].\n- Pengembalian dana itu berupa biaya penuh tiket, sesuai harga pembelian, untuk bagian perjalanan yang tidak dijalani. Dananya dibayar dalam 7 hari [1].\n- Jika penerbangan itu sudah tidak sesuai lagi dengan tujuan perjalanan awal Anda, bagian yang sudah dijalani juga dikembalikan. Anda juga bisa meminta penerbangan kembali ke titik awal keberangkatan [1].\n\nSyarat 5 jam ini berlaku jika maskapai memperkirakan keterlambatan sampai batas yang ditetapkan Pasal 6(1). Batas itu 2, 3, atau 4 jam, tergantung jarak penerbangan [8].\n\nMinta pengembalian dana secara tegas kepada maskapai, dan jangan naik penerbangan yang tertunda itu.",
+        "sources": [
+          "Article 8(1) - Right to reimbursement or re-routing",
+          "Article 6(1) - Delay"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "reimbursement of ticket when delay and passenger decides not to travel"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.8181
+              },
+              {
+                "section": "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+                "score": 0.8035
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7942
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.78
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.7721
+              },
+              {
+                "section": "Article 10(2) - Upgrading and downgrading",
+                "score": 0.7717
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price. (part 2)",
+                "score": 0.7678
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.7664
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.7134
+              }
+            ],
+            "latency_ms": 12
+          }
+        ],
+        "seconds": [
+          6.4
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "new-phone",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Yes, if your flight is covered by EU 261. A flight leaving Madrid is covered. Passengers must be offered two free telephone calls, telex or fax messages, or emails [1].\n\nThis applies when the airline reasonably expects a delay of at least:\n- 2 hours for flights of 1,500 km or less\n- 3 hours for flights between 1,500 and 3,500 km, and for intra-EU flights over 1,500 km\n- 4 hours for all other flights [3]\n\nIf your delay is shorter than that, the documents don't say you're entitled to free calls. If it is long enough, ask the airline at the check-in counter or boarding gate for the text stating your rights [4].",
+        "sources": [
+          "Article 9(2) - Right to care",
+          "Article 6(1) - Delay",
+          "Article 14(1) - Obligation to inform passengers of their rights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "free telephone calls, emails while waiting for delayed flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 9(2) - Right to care",
+                "score": 0.6921
+              },
+              {
+                "section": "Airlines are required to notify you of your right to a refund.",
+                "score": 0.6905
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.6796
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.6773
+              },
+              {
+                "section": "When and how do I find out how long my flight will be delayed or cancelled?",
+                "score": 0.673
+              },
+              {
+                "section": "Why are flights sometimes delayed for several hours or cancelled?",
+                "score": 0.6686
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.662
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.6509
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.6394
+              }
+            ],
+            "latency_ms": 20
+          }
+        ],
+        "seconds": [
+          4.1
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "new-distance",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut EU 261/2004, jarak diukur dengan metode **rute lingkaran besar (great circle)** [1]. Itu adalah jarak terpendek antara dua titik di permukaan bumi. Jarak ini bukan jarak terbang yang sebenarnya.\n\nTitik acuannya adalah **tujuan akhir**, yaitu tempat tiba terakhir yang kedatangannya tertunda dari jadwal akibat penolakan boarding atau pembatalan [2].\n\nJarak itu menentukan besar kompensasi [2]:\n- Untuk penerbangan sejauh 1.500 km atau kurang, kompensasinya EUR 250.\n- Untuk penerbangan antar-negara Uni Eropa yang lebih dari 1.500 km, kompensasinya EUR 400. Penerbangan lain yang berjarak 1.500–3.500 km juga mendapat EUR 400.\n- Untuk penerbangan lainnya, kompensasinya EUR 600.\n\nDokumen ini adalah teks tahun 2004, tanpa putusan pengadilan atau amendemen yang terbit kemudian. Karena itu, aturan untuk kompensasi keterlambatan bisa berbeda dari yang tertulis di sini.",
+        "sources": [
+          "Article 7(4) - Right to compensation",
+          "Article 7(1) - Right to compensation"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "distance calculation great circle for compensation"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 7(4) - Right to compensation",
+                "score": 0.8212
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.6723
+              },
+              {
+                "section": "International - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.6151
+              },
+              {
+                "section": "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.6094
+              }
+            ],
+            "latency_ms": 13
+          }
+        ],
+        "seconds": [
+          5.6
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "report-causes",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Dokumen yang saya temukan (audit DOT OIG, hanya sebagai latar belakang data) menyebut kategori penyebab delay berikut [1]:\n\n- **Cuaca ekstrem**: kondisi meteorologi signifikan (aktual atau prakiraan), misalnya badai petir, penyemprotan es (deicing), tornado, badai, atau salju [1].\n- **NAS (sistem penerbangan nasional)**: cuaca non-ekstrem, operasi bandara, lalu lintas padat, dan kontrol lalu lintas udara [1].\n- **Pesawat terlambat tiba (late-arriving aircraft)**: penerbangan sebelumnya dengan pesawat yang sama datang terlambat [1].\n- **Keamanan**: evakuasi terminal, pelanggaran keamanan, alat pemeriksaan rusak, atau antrean pemeriksaan lebih dari 29 menit [1].\n\nPenyebab pembatalan memakai kategori yang sama, tetapi tanpa kategori pesawat terlambat tiba [1]. Maskapai hanya wajib melaporkan penyebab untuk keterlambatan kedatangan 15 menit atau lebih, dan hanya untuk tiap penyebab yang menyumbang 5 menit atau lebih [1].\n\nPotongan dokumen yang saya dapat tidak memuat kategori awal, yaitu penyebab dari maskapai sendiri (air carrier). Karena itu daftar di atas mungkin belum lengkap.",
+        "sources": [
+          "Background (part 2)"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "categories of flight delay causes reported by airlines"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Background (part 2)",
+                "score": 0.8196
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.7886
+              },
+              {
+                "section": "Why are flights sometimes delayed for several hours or cancelled?",
+                "score": 0.7884
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.7522
+              },
+              {
+                "section": "Airline Cancellation and Delay Dashboard",
+                "score": 0.7428
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.7391
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.7375
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7132
+              },
+              {
+                "section": "Recital 2",
+                "score": 0.7075
+              }
+            ],
+            "latency_ms": 18
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "air carrier delay cause category definition BTS"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Conclusion",
+                "score": 0.7774
+              },
+              {
+                "section": "Article 2(b) - Definitions",
+                "score": 0.6736
+              },
+              {
+                "section": "Airline Cancellation and Delay Dashboard",
+                "score": 0.6729
+              },
+              {
+                "section": "Article 2(a) - Definitions",
+                "score": 0.6692
+              },
+              {
+                "section": "JetBlue commitments for controllable delays",
+                "score": 0.6668
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.6652
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.6534
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.6533
+              },
+              {
+                "section": "Article 2(c) - Definitions",
+                "score": 0.6531
+              }
+            ],
+            "latency_ms": 19
+          }
+        ],
+        "seconds": [
+          7.5
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "report-differ",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut audit DOT OIG, ada dua penyebab utama (hanya sebagai latar belakang data, bukan hak penumpang):\n\n1. **Sumber data berbeda.** Data BTS berasal dari maskapai, sedangkan data FAA berasal dari pengatur lalu lintas udara (ATC) [1].\n2. **Ambang pencatatan berbeda.** FAA hanya wajib mencatat delay akibat NAS (sistem wilayah udara nasional) yang berdurasi 15 menit atau lebih. BTS umumnya mencatat delay NAS pada semua penerbangan yang terlambat 15 menit atau lebih, apa pun penyebabnya. Karena itu, banyak penerbangan dengan delay NAS di bawah 15 menit tercatat \"tidak cocok\" di FAA [1].\n\nPerbedaan metode itu tidak menjelaskan sebagian besar ketidakcocokan. Audit juga menemukan banyak kasus ketika FAA mencatat delay NAS di bawah 15 menit dan punya penyebabnya, tetapi data maskapai tidak cocok. Hal ini menunjukkan maskapai mungkin kesulitan mengategorikan delay dengan benar dan perlu panduan yang lebih baik [1].",
+        "sources": [
+          "Rate of No-Matches Between FAA’s and BTS’ NAS-Attributed Delay Data for Delayed and Canceled Flights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "FAA delay cause data differs from BTS data"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Rate of No-Matches Between FAA’s and BTS’ NAS-Attributed Delay Data for Delayed and Canceled Flights",
+                "score": 0.8557
+              },
+              {
+                "section": "Why are flights sometimes delayed for several hours or cancelled?",
+                "score": 0.7159
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.7084
+              },
+              {
+                "section": "Airline Cancellation and Delay Dashboard",
+                "score": 0.6959
+              },
+              {
+                "section": "When and how do I find out how long my flight will be delayed or cancelled?",
+                "score": 0.6946
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.6712
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.6657
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.6571
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.6544
+              }
+            ],
+            "latency_ms": 19
+          }
+        ],
+        "seconds": [
+          6.1
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "report-complete",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Tidak. Audit DOT OIG menemukan bahwa BTS tidak punya kontrol untuk memverifikasi bahwa maskapai melaporkan data untuk semua penerbangan [1].\n\n- BTS hanya meminta maskapai mengesahkan bahwa data Form 234 mereka benar dan lengkap menurut sepengetahuan mereka [1].\n- Sampai BTS membuat proses kontrol kualitas, lembaga itu tidak bisa memastikan datanya lengkap [1].\n- Seorang pejabat BTS mengatakan data bisa dibandingkan dengan sumber lain, seperti dataset T-100 BTS atau OAG [1].\n- Pengurangan staf membatasi analisis tambahan. Pada 2016 BTS punya 12 pegawai federal dan 12 kontraktor. Pada 2024 tinggal 6 pegawai federal dan 5 kontraktor [1].\n\nDokumen ini hanya latar belakang kualitas data, bukan hak penumpang.",
+        "sources": [
+          "BTS Does Not Verify That Carriers Report Data for All Flights"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "BTS ensures airlines report all flights data quality"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "BTS Does Not Verify That Carriers Report Data for All Flights",
+                "score": 0.8096
+              },
+              {
+                "section": "Article 17 - Report",
+                "score": 0.6112
+              }
+            ],
+            "latency_ms": 14
+          }
+        ],
+        "seconds": [
+          4.5
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "us-bumped",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Chicago–Denver adalah penerbangan domestik AS yang berangkat dari bandara AS, jadi aturan US DOT berlaku. EU 261 tidak berlaku.\n\nDengan keterlambatan tiba 3 jam, Anda masuk kategori \"lebih dari 2 jam\". Kompensasinya **400% dari harga tiket sekali jalan**. Maskapai boleh membatasinya sampai **$2.150** [6]. Jika 400% harga tiket kurang dari $2.150, Anda menerima 400% itu.\n\nSyarat umumnya [2]:\n- Anda berangkat dari bandara AS.\n- Reservasi Anda terkonfirmasi.\n- Anda check-in dan tiba di gerbang tepat waktu.\n- Maskapai tidak bisa membawa Anda ke tujuan dalam waktu 1 jam dari jadwal kedatangan semula.\n\nKompensasi ini tidak berlaku pada beberapa situasi, misalnya pergantian ke pesawat lebih kecil karena alasan operasional atau keselamatan, atau penerbangan charter [8].",
+        "sources": [
+          "Situations when bumped passengers ARE eligible for compensation:",
+          "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+          "Bumped passengers are NOT eligible for compensation in the following situations:"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for involuntary denied boarding oversold flight domestic"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.8228
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.811
+              },
+              {
+                "section": "Article 4(3) - Denied boarding",
+                "score": 0.7683
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.7665
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7651
+              },
+              {
+                "section": "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.7421
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.7357
+              },
+              {
+                "section": "Bumped passengers are NOT eligible for compensation in the following situations:",
+                "score": 0.7307
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6457
+              }
+            ],
+            "latency_ms": 17
+          }
+        ],
+        "seconds": [
+          5.3
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-delta-meal",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Kemungkinan besar ya. Atlanta–Miami adalah penerbangan domestik AS, jadi yang berlaku adalah aturan US DOT, bukan EU 261.\n\nDelta berkomitmen memberi makanan, atau uang/voucher makan, jika keterlambatan yang disebabkan maskapai membuat Anda menunggu 3 jam atau lebih [1]. Pesawat rusak umumnya masalah yang dikendalikan maskapai, dan keterlambatan Anda 4 jam. Jadi Anda seharusnya memenuhi syarat.\n\nIni komitmen Delta sendiri, yang dicatat di dasbor US DOT. Ini bukan hak hukum umum, dan hanya berlaku untuk keterlambatan yang disebabkan maskapai [1].\n\nJika keterlambatan berlanjut sampai malam, Delta juga berkomitmen memberi hotel dan transportasi ke hotel [1]. Delta tidak berkomitmen memberi kompensasi tunai, kredit, atau mil untuk keterlambatan ini [1].\n\nSilakan minta voucher makan ke petugas Delta di bandara.",
+        "sources": [
+          "Delta commitments for controllable delays"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "Delta commitment meals for controllable delay"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Delta commitments for controllable delays",
+                "score": 0.7883
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.7577
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.757
+              },
+              {
+                "section": "Delta commitments for controllable cancellations",
+                "score": 0.7468
+              },
+              {
+                "section": "Conclusion",
+                "score": 0.6842
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.6614
+              },
+              {
+                "section": "Article 6(2) - Delay",
+                "score": 0.6567
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.6312
+              },
+              {
+                "section": "Recital 18",
+                "score": 0.6255
+              }
+            ],
+            "latency_ms": 17
+          }
+        ],
+        "seconds": [
+          5.6
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-frontier-hotel",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut dokumen US DOT, Frontier tidak berkomitmen menanggung hotel. Penerbangan Denver–Las Vegas adalah rute domestik AS, jadi aturan EU 261 tidak berlaku.\n\nKarena masalah kru termasuk pembatalan yang disebabkan maskapai, ini yang berlaku di dasbor US DOT:\n- **Hotel:** Frontier tidak berkomitmen memberi akomodasi hotel gratis untuk pembatalan yang membuat penumpang menginap. Transportasi darat dari dan ke hotel juga tidak dijanjikan [1].\n- **Yang dijanjikan Frontier:** pindah jadwal ke penerbangan Frontier lain tanpa biaya tambahan, dan makanan atau voucher makan jika menunggu 3 jam atau lebih [1].\n\nItu hanya komitmen Frontier sendiri untuk pembatalan yang disebabkan maskapai. Itu bukan hak hukum umum.\n\nAnda juga berhak atas pengembalian dana jika menolak tawaran penerbangan pengganti. Dana dikembalikan dalam 7 hari kerja untuk kartu kredit, atau 20 hari kalender untuk pembayaran lain [4].\n\nAnda bisa meminta bantuan hotel ke Frontier, tetapi mereka tidak wajib memberikannya. Simpan semua struk.",
+        "sources": [
+          "Frontier commitments for controllable cancellations",
+          "What if the airline offers to rebook me on alternative transportation?"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "Frontier hotel accommodation when airline cancels flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Frontier commitments for controllable cancellations",
+                "score": 0.7804
+              },
+              {
+                "section": "Southwest commitments for controllable cancellations",
+                "score": 0.7415
+              },
+              {
+                "section": "Frontier commitments for controllable delays",
+                "score": 0.7164
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.7145
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.6961
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.6886
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.6862
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.6845
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6346
+              }
+            ],
+            "latency_ms": 11
+          }
+        ],
+        "seconds": [
+          5.8
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-refund",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya. Chicago–Denver adalah penerbangan domestik AS, jadi yang berlaku adalah aturan US DOT.\n\n- Kalau maskapai membatalkan penerbangan, apa pun alasannya, dan Anda memilih tidak bepergian serta tidak menerima kredit, voucer, atau kompensasi lain, Anda berhak atas refund tiket [3].\n- Tiket non-refundable tetap berhak refund jika Anda menolak alternatif yang ditawarkan, misalnya penerbangan pengganti [4].\n- Kalau Anda membeli langsung dari maskapai, refund harus otomatis, tanpa perlu meminta. Refund harus masuk dalam 7 hari kerja untuk kartu kredit, atau 20 hari untuk pembayaran lain. Hitungannya dari saat maskapai tahu Anda menolak tawaran [2]. Dokumen lain menyebut 20 hari kalender untuk pembayaran selain kartu kredit [1].\n- Pastikan Anda menolak tawaran pengganti secara jelas. Kalau Anda tidak menjawab dan tidak terbang, refund tetap harus diberikan, tetapi tenggat dihitung dari keberangkatan penerbangan tersebut [1].\n\nKalau refund tidak datang, Anda bisa mengajukan keluhan ke DOT [4].",
+        "sources": [
+          "What if the airline offers to rebook me on alternative transportation?",
+          "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+          "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+          "What the commitments cover and refunds (part 2)"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "refund when airline cancels flight and passenger declines alternative"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.8537
+              },
+              {
+                "section": "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+                "score": 0.8331
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.8131
+              },
+              {
+                "section": "What the commitments cover and refunds (part 2)",
+                "score": 0.7912
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7873
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.773
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.762
+              },
+              {
+                "section": "Article 5(2) - Cancellation",
+                "score": 0.7509
+              },
+              {
+                "section": "Conclusion",
+                "score": 0.6807
+              }
+            ],
+            "latency_ms": 15
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "United Airlines commitment cancellation refund"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "United commitments for controllable cancellations",
+                "score": 0.8045
+              },
+              {
+                "section": "American commitments for controllable cancellations",
+                "score": 0.7399
+              },
+              {
+                "section": "What the commitments cover and refunds (part 2)",
+                "score": 0.7372
+              },
+              {
+                "section": "Southwest commitments for controllable cancellations",
+                "score": 0.7354
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.6692
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.6532
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.6487
+              },
+              {
+                "section": "Article 2(l) - Definitions",
+                "score": 0.6446
+              },
+              {
+                "section": "Conclusion",
+                "score": 0.6034
+              }
+            ],
+            "latency_ms": 9
+          }
+        ],
+        "seconds": [
+          6.0
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.5,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-cash",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Based on the documents I retrieved, a 3-hour delay doesn't entitle you to cash compensation from a US airline.\n\n- US DOT says each airline sets its own policies for delayed passengers. The Department can hold an airline to a commitment only if the airline has made one [5].\n- The DOT dashboard lists each airline's own commitments, and they cover only delays the airline causes. For example, American commits to a meal or meal voucher for a wait of 3 hours or more. It also commits to rebooking and to a hotel for overnight delays. It does not commit to cash compensation for a wait of 3 hours or more [4].\n- The DOT's fixed compensation amounts apply to denied boarding (bumping) from oversold flights. They don't apply to delays [1].\n- EU 261 doesn't apply to US domestic flights.\n\nIf your flight is badly delayed, ask the airline staff what they'll provide [5]. Tell me which airline you're flying and I can look up its commitments.",
+        "sources": [
+          "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+          "American commitments for controllable delays",
+          "Frequently Asked Questions Am I entitled to money or other compensation beyond a refund from an airline if my flight is significantly delayed or cancelled?"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for domestic flight delay US airlines"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Domestic - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.8109
+              },
+              {
+                "section": "International - Denied Boarding Compensation (DBC) Length of Delay Compensation",
+                "score": 0.7956
+              },
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.7842
+              },
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.7682
+              },
+              {
+                "section": "Frequently Asked Questions Am I entitled to money or other compensation beyond a refund from an airline if my flight is significantly delayed or cancelled?",
+                "score": 0.7674
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7615
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7368
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.7308
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.705
+              }
+            ],
+            "latency_ms": 23
+          }
+        ],
+        "seconds": [
+          4.7
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.25,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-boarded",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Generally, no. Under US DOT rules, an airline can't remove you after you've boarded if both of these are true [4]:\n\n- You checked in before the airline's check-in deadline.\n- A gate agent accepted or scanned your boarding pass and told you to board.\n\nThere are exceptions. An airline may still deny boarding or remove you for a safety, security or health risk. It may also do so for behavior that is obscene, disruptive or otherwise unlawful [4].\n\nBumping from an oversold flight is a different situation. It generally happens before boarding. Passengers bumped that way may be eligible for compensation if they meet certain conditions [3].",
+        "sources": [
+          "Situations when bumped passengers ARE eligible for compensation:",
+          "Can airlines involuntarily bump me after I have boarded the flight?"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "involuntary bumping after boarding oversold flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Bumping",
+                "score": 0.7948
+              },
+              {
+                "section": "Involuntarily Giving Up Your Seat (Bumping)",
+                "score": 0.7717
+              },
+              {
+                "section": "Situations when bumped passengers ARE eligible for compensation:",
+                "score": 0.7658
+              },
+              {
+                "section": "Can airlines involuntarily bump me after I have boarded the flight?",
+                "score": 0.7061
+              },
+              {
+                "section": "Recital 2",
+                "score": 0.6999
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.6566
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6544
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.6441
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.6411
+              }
+            ],
+            "latency_ms": 18
+          }
+        ],
+        "seconds": [
+          4.0
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 0.25,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true
+      },
+      {
+        "id": "us-lost-bag",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Dokumen yang saya temukan tidak menyebutkan jumlah ganti rugi untuk bagasi hilang pada penerbangan domestik AS. Yang disebutkan hanya hal berikut dari US DOT:\n\n- **Pengembalian biaya bagasi:** Jika Anda sudah membayar biaya bagasi dan bagasi dinyatakan hilang atau terlambat signifikan, Anda berhak atas pengembalian biaya itu [2].\n- **Kapan dianggap hilang:** Kebanyakan maskapai menyatakan bagasi hilang 5–14 hari setelah penerbangan, dan ini berbeda antarmaskapai [2].\n- **Kapan dianggap terlambat signifikan:** Untuk penerbangan domestik, bagasi dianggap terlambat signifikan jika tidak diserahkan dalam 12 jam setelah pesawat tiba [2].\n- **Laporan:** Anda harus mengajukan laporan bagasi bermasalah (*mishandled baggage report*) ke maskapai [3].\n- **Biaya tambahan:** Maskapai tidak boleh meminta Anda melepaskan hak atas penggantian biaya insidental akibat bagasi terlambat, hilang, rusak, atau dicuri [5]. Dokumen tidak menyebutkan jumlahnya.\n\nUntuk nilai ganti rugi barang yang hilang, tanyakan langsung ke maskapai Anda atau lihat halaman bagasi DOT.",
+        "sources": [
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage.",
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+          "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 3)"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "compensation for lost baggage domestic flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Article 7(1) - Right to compensation",
+                "score": 0.7623
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage.",
+                "score": 0.762
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 2)",
+                "score": 0.7554
+              },
+              {
+                "section": "If I am entitled to compensation, how is the amount of compensation calculated?",
+                "score": 0.7351
+              },
+              {
+                "section": "Am I entitled to a refund of fees related to checked luggage? In the following situations, consumers are entitled to a refund of fees related to checked luggage. (part 3)",
+                "score": 0.7351
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7135
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7017
+              },
+              {
+                "section": "Article 7(3) - Right to compensation",
+                "score": 0.6858
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.6141
+              }
+            ],
+            "latency_ms": 13
+          }
+        ],
+        "seconds": [
+          5.9
+        ],
+        "not_found_correct": true
+      },
+      {
+        "id": "us-delay-refund",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Ya, kemungkinan besar Anda berhak atas refund. Dallas–Chicago adalah penerbangan domestik AS, jadi yang berlaku adalah aturan US DOT, bukan EU 261.\n\n- Kalau maskapai membatalkan penerbangan, Anda berhak atas refund apa pun alasannya, asalkan Anda memilih tidak terbang atau tidak menerima kredit atau voucher [1].\n- Keterlambatan kedatangan 3 jam atau lebih untuk rute domestik dianggap \"significant delay\". Kalau Anda memilih tidak terbang atau tidak menerima kompensasi alternatif, Anda berhak atas refund [1]. Keterlambatan 4 jam memenuhi batas itu.\n- Jika Anda membeli tiket langsung dari maskapai, refund harus otomatis. Batasnya 7 hari kerja untuk kartu kredit, dan 20 hari kerja untuk pembayaran tunai [4].\n- Jangan menerima penerbangan pengganti, voucher, atau kompensasi lain jika Anda ingin refund [4]. Kalau Anda tetap terbang, Anda tidak berhak refund [3].\n\nSelain itu, American berkomitmen memberi makanan untuk penundaan 3 jam atau lebih, tetapi hanya jika penyebabnya dari pihak maskapai. Itu komitmen maskapai sendiri, bukan hak hukum umum [10].",
+        "sources": [
+          "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+          "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+          "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+          "American commitments for controllable delays"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "refund when passenger chooses not to travel after significant delay"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.8389
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.8295
+              },
+              {
+                "section": "In the following situations, consumers are not entitled to a refund of the ticket price (except under very limited circumstances):",
+                "score": 0.828
+              },
+              {
+                "section": "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+                "score": 0.8229
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7871
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7799
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7721
+              },
+              {
+                "section": "Article 7(2) - Right to compensation",
+                "score": 0.7702
+              },
+              {
+                "section": "BTS’ Unclear Guidance Results in Airlines Reporting Cause Data Inconsistently",
+                "score": 0.7397
+              }
+            ],
+            "latency_ms": 22
+          },
+          {
+            "step": 2,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "American Airlines commitments for controllable delays"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "American commitments for controllable delays",
+                "score": 0.8771
+              },
+              {
+                "section": "What the commitments cover and refunds",
+                "score": 0.8492
+              },
+              {
+                "section": "American commitments for controllable cancellations",
+                "score": 0.8287
+              },
+              {
+                "section": "United commitments for controllable delays",
+                "score": 0.8264
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.765
+              },
+              {
+                "section": "Recital 15",
+                "score": 0.741
+              },
+              {
+                "section": "Article 6(1) - Delay",
+                "score": 0.7296
+              },
+              {
+                "section": "Article 14(2) - Obligation to inform passengers of their rights",
+                "score": 0.7261
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.7115
+              }
+            ],
+            "latency_ms": 10
+          }
+        ],
+        "seconds": [
+          6.4
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-refund-time",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Under US DOT rules, if you paid by credit card, the airline must refund you within 7 business days. [1]\n\n- **When it applies:** You're entitled to a refund if the airline cancels your flight, whatever the reason, and you choose not to travel or accept credits, vouchers or other compensation. [4]\n- **When the clock starts:** It starts once the airline knows you don't accept the alternative. For example, you reject a rebooking offer or don't respond to it. [1]\n- **If you don't respond and don't fly:** The 7 business days run from when the delayed, changed or alternative flight departs from its destination. [2]\n- **No request needed:** If you bought directly from the airline, the refund should be automatic. [1][2]\n- **Cash or check:** The deadline is 20 days instead. [1][2]",
+        "sources": [
+          "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+          "What if the airline offers to rebook me on alternative transportation?",
+          "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price."
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "refund timeframe to credit card after airline cancels flight"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "What should I do if I am entitled to a refund and would like to receive one from an airline?",
+                "score": 0.8363
+              },
+              {
+                "section": "What if the airline offers to rebook me on alternative transportation?",
+                "score": 0.8272
+              },
+              {
+                "section": "Can I cancel a ticket reservation or purchase within 24 hours of booking?",
+                "score": 0.8032
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7885
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.7689
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.7249
+              },
+              {
+                "section": "Article 8(1) - Right to reimbursement or re-routing",
+                "score": 0.7244
+              },
+              {
+                "section": "Article 3(2) - Scope",
+                "score": 0.7214
+              },
+              {
+                "section": "Background (part 2)",
+                "score": 0.6796
+              }
+            ],
+            "latency_ms": 19
+          }
+        ],
+        "seconds": [
+          4.5
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      },
+      {
+        "id": "us-24h",
+        "expected_tools": [
+          "retrieve"
+        ],
+        "used_tools": [
+          "retrieve"
+        ],
+        "tool_correct": true,
+        "answer": "Menurut aturan US DOT, bisa, tetapi dengan syarat.\n\n- Jika tiket dibeli minimal 7 hari sebelum jadwal keberangkatan, maskapai wajib memilih salah satu. Maskapai bisa mengizinkan pembatalan dengan pengembalian dana penuh tanpa penalti selama 24 jam. Maskapai juga bisa menahan reservasi pada harga yang ditawarkan selama 24 jam tanpa pembayaran. Maskapai tidak wajib menawarkan keduanya, jadi periksa kebijakan maskapai sebelum membeli [1].\n- Jika maskapai meminta pembayaran saat reservasi, Anda harus bisa membatalkannya dalam 24 jam dan menerima pengembalian dana penuh [1].\n- Perubahan tiket, misalnya ganti tanggal atau koreksi nama, tidak wajib gratis [1].\n- Aturan 24 jam ini tidak berlaku untuk tiket yang dibeli lewat agen perjalanan atau agen online. Hubungi agen tersebut lebih dulu untuk meminta refund [3].",
+        "sources": [
+          "Can I cancel a ticket reservation or purchase within 24 hours of booking?",
+          "Does the 24-hour refund/reservation requirement apply to tickets purchased or reserved through a travel agent or online travel agency?"
+        ],
+        "tool_trace": [
+          {
+            "step": 1,
+            "tool": "retrieve",
+            "arguments": {
+              "query": "cancel ticket free within 24 hours of purchase"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "section": "Can I cancel a ticket reservation or purchase within 24 hours of booking?",
+                "score": 0.7873
+              },
+              {
+                "section": "Can I cancel a ticket reservation or purchase within 24 hours of booking? (part 2)",
+                "score": 0.75
+              },
+              {
+                "section": "Does the 24-hour refund/reservation requirement apply to tickets purchased or reserved through a travel agent or online travel agency?",
+                "score": 0.7265
+              },
+              {
+                "section": "Am I entitled to a refund of the ticket price? In the following situations, consumers are entitled to a refund of the ticket price.",
+                "score": 0.7014
+              },
+              {
+                "section": "Recital 12",
+                "score": 0.6525
+              },
+              {
+                "section": "Article 5(1) - Cancellation",
+                "score": 0.6496
+              },
+              {
+                "section": "Recital 10",
+                "score": 0.6444
+              },
+              {
+                "section": "Article 14(1) - Obligation to inform passengers of their rights",
+                "score": 0.6444
+              }
+            ],
+            "latency_ms": 16
+          }
+        ],
+        "seconds": [
+          6.0
+        ],
+        "recall": 1.0,
+        "hit": true,
+        "rr": 1.0,
+        "recall_all": 1.0,
+        "has_source": true,
+        "citation_correct": true,
+        "key_fact": true
+      }
+    ]
+  }
+}

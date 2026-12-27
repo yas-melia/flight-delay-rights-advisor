@@ -5,6 +5,7 @@
 #   qdrant   -> doc-ingest
 #   api (FastAPI) -> ui (Next.js) -> caddy (HTTPS otomatis)
 # ==============================================================================
+name: gatewise-integration
 services:
   postgres:
     image: postgres:16
@@ -22,6 +23,7 @@ services:
 
   qdrant:
     image: qdrant/qdrant:v1.20.4
+    ports: ["127.0.0.1:${QDRANT_HOST_PORT:-6334}:6333"]
     restart: unless-stopped
     volumes:
       - qdrant_data:/qdrant/storage
@@ -45,12 +47,12 @@ services:
       START_MONTH: ${START_MONTH:-2015-01}
       END_MONTH: ${END_MONTH:-2015-12}
     volumes:
-      - ${RAW_DIR:-./data}:/work/data
-      - ./reports:/work/reports
+      - ./pipeline/data:/work/data
+      - ./pipeline/reports:/work/reports
 
   doc-ingest:
     build: ./llm
-    image: gatewise-llm
+    image: gatewise-integration-llm
     depends_on:
       qdrant:
         condition: service_healthy
@@ -69,7 +71,7 @@ services:
       - "--default-artifact-root=mlflow-artifacts:/"
       - "--artifacts-destination=/mlflow/artifacts"
     ports:
-      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:${MLFLOW_HOST_PORT:-5001}:5000"
     volumes:
       - mlflowdb:/mlflow/db
       - mlflowartifacts:/mlflow/artifacts
@@ -87,7 +89,7 @@ services:
       start_period: 30s
 
   trainer:
-    build: ./model-mlflow
+    build: ./ml
     depends_on:
       postgres:
         condition: service_healthy
@@ -104,16 +106,18 @@ services:
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_EXPERIMENT: flight-delay-dep15
       MODEL_NAME: ${MODEL_NAME:-flight-delay}
+      TRAIN_MAX_ROWS: ${TRAIN_MAX_ROWS:-1000000}
       DATA_DIR: /data
       REPORTS_DIR: /reports
-      CSV_SNAPSHOT: /reports/flights_clean.csv.gz
+      CSV_SNAPSHOT: /pipeline-reports/flights_clean.csv.gz
     volumes:
-      - ${RAW_DIR:-./data}:/data
-      - ./reports:/reports
+      - ./pipeline/data:/data
+      - ./ml/reports:/reports
+      - ./pipeline/reports:/pipeline-reports:ro
     command: ["python", "-m", "src.run_training", "--if-missing"]
 
   ml-api:
-    build: ./model-mlflow
+    build: ./ml
     restart: unless-stopped
     depends_on:
       mlflow:
@@ -170,7 +174,7 @@ services:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-5.5}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${PREDICT_HOST_PORT:-8001}:8000"
     healthcheck:
       test:
         [
@@ -195,7 +199,7 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${UI_HOST_PORT:-3000}:3000"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
       interval: 15s
@@ -212,14 +216,34 @@ services:
       ui:
         condition: service_healthy
     environment:
-      DOMAIN: ${DOMAIN:-localhost}
+      DOMAIN: ${DOMAIN:-:80}
     ports:
-      - "80:80"
-      - "443:443"
+      - "${PUBLIC_BIND_HOST:-127.0.0.1}:${PUBLIC_HTTP_PORT:-8080}:80"
+      - "${PUBLIC_BIND_HOST:-127.0.0.1}:${PUBLIC_HTTPS_PORT:-8443}:443"
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+
+  chat:
+    image: gatewise-integration-llm
+    profiles: ["cli"]
+    command: ["python", "-m", "llm.cli"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      doc-ingest:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-5.5}
+      PREDICT_URL: http://api:8000/predict
+    volumes:
+      - ./llm/logs:/app/logs
+      - ./llm/eval/results:/app/llm/eval/results
 
 volumes:
   pgdata:

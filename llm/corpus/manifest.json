@@ -1,0 +1,65 @@
+[
+  {
+    "id": "32004R0261",
+    "kind": "regulation",
+    "file": "eu261-2004_2026-12-21.pdf",
+    "title": "Regulation (EC) No 261/2004",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32004R0261",
+    "retrieved_on": "2026-12-21",
+    "sha256": "0bc674dcda058dfb3bf43bd8374e4e4472b89b2c91fc17a5041e7c00610b20ef"
+  },
+  {
+    "id": "AV2025003",
+    "kind": "report",
+    "file": "dot-oig-av2025003_2026-12-21.pdf",
+    "title": "DOT OIG Audit Report AV2025003 (2024)",
+    "url": "https://www.oig.dot.gov/sites/default/files/library-items/DOT%20Flight%20Delays%20and%20Cancellations%20Final%20Report_10.23.2024.pdf",
+    "pages": [
+      4,
+      20
+    ],
+    "min_font_size": 10.5,
+    "retrieved_on": "2026-12-21",
+    "sha256": "37b87bea242861f440b2c4698cf546bc4c9008feee00313d10c1f0c0af02b0e9"
+  },
+  {
+    "id": "US-DOT-BUMPING",
+    "kind": "us_rights",
+    "file": "us-dot-bumping-oversales_2026-12-21.pdf",
+    "title": "US DOT: Bumping & Oversales (updated 2025-09-26)",
+    "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/bumping-oversales",
+    "page_heading": "Bumping & Oversales",
+    "skip_headings": [
+      "Top Issues"
+    ],
+    "retrieved_on": "2026-12-21",
+    "sha256": "1273db664ffbf01dd2d30e6bc35c69f101239a5f001bb02288d5930e647538f7"
+  },
+  {
+    "id": "US-DOT-DASHBOARD",
+    "kind": "us_rights",
+    "file": "us-dot-delay-dashboard_2026-12-21.pdf",
+    "title": "US DOT: Airline Cancellation and Delay Dashboard (updated 2025-09-11)",
+    "url": "https://www.transportation.gov/airconsumer/airline-cancellation-delay-dashboard",
+    "page_heading": "Airline Cancellation and Delay Dashboard",
+    "skip_headings": [
+      "Highlight a single carrier",
+      "Airlines' Customer Service Plans"
+    ],
+    "retrieved_on": "2026-12-21",
+    "sha256": "e03bd5b04cbda34e521ca2c735d45da589f4519c89f3158c6e2a5982f799a4b5"
+  },
+  {
+    "id": "US-DOT-REFUNDS",
+    "kind": "us_rights",
+    "file": "us-dot-refunds_2026-12-21.pdf",
+    "title": "US DOT: Refunds (updated 2025-11-07)",
+    "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+    "page_heading": "Refunds",
+    "skip_headings": [
+      "Top Questions"
+    ],
+    "retrieved_on": "2026-12-21",
+    "sha256": "5c7dffde3c5f37369ccd4e0bc72f7de32a865188d8ce5b1cd1fab3cd9fc6843f"
+  }
+]

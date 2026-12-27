@@ -156,14 +156,10 @@ def _lookup_route_distance_db(origin: str, destination: str) -> int | None:
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT distance
+                    SELECT ROUND(AVG(distance))::int
                     FROM flights_clean
-                    WHERE month = 12
-                      AND (
-                        (origin_airport = %s AND destination_airport = %s)
-                        OR (origin_airport = %s AND destination_airport = %s)
-                      )
-                    LIMIT 1
+                    WHERE (origin_airport = %s AND destination_airport = %s)
+                       OR (origin_airport = %s AND destination_airport = %s)
                     """,
                     (origin, destination, destination, origin),
                 )
@@ -270,19 +266,7 @@ def run_chat(session_id: str, message: str) -> ChatResponse:
                 500, "CHAT_INTERNAL_ERROR", "Terjadi kesalahan saat memproses chat"
             ) from exc
 
-    # Mode standalone dengan OPENROUTER_API_KEY aktif (sebelum modul llm/ digabung)
-    if config.OPENROUTER_API_KEY:
-        from .standalone_llm import run_standalone_openrouter_chat
-
-        try:
-            return run_standalone_openrouter_chat(session_id, message, run_prediction)
-        except httpx.HTTPError as exc:
-            log.warning("OpenRouter API gagal: %s", exc)
-            raise APIError(
-                502, "LLM_UPSTREAM_ERROR", "Gagal menghubungi OpenRouter LLM"
-            ) from exc
-
-    # Fallback mode offline (ketika modul llm dan OPENROUTER_API_KEY belum terpasang)
+    # Fallback mode standalone (ketika branch feat/agent-rag belum digabung ke workspace ini)
     return _standalone_chat_fallback(message)
 
 
@@ -337,7 +321,8 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            WHERE month = 12 AND origin_airport = %s
+                            WHERE origin_airport = %s
+                            ORDER BY scheduled_departure ASC
                             LIMIT %s
                             """,
                             (origin_filter, limit),
@@ -348,7 +333,7 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            WHERE month = 12
+                            ORDER BY flight_date DESC, scheduled_departure ASC
                             LIMIT %s
                             """,
                             (limit,),
@@ -417,7 +402,7 @@ def check_dependencies() -> dict[str, ServiceCheck]:
     # 1. Model service
     if config.MODEL_SERVICE_URL:
         try:
-            resp = httpx.get(f"{config.MODEL_SERVICE_URL}/health", timeout=1.0)
+            resp = httpx.get(f"{config.MODEL_SERVICE_URL}/health", timeout=3.0)
             ok = resp.status_code == 200
             checks["model"] = ServiceCheck(
                 status="ok" if ok else "degraded",
@@ -431,7 +416,7 @@ def check_dependencies() -> dict[str, ServiceCheck]:
     # 2. Qdrant
     if config.QDRANT_URL:
         try:
-            resp = httpx.get(f"{config.QDRANT_URL}/readyz", timeout=1.0)
+            resp = httpx.get(f"{config.QDRANT_URL}/readyz", timeout=3.0)
             checks["qdrant"] = ServiceCheck(
                 status="ok" if resp.status_code == 200 else "degraded",
                 detail=f"HTTP {resp.status_code}",
@@ -453,10 +438,6 @@ def check_dependencies() -> dict[str, ServiceCheck]:
         checks["llm"] = ServiceCheck(status="ok", detail=config.OPENROUTER_MODEL)
     elif llm_installed:
         checks["llm"] = ServiceCheck(status="degraded", detail="OPENROUTER_API_KEY belum diisi")
-    elif config.OPENROUTER_API_KEY:
-        checks["llm"] = ServiceCheck(
-            status="ok", detail=f"standalone-openrouter ({config.OPENROUTER_MODEL})"
-        )
     else:
         checks["llm"] = ServiceCheck(status="standalone", detail="Modul llm belum terpasang")
 
