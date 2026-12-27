@@ -40,6 +40,9 @@ cp -n .env.example .env
 
 Pastikan variabel berikut terisi di `.env`:
 - `DOMAIN=gatewise.domainanda.com`
+- `PUBLIC_BIND_HOST=0.0.0.0`
+- `PUBLIC_HTTP_PORT=80`
+- `PUBLIC_HTTPS_PORT=443`
 - `NEXT_PUBLIC_API_URL=/api`
 - `CORS_ORIGINS=https://gatewise.domainanda.com`
 - `POSTGRES_PASSWORD`, `APP_PASSWORD`, `OPENROUTER_API_KEY`

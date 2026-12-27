@@ -17,21 +17,27 @@ Pipeline, RAG dan modul ML telah disatukan dalam satu konfigurasi Docker Compose
 
 ```mermaid
 flowchart LR
-    CSV["Flight dataset"] --> PIPE["Ingestion & cleaning"]
-    PIPE --> DB[("PostgreSQL")]
-    DB --> ML["Training & evaluation"]
-    ML --> REG["MLflow Model Registry"]
-    REG --> PRED["Prediction service"]
-    PDF["Passenger rights documents"] --> EMB["Chunking & embedding"]
-    EMB --> Q[("Qdrant")]
-    UI["Departure board & Chat"] --> API["FastAPI"]
-    API --> LLM["Claude Sonnet 5.5"]
-    API --> PRED
-    LLM -->|Prediction tool| API
-    LLM -->|Retrieval tool| Q
-    PRED --> API
-    Q --> LLM
-    LLM --> API
+    subgraph Data["Data & Model Pipeline"]
+        CSV["Flight CSV (US DOT)"] --> PIPE["pipeline"]
+        PIPE --> DB[("PostgreSQL")]
+        DB --> TRAIN["trainer"]
+        TRAIN --> REG["MLflow Registry"]
+        PDF["Dokumen Regulasi (EU 261 / US DOT)"] --> ING["doc-ingest"]
+        ING --> Q[("Qdrant")]
+    end
+
+    subgraph Runtime["Aplikasi & Deployment"]
+        USER["User Browser"] --> CADDY["Caddy (Reverse Proxy / HTTPS)"]
+        CADDY --> UI["ui (Next.js)"]
+        CADDY --> API["api (FastAPI)"]
+        UI -->|/api/*| CADDY
+        API --> MLAPI["ml-api (Champion Model)"]
+        REG -.-> MLAPI
+        API --> DB
+        API --> LLM["LLM (OpenRouter)"]
+        LLM <-->|Retrieval| Q
+        LLM <-->|Predict| API
+    end
 ```
 
 Arsitektur di atas menggambarkan target aplikasi dengan UI web. Antarmuka web, chatbot CLI, dan Prediction API tersedia untuk pengujian integrasi. LLM menentukan kapan perlu melakukan retrieval, memanggil model prediksi, atau menjawab langsung melalui tool calling.

@@ -218,8 +218,8 @@ services:
     environment:
       DOMAIN: ${DOMAIN:-:80}
     ports:
-      - "127.0.0.1:${PUBLIC_HTTP_PORT:-8080}:80"
-      - "127.0.0.1:${PUBLIC_HTTPS_PORT:-8443}:443"
+      - "${PUBLIC_BIND_HOST:-127.0.0.1}:${PUBLIC_HTTP_PORT:-8080}:80"
+      - "${PUBLIC_BIND_HOST:-127.0.0.1}:${PUBLIC_HTTPS_PORT:-8443}:443"
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
