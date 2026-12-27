@@ -121,22 +121,22 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
   }
 
   return (
-    <section className="flex h-[680px] flex-col rounded-lg border border-zinc-800 bg-zinc-900/60">
+    <section className="flex h-[680px] flex-col rounded-2xl border border-slate-800 bg-slate-900/70">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
         <div className="flex items-center gap-2">
-          <Bot className="h-4 w-4 text-zinc-400" />
+          <Bot className="h-4 w-4 text-amber-400" />
           <div>
-            <h2 className="text-sm font-semibold text-zinc-100">Chat Asisten</h2>
-            <p className="text-[11px] text-zinc-400">
-              Prediksi delay &amp; hak penumpang (US DOT / EU 261)
+            <h2 className="text-sm font-semibold text-white">Gatewise Advisor Chat</h2>
+            <p className="text-[11px] text-slate-400">
+              Tool calling: prediksi delay MLflow &amp; hak penumpang bersumber (US DOT / EU 261)
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs text-zinc-300 hover:bg-zinc-700 hover:text-zinc-100"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:border-amber-400/50 hover:text-white"
         >
           <RotateCcw className="h-3.5 w-3.5" /> Reset
         </button>
@@ -147,11 +147,12 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
         {/* Empty state */}
         {messages.length === 0 && !loading && (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-5 max-w-md">
-              <h3 className="text-sm font-semibold text-zinc-100">
-                Tanyakan Peluang Delay atau Hak Penumpang
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 max-w-md">
+              <Bot className="mx-auto h-8 w-8 text-amber-400" />
+              <h3 className="mt-3 text-sm font-semibold text-white">
+                Tanyakan Peluang Delay &amp; Hak Penumpang Anda
               </h3>
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-slate-400">
                 Sebutkan maskapai, rute (mis. JFK ke LAX), tanggal, dan jam keberangkatan untuk cek
                 atau membandingkan risiko delay, atau tanyakan hak penumpang (US DOT / EU 261).
               </p>
@@ -161,7 +162,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 transition hover:border-zinc-600 hover:text-zinc-100"
+                    className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800"
                   >
                     {prompt}
                   </button>
@@ -177,16 +178,16 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
             className={`flex gap-2.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
             {msg.role === "assistant" && (
-              <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-zinc-400">
+              <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
                 <Bot className="h-4 w-4" />
               </div>
             )}
 
             <div
-              className={`max-w-[85%] space-y-2.5 rounded-lg px-3.5 py-2.5 text-sm ${
+              className={`max-w-[85%] space-y-2.5 rounded-2xl px-4 py-3 text-sm ${
                 msg.role === "user"
-                  ? "bg-zinc-100 text-zinc-950"
-                  : "border border-zinc-800 bg-zinc-950 text-zinc-200"
+                  ? "bg-amber-400 text-slate-950 font-medium"
+                  : "border border-slate-800 bg-slate-950/80 text-slate-100"
               }`}
             >
               <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
@@ -198,7 +199,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
               {msg.sources && msg.sources.length > 0 && (
                 <div className="pt-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
                       <BookOpen className="h-3 w-3" /> Sumber:
                     </span>
                     {msg.sources.map((src) => (
@@ -206,7 +207,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
                         key={src.number}
                         type="button"
                         onClick={() => setActiveSource(src)}
-                        className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 font-mono text-[11px] text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
                         title={`${src.title} — ${src.section}`}
                       >
                         [{src.number}] {src.section ? src.section.slice(0, 26) : src.title.slice(0, 26)}
@@ -218,11 +219,11 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
 
               {/* Collapsible Tool Trace */}
               {msg.tool_trace && msg.tool_trace.length > 0 && (
-                <div className="border-t border-zinc-800 pt-2">
+                <div className="border-t border-slate-800/80 pt-2">
                   <button
                     type="button"
                     onClick={() => setOpenTraceId(openTraceId === msg.id ? null : msg.id)}
-                    className="inline-flex items-center gap-1 text-[11px] text-zinc-500 hover:text-zinc-300"
+                    className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-200"
                   >
                     <Wrench className="h-3 w-3" />
                     Tool trace ({msg.tool_trace.length})
@@ -233,14 +234,14 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
                     )}
                   </button>
                   {openTraceId === msg.id && (
-                    <div className="mt-2 space-y-1.5 rounded-md bg-zinc-900 p-2 font-mono text-[11px] text-zinc-300">
+                    <div className="mt-2 space-y-1.5 rounded-lg bg-slate-900 p-2 font-mono text-[11px] text-slate-300">
                       {msg.tool_trace.map((t) => (
                         <div key={t.step} className="flex flex-wrap items-center justify-between gap-2">
                           <span>
-                            #{t.step} <strong className="text-zinc-100">{t.tool}</strong> (
+                            #{t.step} <strong className="text-amber-300">{t.tool}</strong> (
                             {t.status})
                           </span>
-                          <span className="text-zinc-500">{t.latency_ms} ms</span>
+                          <span className="text-slate-500">{t.latency_ms} ms</span>
                         </div>
                       ))}
                     </div>
@@ -250,7 +251,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
 
               <div
                 className={`text-[10px] ${
-                  msg.role === "user" ? "text-zinc-600 text-right" : "text-zinc-500"
+                  msg.role === "user" ? "text-slate-800/70 text-right" : "text-slate-500"
                 }`}
               >
                 {msg.timestamp}
@@ -258,7 +259,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
             </div>
 
             {msg.role === "user" && (
-              <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-zinc-400">
+              <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
                 <User className="h-4 w-4" />
               </div>
             )}
@@ -268,18 +269,18 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
         {/* Loading state */}
         {loading && (
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-zinc-400">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
               <Bot className="h-4 w-4 animate-pulse" />
             </div>
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-zinc-400">
-              Memproses...
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-xs text-slate-400">
+              Gatewise sedang memeriksa dokumen &amp; model...
             </div>
           </div>
         )}
 
         {/* Error banner */}
         {error && (
-          <div className="flex items-start gap-2 rounded-md border border-rose-500/25 bg-rose-500/10 p-3 text-xs text-rose-300">
+          <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -294,22 +295,22 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
           e.preventDefault();
           void sendMessage(input);
         }}
-        className="border-t border-zinc-800 p-3"
+        className="border-t border-slate-800 p-3"
       >
         <div className="flex gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Tanyakan risiko delay atau hak penumpang..."
+            placeholder="Tanyakan risiko delay atau hak penumpang Anda..."
             maxLength={1000}
             disabled={loading}
-            className="flex-1 rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none disabled:opacity-50"
+            className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-3.5 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-300 disabled:opacity-50"
           >
             <Send className="h-4 w-4" /> Kirim
           </button>
