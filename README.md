@@ -15,24 +15,7 @@ Pipeline, RAG dan modul ML telah disatukan dalam satu konfigurasi Docker Compose
 
 ## Arsitektur
 
-```mermaid
-flowchart LR
-    CSV["Flight dataset"] --> PIPE["Ingestion & cleaning"]
-    PIPE --> DB[("PostgreSQL")]
-    DB --> ML["Training & evaluation"]
-    ML --> REG["MLflow Model Registry"]
-    REG --> PRED["Prediction service"]
-    PDF["Passenger rights documents"] --> EMB["Chunking & embedding"]
-    EMB --> Q[("Qdrant")]
-    UI["Departure board & Chat"] --> API["FastAPI"]
-    API --> LLM["Claude Sonnet 5.5"]
-    API --> PRED
-    LLM -->|Prediction tool| API
-    LLM -->|Retrieval tool| Q
-    PRED --> API
-    Q --> LLM
-    LLM --> API
-```
+![Arsitektur Gatewise: asisten melalui OpenRouter menghubungkan chat ke prediksi MLflow dan pencarian regulasi di Qdrant](docs/Arsitektur%20Aplikasi.png)
 
 Arsitektur di atas menggambarkan target aplikasi dengan UI web. Antarmuka web, chatbot CLI, dan Prediction API tersedia untuk pengujian integrasi. LLM menentukan kapan perlu melakukan retrieval, memanggil model prediksi, atau menjawab langsung melalui tool calling.
 
