@@ -65,8 +65,9 @@ TOOLS = [
             "name": "predict_delay",
             "description": (
                 "Predict the probability that a US domestic flight departs at least 15 minutes "
-                "late. Call it only when the user has given all five details. Never guess or "
-                "fill in a missing detail; ask the user instead."
+                "late. Call it only when all five details are known. Never guess a missing "
+                "detail; ask the user instead. To compare options, call it once per option; only "
+                "the compared detail may use example values, which you must disclose."
             ),
             "parameters": {
                 "type": "object",

@@ -15,6 +15,35 @@ Pipeline, RAG dan modul ML telah disatukan dalam satu konfigurasi Docker Compose
 
 ## Arsitektur
 
+### Alur data dan deployment
+
+```mermaid
+flowchart LR
+    subgraph Data["Data & Model Pipeline"]
+        CSV["Flight CSV (US DOT)"] --> PIPE["pipeline"]
+        PIPE --> DB[("PostgreSQL")]
+        DB --> TRAIN["trainer"]
+        TRAIN --> REG["MLflow Registry"]
+        PDF["Dokumen Regulasi (EU 261 / US DOT)"] --> ING["doc-ingest"]
+        ING --> Q[("Qdrant")]
+    end
+
+    subgraph Runtime["Aplikasi & Deployment"]
+        USER["User Browser"] --> CADDY["Caddy (Reverse Proxy / HTTPS)"]
+        CADDY --> UI["ui (Next.js)"]
+        CADDY --> API["api (FastAPI)"]
+        UI -->|/api/*| CADDY
+        API --> MLAPI["ml-api (Champion Model)"]
+        REG -.-> MLAPI
+        API --> DB
+        API --> LLM["LLM (OpenRouter)"]
+        LLM <-->|Retrieval| Q
+        LLM <-->|Predict| API
+    end
+```
+
+### Alur percakapan dan pemilihan tool
+
 ![Arsitektur Gatewise: asisten melalui OpenRouter menghubungkan chat ke prediksi MLflow dan pencarian regulasi di Qdrant](docs/Arsitektur%20Aplikasi.png)
 
 Arsitektur di atas menggambarkan target aplikasi dengan UI web. Antarmuka web, chatbot CLI, dan Prediction API tersedia untuk pengujian integrasi. LLM menentukan kapan perlu melakukan retrieval, memanggil model prediksi, atau menjawab langsung melalui tool calling.
@@ -82,7 +111,7 @@ Setelah API sehat dan indexing selesai, jalankan chatbot melalui terminal:
 docker compose run --rm chat
 ```
 
-Contoh pertanyaan: *Berapa peluang delay AA dari JFK ke LAX tanggal 2015-12-23 pukul 08:30?* dan *Apa hak penumpang jika penerbangan domestik AS dibatalkan?*
+Contoh pertanyaan: *Bandingkan peluang delay AA dari JFK ke LAX tanggal 2015-12-23 pukul 08:30 dan 17:30.* dan *Apa hak penumpang jika penerbangan domestik AS dibatalkan?*
 
 Untuk menghentikan layanan, jalankan `docker compose down`. Volume Docker mempertahankan data dan registry. Akses antarmuka melalui http://localhost:8080. Validasi UI pada stack terbaru dan deployment publik masih diperlukan.
 
@@ -181,6 +210,7 @@ Dokumen diproses melalui chunking, pembentukan embedding, dan indexing ke Qdrant
 | Sapaan | Jawaban langsung |
 | Hak penumpang | Retrieval dokumen |
 | Probabilitas delay | Memanggil model prediksi |
+| Perbandingan risiko delay | Membandingkan hingga empat opsi berdasarkan jam, hari, maskapai, atau rute |
 | Detail penerbangan belum lengkap | Meminta informasi tambahan |
 | Prediksi dan hak penumpang | Menggunakan kedua tool sesuai kebutuhan |
 
@@ -210,7 +240,7 @@ Evaluasi menggunakan 49 skenario pengujian. Berikut hasil satu eksperimen menggu
 | POST | `/predict` | Menghasilkan probabilitas dan label delay dari model champion |
 | GET | `/health` | Memeriksa kesiapan dan versi model |
 | Chat CLI | `docker compose run --rm chat` | Tool calling untuk prediksi dan retrieval |
-| POST | `/chat` | Kontrak untuk integrasi web yang masih dalam pengembangan |
+| POST | `/chat` | Menjawab pertanyaan dari antarmuka web dengan tool prediksi atau pencarian regulasi |
 
 Contoh input `POST /predict`:
 
@@ -224,7 +254,7 @@ Contoh input `POST /predict`:
 }
 ```
 
-Response memuat `probability`, `label`, `model_version`, `threshold`, dan `delayed_ge_15`. RAG menggunakan tiga field pertama. Model version memungkinkan penelusuran versi champion yang memberikan prediksi. Rute yang tidak tercatat ditolak dengan kode `ROUTE_NOT_FOUND`.
+API aplikasi mengembalikan `probability`, `label`, dan `model_version`. API model internal juga mengembalikan `threshold` dan `delayed_ge_15`. Untuk perbandingan, chatbot menampilkan risiko keberangkatan terlambat minimal 15 menit per opsi dan selisihnya dalam poin persentase.
 
 ## Pengujian dan keamanan
 
