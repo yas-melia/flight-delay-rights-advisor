@@ -13,16 +13,38 @@ import {
   Wrench,
 } from "lucide-react";
 import { GatewiseApiError, postChat } from "@/lib/api";
-import type { ChatMessage, SourceItem } from "@/lib/types";
+import type { ChatMessage, PredictResponse, SourceItem } from "@/lib/types";
 import { PredictionCard } from "./PredictionCard";
 import { SourceModal } from "./SourceModal";
 
 const STARTER_PROMPTS = [
-  "Halo, apa yang bisa kamu bantu?",
-  "Penerbangan AA dari JFK ke LAX tanggal 2026-12-23 jam 17:30, berapa peluang delay-nya?",
+  "Penerbangan AA dari JFK ke LAX tanggal 2015-12-23 jam 08:30, berapa peluang delay-nya?",
+  "Bandingkan peluang delay AA JFK ke LAX tanggal 2015-12-23 jam 08:30 vs 17:30",
   "Apa hak penumpang jika penerbangan dari Paris ke Jakarta ditunda 4 jam menurut EU 261?",
   "Jika penerbangan domestik AS saya dibatalkan maskapai, apakah saya berhak refund penuh?",
 ];
+
+function ChatPredictions({ message }: { message: ChatMessage }) {
+  const calls = message.tool_trace?.filter((step) => step.tool === "predict_delay") ?? [];
+  if (calls.length < 2) {
+    return message.prediction ? <PredictionCard prediction={message.prediction} compact /> : null;
+  }
+
+  return calls
+    .filter((step) => step.status === "ok")
+    .map((step) => {
+      const { airline, origin_airport, destination_airport, flight_date, scheduled_departure } =
+        step.arguments;
+      return (
+        <PredictionCard
+          key={step.step}
+          prediction={step.result as PredictResponse}
+          routeLabel={`${airline} ${origin_airport} → ${destination_airport} · ${flight_date} ${scheduled_departure}`}
+          compact
+        />
+      );
+    });
+}
 
 interface ChatPanelProps {
   queuedPrompt: string | null;
@@ -153,8 +175,8 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
                 Tanyakan Peluang Delay &amp; Hak Penumpang Anda
               </h3>
               <p className="mt-1 text-xs text-slate-400">
-                Saya menjawab sesuai bahasa Anda, menampilkan sumber resmi yang bisa diklik, dan
-                menghitung risiko delay &ge; 15 menit.
+                Sebutkan maskapai, rute (mis. JFK ke LAX), tanggal, dan jam keberangkatan untuk cek
+                atau membandingkan risiko delay, atau tanyakan hak penumpang (US DOT / EU 261).
               </p>
               <div className="mt-4 grid gap-2 text-left">
                 {STARTER_PROMPTS.map((prompt) => (
@@ -193,7 +215,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
               <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
 
               {/* Inline Prediction Card */}
-              {msg.prediction && <PredictionCard prediction={msg.prediction} compact />}
+              <ChatPredictions message={msg} />
 
               {/* Clickable Source Chips */}
               {msg.sources && msg.sources.length > 0 && (

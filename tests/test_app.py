@@ -1,5 +1,7 @@
 """Unit & contract tests untuk Gatewise FastAPI (/health, /predict, /chat, /departures)."""
 
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -15,7 +17,9 @@ def reset_limiters():
 
 
 @pytest.fixture
-def client() -> TestClient:
+def client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
+    # Uji kontrak API secara mandiri, termasuk saat modul RAG terpasang.
+    monkeypatch.setitem(sys.modules, "llm", None)
     return TestClient(main.app)
 
 
