@@ -26,7 +26,8 @@ type SortDir = "asc" | "desc";
 export interface BoardStats {
   activeOrigin: string;
   count: number;
-  uniqueRoutes: number;
+  totalFlights: number | null;
+  totalRoutes: number | null;
   avgRiskPct: number | null;
   minRiskPct: number | null;
   maxRiskPct: number | null;
@@ -74,7 +75,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
 
         if (onStatsChange) {
           const count = data.departures.length;
-          const uniqueRoutes = new Set(
+          const fallbackRoutes = new Set(
             data.departures.map((i) => `${i.origin_airport}-${i.destination_airport}`),
           ).size;
           const pcts = data.departures.map((i) => Math.round(i.probability * 100));
@@ -86,7 +87,8 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
           onStatsChange({
             activeOrigin: validOrigin || "",
             count,
-            uniqueRoutes,
+            totalFlights: data.total_flights ?? count,
+            totalRoutes: data.total_routes ?? fallbackRoutes,
             avgRiskPct,
             minRiskPct,
             maxRiskPct,

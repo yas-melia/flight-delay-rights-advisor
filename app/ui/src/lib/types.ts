@@ -60,6 +60,8 @@ export interface DepartureItem {
 export interface DeparturesResponse {
   departures: DepartureItem[];
   source: string;
+  total_flights?: number | null;
+  total_routes?: number | null;
 }
 
 export interface ServiceCheck {

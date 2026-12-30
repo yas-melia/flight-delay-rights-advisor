@@ -12,7 +12,8 @@ export default function HomePage() {
   const [stats, setStats] = useState<BoardStats>({
     activeOrigin: "",
     count: 0,
-    uniqueRoutes: 0,
+    totalFlights: null,
+    totalRoutes: null,
     avgRiskPct: null,
     minRiskPct: null,
     maxRiskPct: null,
@@ -59,8 +60,8 @@ export default function HomePage() {
       {/* Live Flight Ops Hero Banner + Ticker */}
       <FlightHeroBanner
         activeOrigin={stats.activeOrigin}
-        flightCount={stats.count}
-        uniqueRoutes={stats.uniqueRoutes}
+        totalFlights={stats.totalFlights}
+        totalRoutes={stats.totalRoutes}
         avgRiskPct={stats.avgRiskPct}
         minRiskPct={stats.minRiskPct}
         maxRiskPct={stats.maxRiskPct}

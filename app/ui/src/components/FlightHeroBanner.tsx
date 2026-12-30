@@ -7,8 +7,8 @@ import type { HealthResponse } from "@/lib/types";
 
 interface FlightHeroBannerProps {
   activeOrigin: string;
-  flightCount: number;
-  uniqueRoutes: number;
+  totalFlights: number | null;
+  totalRoutes: number | null;
   avgRiskPct: number | null;
   minRiskPct: number | null;
   maxRiskPct: number | null;
@@ -26,8 +26,8 @@ const TICKER_ITEMS = [
 
 export function FlightHeroBanner({
   activeOrigin,
-  flightCount,
-  uniqueRoutes,
+  totalFlights,
+  totalRoutes,
   avgRiskPct,
   minRiskPct,
   maxRiskPct,
@@ -108,16 +108,21 @@ export function FlightHeroBanner({
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="group rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
             <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              <span>Cakupan Papan</span>
+              <span>{activeOrigin ? `Total Rute dari ${activeOrigin}` : "Total Rute di Database"}</span>
               <Database className="h-3.5 w-3.5 text-sky-500" />
             </div>
             <div className="mt-1.5 flex items-baseline gap-2">
-              <span className="font-mono text-lg font-bold text-slate-900 dark:text-white">
-                {activeOrigin ? `Origin ${activeOrigin}` : "Semua Bandara"}
+              <span className="font-mono text-xl font-bold text-slate-900 dark:text-white">
+                {totalRoutes !== null ? totalRoutes.toLocaleString("id-ID") : "—"}
+              </span>
+              <span className="rounded bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:text-sky-300">
+                {dataSource || "loading"}
               </span>
             </div>
             <p className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
-              {flightCount} jadwal · {uniqueRoutes} rute unik ({dataSource || "loading"})
+              {totalFlights !== null
+                ? `${totalFlights.toLocaleString("id-ID")} penerbangan (Des 2015)`
+                : "Memuat database..."}
             </p>
           </div>
 

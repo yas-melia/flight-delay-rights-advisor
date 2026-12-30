@@ -21,6 +21,7 @@ from .schemas import (
 )
 
 log = logging.getLogger("gatewise.services")
+_SUMMARY_CACHE: dict[str, tuple[int, int]] = {}
 
 # Jarak rute populer AS (dalam mil) sebagai fallback jika PostgreSQL tidak aktif
 KNOWN_ROUTE_DISTANCES: dict[tuple[str, str], int] = {
@@ -297,13 +298,15 @@ def _standalone_chat_fallback(message: str) -> ChatResponse:
     )
 
 
-def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesResponse:
+def get_departures(origin: str | None = None, limit: int = 10) -> DeparturesResponse:
     """Ambil daftar penerbangan untuk Departure Board lengkap dengan delay risk."""
     today_str = date.today().isoformat()
     origin_filter = origin.strip().upper() if origin else None
 
     rows: list[dict[str, str]] = []
     source = "curated"
+    total_flights: int | None = None
+    total_routes: int | None = None
 
     if config.PGHOST and config.PGPASSWORD:
         try:
@@ -321,8 +324,7 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            WHERE origin_airport = %s
-                            ORDER BY scheduled_departure ASC
+                            WHERE month = 12 AND origin_airport = %s
                             LIMIT %s
                             """,
                             (origin_filter, limit),
@@ -333,7 +335,7 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                             SELECT airline, flight_number, origin_airport, destination_airport,
                                    scheduled_departure
                             FROM flights_clean
-                            ORDER BY flight_date DESC, scheduled_departure ASC
+                            WHERE month = 12
                             LIMIT %s
                             """,
                             (limit,),
@@ -352,6 +354,34 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
                         )
                     if rows:
                         source = "postgres"
+                        cache_key = origin_filter or "__ALL__"
+                        if cache_key in _SUMMARY_CACHE:
+                            total_flights, total_routes = _SUMMARY_CACHE[cache_key]
+                        else:
+                            if origin_filter:
+                                cur.execute(
+                                    """
+                                    SELECT COUNT(*), COUNT(DISTINCT destination_airport)
+                                    FROM flights_clean
+                                    WHERE month = 12 AND origin_airport = %s
+                                    """,
+                                    (origin_filter,),
+                                )
+                            else:
+                                cur.execute(
+                                    """
+                                    SELECT
+                                        COUNT(*),
+                                        COUNT(DISTINCT origin_airport || '-' || destination_airport)
+                                    FROM flights_clean
+                                    WHERE month = 12
+                                    """
+                                )
+                            summary = cur.fetchone()
+                            if summary:
+                                total_flights = int(summary[0])
+                                total_routes = int(summary[1])
+                                _SUMMARY_CACHE[cache_key] = (total_flights, total_routes)
         except Exception as exc:  # noqa: BLE001
             log.debug("Query departures dari PostgreSQL gagal, pakai fallback: %s", exc)
 
@@ -392,7 +422,16 @@ def get_departures(origin: str | None = None, limit: int = 8) -> DeparturesRespo
             )
         )
 
-    return DeparturesResponse(departures=items, source=source)
+    if total_flights is None:
+        total_flights = len(items)
+        total_routes = len({(i.origin_airport, i.destination_airport) for i in items})
+
+    return DeparturesResponse(
+        departures=items,
+        source=source,
+        total_flights=total_flights,
+        total_routes=total_routes,
+    )
 
 
 def check_dependencies() -> dict[str, ServiceCheck]:
