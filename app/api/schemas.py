@@ -159,6 +159,8 @@ class DeparturesResponse(BaseModel):
 
     departures: list[DepartureItem]
     source: str
+    total_flights: int | None = None
+    total_routes: int | None = None
 
 
 class ServiceCheck(BaseModel):

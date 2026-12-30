@@ -15,6 +15,7 @@ def _int_env(name: str, default: int) -> int:
 
 APP_ENV = os.getenv("APP_ENV", "development")
 API_PORT = _int_env("API_PORT", 8000)
+API_ROOT_PATH = os.getenv("API_ROOT_PATH", "").strip().rstrip("/")
 
 # CORS
 CORS_ORIGINS = [

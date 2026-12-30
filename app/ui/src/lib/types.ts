@@ -60,6 +60,20 @@ export interface DepartureItem {
 export interface DeparturesResponse {
   departures: DepartureItem[];
   source: string;
+  total_flights?: number | null;
+  total_routes?: number | null;
+}
+
+export interface ServiceCheck {
+  status: string;
+  detail?: string | null;
+}
+
+export interface HealthResponse {
+  status: string;
+  service: string;
+  version: string;
+  checks: Record<string, ServiceCheck>;
 }
 
 export interface ChatMessage {
