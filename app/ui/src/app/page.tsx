@@ -10,8 +10,12 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export default function HomePage() {
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
   const [stats, setStats] = useState<BoardStats>({
+    activeOrigin: "",
     count: 0,
+    uniqueRoutes: 0,
     avgRiskPct: null,
+    minRiskPct: null,
+    maxRiskPct: null,
     highRiskCount: 0,
     source: "",
   });
@@ -54,8 +58,12 @@ export default function HomePage() {
 
       {/* Live Flight Ops Hero Banner + Ticker */}
       <FlightHeroBanner
+        activeOrigin={stats.activeOrigin}
         flightCount={stats.count}
+        uniqueRoutes={stats.uniqueRoutes}
         avgRiskPct={stats.avgRiskPct}
+        minRiskPct={stats.minRiskPct}
+        maxRiskPct={stats.maxRiskPct}
         highRiskCount={stats.highRiskCount}
         dataSource={stats.source}
       />

@@ -6,8 +6,12 @@ import { fetchHealth } from "@/lib/api";
 import type { HealthResponse } from "@/lib/types";
 
 interface FlightHeroBannerProps {
+  activeOrigin: string;
   flightCount: number;
+  uniqueRoutes: number;
   avgRiskPct: number | null;
+  minRiskPct: number | null;
+  maxRiskPct: number | null;
   highRiskCount: number;
   dataSource: string;
 }
@@ -17,12 +21,16 @@ const TICKER_ITEMS = [
   "⚖️ EU 261/2004 & US DOT GROUNDED CITATIONS",
   "🧠 MLFLOW @CHAMPION + QDRANT 173 CHUNKS + OPENROUTER TOOL CALLING",
   "🛡️ PROMPT INJECTION DEFENSE AKTIF · RATE LIMITER AKTIF",
-  "🛫 KLIK BARIS PENERBANGAN UNTUK SIMULASI & CEK HAK PENUMPANG",
+  "🛫 KLIK HEADER KOLOM UNTUK SORTING · KLIK BARIS UNTUK SIMULASI DELAY",
 ];
 
 export function FlightHeroBanner({
+  activeOrigin,
   flightCount,
+  uniqueRoutes,
   avgRiskPct,
+  minRiskPct,
+  maxRiskPct,
   highRiskCount,
   dataSource,
 }: FlightHeroBannerProps) {
@@ -74,14 +82,18 @@ export function FlightHeroBanner({
               Flight Ops Live
             </span>
             <div className="hidden items-center gap-2 font-mono text-xs sm:flex">
-              <span className="font-bold text-slate-800 dark:text-white">JFK</span>
+              <span className="font-bold text-slate-800 dark:text-white">
+                {activeOrigin || "JFK"}
+              </span>
               <div className="relative h-6 w-36 overflow-hidden">
                 <div className="absolute top-1/2 h-px w-full -translate-y-1/2 border-t border-dashed border-amber-500/60 dark:border-amber-400/50" />
                 <div className="absolute inset-y-0 left-0 flex items-center animate-fly-across">
                   <Plane className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                 </div>
               </div>
-              <span className="font-bold text-slate-800 dark:text-white">LAX</span>
+              <span className="font-bold text-slate-800 dark:text-white">
+                {activeOrigin ? "US" : "LAX"}
+              </span>
             </div>
           </div>
 
@@ -92,21 +104,21 @@ export function FlightHeroBanner({
           </div>
         </div>
 
-        {/* 4 Live Telemetry KPI Cards */}
+        {/* 4 Live Dynamic Telemetry KPI Cards */}
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="group rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
             <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              <span>Rute Dipantau</span>
+              <span>Cakupan Papan</span>
               <Database className="h-3.5 w-3.5 text-sky-500" />
             </div>
             <div className="mt-1.5 flex items-baseline gap-2">
-              <span className="font-mono text-xl font-bold text-slate-900 dark:text-white">
-                {flightCount || "—"}
-              </span>
-              <span className="rounded bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:text-sky-300">
-                {dataSource || "loading"}
+              <span className="font-mono text-lg font-bold text-slate-900 dark:text-white">
+                {activeOrigin ? `Origin ${activeOrigin}` : "Semua Bandara"}
               </span>
             </div>
+            <p className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              {flightCount} jadwal · {uniqueRoutes} rute unik ({dataSource || "loading"})
+            </p>
           </div>
 
           <div className="group rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
@@ -115,13 +127,18 @@ export function FlightHeroBanner({
               <Activity className="h-3.5 w-3.5 text-amber-500" />
             </div>
             <div className="mt-1.5 flex items-baseline gap-2">
-              <span className="font-mono text-xl font-bold text-slate-900 dark:text-white">
+              <span className="font-mono text-lg font-bold text-slate-900 dark:text-white">
                 {avgRiskPct !== null ? `${avgRiskPct}%` : "—"}
               </span>
-              <span className="text-[10px] font-medium text-rose-600 dark:text-rose-300">
+              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-300">
                 {highRiskCount} risiko tinggi
               </span>
             </div>
+            <p className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              {minRiskPct !== null && maxRiskPct !== null
+                ? `Rentang ${minRiskPct}% – ${maxRiskPct}%`
+                : "Menghitung risiko..."}
+            </p>
           </div>
 
           <div className="group rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
@@ -141,8 +158,8 @@ export function FlightHeroBanner({
                 {modelStatus === "ok" ? "@champion" : modelStatus}
               </span>
             </div>
-            <p className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
-              Qdrant: {qdrantStatus}
+            <p className="mt-0.5 truncate font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              Qdrant: {qdrantStatus} · 5,23 jt baris
             </p>
           </div>
 
@@ -157,7 +174,7 @@ export function FlightHeroBanner({
                 {llmDetail}
               </span>
             </div>
-            <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
               Tool Calling · Grounded
             </p>
           </div>

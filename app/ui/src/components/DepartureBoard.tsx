@@ -1,7 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { PlaneTakeoff, RefreshCw, Search, Sparkles } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  PlaneTakeoff,
+  RefreshCw,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { fetchDepartures, GatewiseApiError, postPredict } from "@/lib/api";
 import type { DepartureItem, PredictRequest, PredictResponse } from "@/lib/types";
 import { PredictionCard } from "./PredictionCard";
@@ -10,10 +18,18 @@ const AIRLINES = [
   "AA", "AS", "B6", "DL", "EV", "F9", "HA", "MQ", "NK", "OO", "UA", "US", "VX", "WN",
 ];
 const QUICK_ORIGINS = ["ALL", "JFK", "ATL", "ORD", "DEN", "LAX", "SEA"];
+const BOARD_LIMIT = 10;
+
+type SortKey = "time" | "flight" | "route" | "gate" | "risk";
+type SortDir = "asc" | "desc";
 
 export interface BoardStats {
+  activeOrigin: string;
   count: number;
+  uniqueRoutes: number;
   avgRiskPct: number | null;
+  minRiskPct: number | null;
+  maxRiskPct: number | null;
   highRiskCount: number;
   source: string;
 }
@@ -30,6 +46,8 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   const [loadingBoard, setLoadingBoard] = useState<boolean>(true);
   const [boardError, setBoardError] = useState<string | null>(null);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [sortKey, setSortKey] = useState<SortKey>("risk");
+  const [sortDir, setSortDir] = useState<SortDir>("desc");
 
   const today = new Date().toISOString().slice(0, 10);
   const [form, setForm] = useState<PredictRequest>({
@@ -48,21 +66,33 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
       setLoadingBoard(true);
       setBoardError(null);
       try {
-        const cleaned = origin?.trim().toUpperCase();
-        const data = await fetchDepartures(cleaned && cleaned.length === 3 ? cleaned : undefined);
+        const cleaned = origin?.trim().toUpperCase() || "";
+        const validOrigin = cleaned.length === 3 ? cleaned : undefined;
+        const data = await fetchDepartures(validOrigin, BOARD_LIMIT);
         setDepartures(data.departures);
         setSource(data.source);
 
         if (onStatsChange) {
           const count = data.departures.length;
+          const uniqueRoutes = new Set(
+            data.departures.map((i) => `${i.origin_airport}-${i.destination_airport}`),
+          ).size;
+          const pcts = data.departures.map((i) => Math.round(i.probability * 100));
           const avgRiskPct =
-            count > 0
-              ? Math.round(
-                  (data.departures.reduce((sum, item) => sum + item.probability, 0) / count) * 100,
-                )
-              : null;
+            count > 0 ? Math.round(pcts.reduce((sum, p) => sum + p, 0) / count) : null;
+          const minRiskPct = count > 0 ? Math.min(...pcts) : null;
+          const maxRiskPct = count > 0 ? Math.max(...pcts) : null;
           const highRiskCount = data.departures.filter((i) => i.probability >= 0.5).length;
-          onStatsChange({ count, avgRiskPct, highRiskCount, source: data.source });
+          onStatsChange({
+            activeOrigin: validOrigin || "",
+            count,
+            uniqueRoutes,
+            avgRiskPct,
+            minRiskPct,
+            maxRiskPct,
+            highRiskCount,
+            source: data.source,
+          });
         }
       } catch (err) {
         if (err instanceof GatewiseApiError) {
@@ -80,6 +110,54 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   useEffect(() => {
     void loadBoard();
   }, [loadBoard]);
+
+  const sortedDepartures = useMemo(() => {
+    const copy = [...departures];
+    copy.sort((a, b) => {
+      let cmp = 0;
+      switch (sortKey) {
+        case "time":
+          cmp = a.scheduled_departure.localeCompare(b.scheduled_departure);
+          break;
+        case "flight":
+          cmp = a.flight_code.localeCompare(b.flight_code, undefined, { numeric: true });
+          break;
+        case "route":
+          cmp = `${a.origin_airport}-${a.destination_airport}`.localeCompare(
+            `${b.origin_airport}-${b.destination_airport}`,
+          );
+          break;
+        case "gate":
+          cmp = a.gate.localeCompare(b.gate, undefined, { numeric: true });
+          break;
+        case "risk":
+          cmp = a.probability - b.probability;
+          break;
+      }
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+    return copy;
+  }, [departures, sortKey, sortDir]);
+
+  function handleSort(key: SortKey) {
+    if (sortKey === key) {
+      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDir(key === "risk" ? "desc" : "asc");
+    }
+  }
+
+  function renderSortIcon(key: SortKey) {
+    if (sortKey !== key) {
+      return <ArrowUpDown className="h-3 w-3 opacity-40" />;
+    }
+    return sortDir === "asc" ? (
+      <ArrowUp className="h-3 w-3 text-amber-500 dark:text-amber-400" />
+    ) : (
+      <ArrowDown className="h-3 w-3 text-amber-500 dark:text-amber-400" />
+    );
+  }
 
   async function handlePredictSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -195,10 +273,10 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
         {/* Loading state */}
         {loadingBoard && (
           <div className="mt-3 space-y-2" aria-busy="true">
-            {[1, 2, 3, 4].map((i) => (
+            {[1, 2, 3, 4, 5].map((i) => (
               <div
                 key={i}
-                className="h-11 animate-pulse rounded-lg bg-slate-200/75 dark:bg-slate-800/70"
+                className="h-10 animate-pulse rounded-lg bg-slate-200/75 dark:bg-slate-800/70"
               />
             ))}
           </div>
@@ -230,22 +308,45 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
         )}
 
         {/* Data state */}
-        {!loadingBoard && !boardError && departures.length > 0 && (
+        {!loadingBoard && !boardError && sortedDepartures.length > 0 && (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
               <thead>
                 <tr className="border-b border-slate-200 text-[11px] uppercase text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                  <th className="py-2 pr-2">Time</th>
-                  <th className="py-2 pr-2">Flight</th>
-                  <th className="py-2 pr-2">Route</th>
-                  <th className="py-2 pr-2">Gate</th>
-                  <th className="py-2 text-right">Risk</th>
+                  {(
+                    [
+                      ["time", "Time", "left"],
+                      ["flight", "Flight", "left"],
+                      ["route", "Route", "left"],
+                      ["gate", "Gate", "left"],
+                      ["risk", "Risk", "right"],
+                    ] as [SortKey, string, "left" | "right"][]
+                  ).map(([key, label, align]) => (
+                    <th
+                      key={key}
+                      className={`py-2 ${align === "right" ? "text-right" : "pr-2"}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleSort(key)}
+                        className={`inline-flex items-center gap-1 transition hover:text-amber-600 dark:hover:text-amber-300 ${
+                          sortKey === key
+                            ? "font-bold text-amber-700 dark:text-amber-300"
+                            : ""
+                        }`}
+                        title={`Urutkan berdasarkan ${label}`}
+                      >
+                        {label}
+                        {renderSortIcon(key)}
+                      </button>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
-                {departures.map((item, idx) => {
-                  const rowKey = `${item.flight_code}-${item.scheduled_departure}`;
-                  const isSelected = selectedCode === rowKey;
+                {sortedDepartures.map((item, idx) => {
+                  const rowKey = `${item.flight_code}-${item.scheduled_departure}-${idx}`;
+                  const isSelected = selectedCode === `${item.flight_code}-${item.scheduled_departure}`;
                   const pct = Math.round(item.probability * 100);
                   const badge =
                     item.risk_level === "high"
@@ -257,7 +358,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
                     <tr
                       key={rowKey}
                       onClick={() => handleSelectFlight(item)}
-                      style={{ animationDelay: `${idx * 40}ms` }}
+                      style={{ animationDelay: `${idx * 30}ms` }}
                       className={`animate-fade-in-up cursor-pointer transition-all duration-150 ${
                         isSelected
                           ? "bg-amber-500/15 dark:bg-amber-400/15"
@@ -265,10 +366,10 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
                       }`}
                       title="Klik untuk memuat ke panel prediksi"
                     >
-                      <td className="py-2.5 pr-2 font-medium text-amber-700 dark:text-amber-200">
+                      <td className="py-2 pr-2 font-medium text-amber-700 dark:text-amber-200">
                         {item.scheduled_departure}
                       </td>
-                      <td className="py-2.5 pr-2">
+                      <td className="py-2 pr-2">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
                           <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] text-slate-700 dark:bg-slate-800 dark:text-amber-300">
                             {item.airline}
@@ -276,13 +377,13 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
                           {item.flight_code.replace(`${item.airline} `, "")}
                         </span>
                       </td>
-                      <td className="py-2.5 pr-2 text-slate-600 dark:text-slate-300">
+                      <td className="py-2 pr-2 text-slate-600 dark:text-slate-300">
                         {item.origin_airport} &rarr; {item.destination_airport}
                       </td>
-                      <td className="py-2.5 pr-2 text-slate-500 dark:text-slate-400">
+                      <td className="py-2 pr-2 text-slate-500 dark:text-slate-400">
                         {item.gate}
                       </td>
-                      <td className="py-2.5 text-right">
+                      <td className="py-2 text-right">
                         <span
                           className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-transform hover:scale-110 ${badge}`}
                         >
@@ -295,7 +396,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
               </tbody>
             </table>
             <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-              <span>Klik baris penerbangan untuk simulasi &amp; tanya hak penumpang</span>
+              <span>Klik header kolom untuk sort · klik baris untuk simulasi</span>
               <span>sumber: {source}</span>
             </div>
           </div>
