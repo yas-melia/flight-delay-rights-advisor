@@ -65,7 +65,7 @@ Urutan start otomatis di `docker-compose.yml`:
 ### Prasyarat VM
 - Ubuntu 22.04/24.04 dengan Docker Engine & Docker Compose plugin terpasang.
 - Port firewall terbuka: `80/tcp` dan `443/tcp` (serta `22/tcp` untuk SSH).
-- DNS A-record domain Anda (mis. `gatewise.domainanda.com`) diarahkan ke IP publik VM.
+- DNS A-record domain produksi (`gatewise.spatialbase.id`) diarahkan ke IP publik VM.
 
 ### Langkah Deploy / Deploy Ulang
 
@@ -75,13 +75,13 @@ cp -n .env.example .env
 ```
 
 Pastikan variabel berikut terisi di `.env`:
-- `DOMAIN=gatewise.domainanda.com`
+- `DOMAIN=gatewise.spatialbase.id`
 - `PUBLIC_BIND_HOST=0.0.0.0`
 - `PUBLIC_HTTP_PORT=80`
 - `PUBLIC_HTTPS_PORT=443`
 - `NEXT_PUBLIC_API_URL=/api`
 - `API_ROOT_PATH=/api` (agar Swagger UI di `/api/docs` memuat `/api/openapi.json` dengan benar)
-- `CORS_ORIGINS=https://gatewise.domainanda.com`
+- `CORS_ORIGINS=https://gatewise.spatialbase.id`
 - `POSTGRES_PASSWORD`, `APP_PASSWORD`, `OPENROUTER_API_KEY`
 - `RATE_LIMIT_CHAT_PER_MINUTE=10` (menjaga kuota OpenRouter tetap aman)
 
@@ -97,10 +97,10 @@ Caddy (`deploy/Caddyfile`) otomatis menerbitkan & memperbarui sertifikat TLS Let
 ### Verifikasi Setelah Deploy
 
 ```bash
-curl -fsS https://gatewise.domainanda.com/health
+curl -fsS https://gatewise.spatialbase.id/health
 ```
-- **Web UI**: `https://gatewise.domainanda.com`
-- **Swagger UI**: `https://gatewise.domainanda.com/api/docs`
+- **Web UI**: https://gatewise.spatialbase.id
+- **Swagger UI**: https://gatewise.spatialbase.id/api/docs
 
 ---
 
