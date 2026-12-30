@@ -20,6 +20,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
   const [originFilter, setOriginFilter] = useState<string>("");
   const [loadingBoard, setLoadingBoard] = useState<boolean>(true);
   const [boardError, setBoardError] = useState<string | null>(null);
+  const [selectedCode, setSelectedCode] = useState<string | null>(null);
 
   const today = new Date().toISOString().slice(0, 10);
   const [form, setForm] = useState<PredictRequest>({
@@ -81,6 +82,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
   }
 
   function handleSelectFlight(item: DepartureItem) {
+    setSelectedCode(`${item.flight_code}-${item.scheduled_departure}`);
     setForm({
       airline: item.airline,
       origin_airport: item.origin_airport,
@@ -99,17 +101,17 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Departure Board */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <PlaneTakeoff className="h-4 w-4 text-amber-400" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-300">
+            <PlaneTakeoff className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               Departure Board · Delay Risk
             </h2>
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
               <input
                 type="text"
                 maxLength={3}
@@ -120,13 +122,13 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                 }}
                 placeholder="Origin (JFK)"
                 aria-label="Filter bandara asal"
-                className="w-28 rounded-lg border border-slate-700 bg-slate-950 py-1 pl-7 pr-2 font-mono text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                className="w-28 rounded-lg border border-slate-300 bg-slate-50 py-1 pl-7 pr-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-amber-400"
               />
             </div>
             <button
               type="button"
               onClick={() => void loadBoard(originFilter)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:border-amber-400/50 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-amber-500/60 hover:text-slate-950 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-white"
               title="Muat ulang papan keberangkatan"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loadingBoard ? "animate-spin" : ""}`} />
@@ -139,19 +141,22 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
         {loadingBoard && (
           <div className="mt-3 space-y-2" aria-busy="true">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-11 animate-pulse rounded-lg bg-slate-800/70" />
+              <div
+                key={i}
+                className="h-11 animate-pulse rounded-lg bg-slate-200/75 dark:bg-slate-800/70"
+              />
             ))}
           </div>
         )}
 
         {/* Error state */}
         {!loadingBoard && boardError && (
-          <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+          <div className="animate-pop-in mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-200">
             <p>{boardError}</p>
             <button
               type="button"
               onClick={() => void loadBoard(originFilter)}
-              className="mt-2 rounded bg-rose-500/20 px-2.5 py-1 font-medium hover:bg-rose-500/30"
+              className="mt-2 rounded bg-rose-500/20 px-2.5 py-1 font-medium transition hover:bg-rose-500/30"
             >
               Coba Lagi
             </button>
@@ -160,10 +165,12 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
 
         {/* Not found / Empty state */}
         {!loadingBoard && !boardError && departures.length === 0 && (
-          <div className="mt-3 rounded-xl border border-slate-800 bg-slate-950/60 p-5 text-center text-xs text-slate-400">
+          <div className="animate-pop-in mt-3 rounded-xl border border-slate-200 bg-slate-50 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
             Tidak ditemukan jadwal keberangkatan untuk bandara{" "}
-            <span className="font-mono text-amber-300">{originFilter || "-"}</span>. Kosongkan
-            filter untuk melihat semua rute.
+            <span className="font-mono font-semibold text-amber-600 dark:text-amber-300">
+              {originFilter || "-"}
+            </span>
+            . Kosongkan filter untuk melihat semua rute.
           </div>
         )}
 
@@ -172,7 +179,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                <tr className="border-b border-slate-200 text-[11px] uppercase text-slate-500 dark:border-slate-800 dark:text-slate-400">
                   <th className="py-2 pr-2">Time</th>
                   <th className="py-2 pr-2">Flight</th>
                   <th className="py-2 pr-2">Route</th>
@@ -180,30 +187,45 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                   <th className="py-2 text-right">Risk</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
-                {departures.map((item) => {
+              <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                {departures.map((item, idx) => {
+                  const rowKey = `${item.flight_code}-${item.scheduled_departure}`;
+                  const isSelected = selectedCode === rowKey;
                   const pct = Math.round(item.probability * 100);
                   const badge =
                     item.risk_level === "high"
-                      ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                      ? "bg-rose-500/15 text-rose-700 border-rose-500/30 dark:text-rose-300"
                       : item.risk_level === "moderate"
-                        ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                        : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+                        ? "bg-amber-500/15 text-amber-800 border-amber-500/35 dark:text-amber-300"
+                        : "bg-emerald-500/15 text-emerald-700 border-emerald-500/30 dark:text-emerald-300";
                   return (
                     <tr
-                      key={`${item.flight_code}-${item.scheduled_departure}`}
+                      key={rowKey}
                       onClick={() => handleSelectFlight(item)}
-                      className="cursor-pointer transition-colors hover:bg-slate-800/60"
+                      style={{ animationDelay: `${idx * 40}ms` }}
+                      className={`animate-fade-in-up cursor-pointer transition-all duration-150 ${
+                        isSelected
+                          ? "bg-amber-500/10 dark:bg-amber-400/10"
+                          : "hover:bg-slate-100/90 dark:hover:bg-slate-800/60"
+                      }`}
                       title="Klik untuk memuat ke panel prediksi"
                     >
-                      <td className="py-2.5 pr-2 text-amber-200">{item.scheduled_departure}</td>
-                      <td className="py-2.5 pr-2 font-semibold text-white">{item.flight_code}</td>
-                      <td className="py-2.5 pr-2 text-slate-300">
+                      <td className="py-2.5 pr-2 font-medium text-amber-700 dark:text-amber-200">
+                        {item.scheduled_departure}
+                      </td>
+                      <td className="py-2.5 pr-2 font-semibold text-slate-900 dark:text-white">
+                        {item.flight_code}
+                      </td>
+                      <td className="py-2.5 pr-2 text-slate-600 dark:text-slate-300">
                         {item.origin_airport} &rarr; {item.destination_airport}
                       </td>
-                      <td className="py-2.5 pr-2 text-slate-400">{item.gate}</td>
+                      <td className="py-2.5 pr-2 text-slate-500 dark:text-slate-400">
+                        {item.gate}
+                      </td>
                       <td className="py-2.5 text-right">
-                        <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badge}`}>
+                        <span
+                          className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-transform hover:scale-105 ${badge}`}
+                        >
                           {pct}%
                         </span>
                       </td>
@@ -221,9 +243,9 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
       </section>
 
       {/* Quick Delay Predictor Panel */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">
             Cek Prediksi Delay
           </h2>
           <button
@@ -233,19 +255,19 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                 `Berapa peluang delay penerbangan ${form.airline} dari ${form.origin_airport} ke ${form.destination_airport} pada ${form.flight_date} jam ${form.scheduled_departure}, dan apa hak penumpang saya jika delay?`,
               )
             }
-            className="inline-flex items-center gap-1 rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-medium text-amber-300 hover:bg-amber-400/25"
+            className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-800 transition hover:-translate-y-0.5 hover:bg-amber-500/25 active:scale-95 dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25"
           >
             <Sparkles className="h-3.5 w-3.5" /> Tanya di Chat
           </button>
         </div>
 
         <form onSubmit={handlePredictSubmit} className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          <label className="flex flex-col gap-1 text-[11px] text-slate-400">
+          <label className="flex flex-col gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Maskapai
             <select
               value={form.airline}
               onChange={(e) => setForm({ ...form, airline: e.target.value })}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
             >
               {AIRLINES.map((code) => (
                 <option key={code} value={code}>
@@ -255,7 +277,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-slate-400">
+          <label className="flex flex-col gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Asal (IATA)
             <input
               type="text"
@@ -263,11 +285,11 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
               required
               value={form.origin_airport}
               onChange={(e) => setForm({ ...form, origin_airport: e.target.value.toUpperCase() })}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-slate-400">
+          <label className="flex flex-col gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Tujuan (IATA)
             <input
               type="text"
@@ -277,29 +299,29 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
               onChange={(e) =>
                 setForm({ ...form, destination_airport: e.target.value.toUpperCase() })
               }
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-slate-400">
+          <label className="flex flex-col gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Tanggal
             <input
               type="date"
               required
               value={form.flight_date}
               onChange={(e) => setForm({ ...form, flight_date: e.target.value })}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-slate-400">
+          <label className="flex flex-col gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Jam (HH:MM)
             <input
               type="time"
               required
               value={form.scheduled_departure}
               onChange={(e) => setForm({ ...form, scheduled_departure: e.target.value })}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
             />
           </label>
 
@@ -307,7 +329,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
             <button
               type="submit"
               disabled={predicting}
-              className="w-full rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-300 disabled:opacity-50"
+              className="w-full rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 shadow-sm transition-all hover:-translate-y-0.5 hover:from-amber-300 hover:to-amber-400 hover:shadow active:scale-95 disabled:opacity-50"
             >
               {predicting ? "Memprediksi..." : "Prediksi"}
             </button>
@@ -315,7 +337,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
         </form>
 
         {predictError && (
-          <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+          <div className="animate-pop-in mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-200">
             {predictError}
           </div>
         )}

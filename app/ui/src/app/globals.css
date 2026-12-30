@@ -2,7 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #0b1120;
-  color: #e2e8f0;
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.12), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12), transparent 38%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    @apply bg-[#0b1120] text-slate-100;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.08), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.09), transparent 40%);
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.6);
 }
