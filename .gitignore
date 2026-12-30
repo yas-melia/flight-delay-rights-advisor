@@ -22,6 +22,7 @@ app/ui/node_modules/
 app/ui/.next/
 app/ui/out/
 *.tsbuildinfo
+.vercel/
 
 # Data, models, logs, private transcripts
 data/
@@ -30,6 +31,8 @@ reports/
 *.csv.gz
 *.zip
 *.log
+~$*
+*.docx
 Learn-Journey/
 !tests/reports/
 !tests/reports/*
