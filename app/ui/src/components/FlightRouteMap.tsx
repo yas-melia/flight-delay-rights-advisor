@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Compass, MapPin } from "lucide-react";
+import { Compass, Layers, MapPin } from "lucide-react";
 import type { DepartureItem } from "@/lib/types";
+import type { BasemapId } from "./LeafletRouteMap";
 
 const LeafletRouteMap = dynamic(() => import("./LeafletRouteMap"), {
   ssr: false,
@@ -12,6 +14,12 @@ const LeafletRouteMap = dynamic(() => import("./LeafletRouteMap"), {
     </div>
   ),
 });
+
+const BASEMAP_OPTIONS: { id: BasemapId; label: string }[] = [
+  { id: "canvas", label: "Esri Canvas" },
+  { id: "osm", label: "OSM" },
+  { id: "satellite", label: "Satellite" },
+];
 
 interface FlightRouteMapProps {
   departures: DepartureItem[];
@@ -26,6 +34,8 @@ export function FlightRouteMap({
   activeDestination,
   onSelectFlight,
 }: FlightRouteMapProps) {
+  const [basemap, setBasemap] = useState<BasemapId>("canvas");
+
   const activeItem =
     departures.find(
       (d) => d.origin_airport === activeOrigin && d.destination_airport === activeDestination,
@@ -54,17 +64,37 @@ export function FlightRouteMap({
           )}
         </div>
 
-        {/* Risk Legend */}
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Rendah (&lt;25%)
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-amber-500" /> Sedang (25–49%)
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-rose-500" /> Tinggi (&ge;50%)
-          </span>
+        {/* Basemap Switcher + Risk Legend */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 p-0.5 text-[11px] dark:border-slate-700 dark:bg-slate-950/80">
+            <Layers className="ml-1.5 h-3 w-3 text-slate-400" />
+            {BASEMAP_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setBasemap(opt.id)}
+                className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
+                  basemap === opt.id
+                    ? "bg-amber-400 text-slate-950 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" /> &lt;25%
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-amber-500" /> 25–49%
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-rose-500" /> &ge;50%
+            </span>
+          </div>
         </div>
       </div>
 
@@ -74,6 +104,7 @@ export function FlightRouteMap({
           departures={departures}
           activeOrigin={activeOrigin}
           activeDestination={activeDestination}
+          basemap={basemap}
           onSelectFlight={onSelectFlight}
         />
 
@@ -81,7 +112,8 @@ export function FlightRouteMap({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 bg-white/85 px-3 py-1.5 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950/85 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-amber-500" />
-            Basemap CartoDB otomatis mengikuti Dark/Light Theme · Klik garis rute untuk simulasi
+            Basemap gratis tanpa API key (Esri Canvas / OpenStreetMap / Satellite) · Klik garis rute
+            untuk simulasi
           </span>
           <span className="font-mono">
             {uniqueAirports} bandara · {departures.length} rute di peta

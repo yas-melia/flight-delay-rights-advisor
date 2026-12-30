@@ -103,8 +103,30 @@ const AIRPORT_COORDS: Record<string, [number, number]> = {
   XNA: [36.2819, -94.3068],
 };
 
-const DARK_TILES = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-const LIGHT_TILES = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+export type BasemapId = "canvas" | "osm" | "satellite";
+
+const BASEMAPS: Record<
+  BasemapId,
+  { dark: string; light: string; attribution: string }
+> = {
+  canvas: {
+    dark: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    light:
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles &copy; Esri — World Gray Canvas",
+  },
+  osm: {
+    dark: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    light: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  },
+  satellite: {
+    dark: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    light:
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles &copy; Esri — World Imagery",
+  },
+};
 
 function getCoord(code: string): [number, number] | null {
   return AIRPORT_COORDS[code.toUpperCase()] ?? null;
@@ -154,6 +176,7 @@ interface LeafletRouteMapProps {
   departures: DepartureItem[];
   activeOrigin: string;
   activeDestination: string;
+  basemap: BasemapId;
   onSelectFlight?: (item: DepartureItem) => void;
 }
 
@@ -161,6 +184,7 @@ export default function LeafletRouteMap({
   departures,
   activeOrigin,
   activeDestination,
+  basemap,
   onSelectFlight,
 }: LeafletRouteMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -215,10 +239,10 @@ export default function LeafletRouteMap({
     });
 
     const initialDark = document.documentElement.classList.contains("dark");
-    const tiles = L.tileLayer(initialDark ? DARK_TILES : LIGHT_TILES, {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CARTO',
-      subdomains: "abcd",
-      maxZoom: 19,
+    const cfg = BASEMAPS[basemap];
+    const tiles = L.tileLayer(initialDark ? cfg.dark : cfg.light, {
+      attribution: cfg.attribution,
+      maxZoom: 18,
     }).addTo(map);
 
     const group = L.layerGroup().addTo(map);
@@ -235,11 +259,21 @@ export default function LeafletRouteMap({
     };
   }, []);
 
-  // Ganti basemap live ketika Dark/Light theme diubah
+  // Ganti basemap live ketika Dark/Light theme atau pilihan basemap diubah
   useEffect(() => {
-    if (!tileLayerRef.current) return;
-    tileLayerRef.current.setUrl(isDark ? DARK_TILES : LIGHT_TILES);
-  }, [isDark]);
+    const map = mapRef.current;
+    if (!map) return;
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    const cfg = BASEMAPS[basemap];
+    const nextTiles = L.tileLayer(isDark ? cfg.dark : cfg.light, {
+      attribution: cfg.attribution,
+      maxZoom: 18,
+    }).addTo(map);
+    nextTiles.bringToBack();
+    tileLayerRef.current = nextTiles;
+  }, [isDark, basemap]);
 
   // Render rute, marker bandara, dan pesawat animasi di atas peta
   useEffect(() => {
