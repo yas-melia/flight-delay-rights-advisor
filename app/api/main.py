@@ -34,6 +34,7 @@ app = FastAPI(
         "API prediksi keterlambatan keberangkatan (>= 15 menit) dan chatbot hak penumpang "
         "(US DOT & EU 261/2004)."
     ),
+    root_path=config.API_ROOT_PATH,
 )
 
 app.add_middleware(
