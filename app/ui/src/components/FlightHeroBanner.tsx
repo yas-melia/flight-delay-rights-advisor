@@ -7,6 +7,7 @@ import type { HealthResponse } from "@/lib/types";
 
 interface FlightHeroBannerProps {
   activeOrigin: string;
+  monthLabel: string;
   totalFlights: number | null;
   totalRoutes: number | null;
   avgRiskPct: number | null;
@@ -26,6 +27,7 @@ const TICKER_ITEMS = [
 
 export function FlightHeroBanner({
   activeOrigin,
+  monthLabel,
   totalFlights,
   totalRoutes,
   avgRiskPct,
@@ -121,7 +123,7 @@ export function FlightHeroBanner({
             </div>
             <p className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
               {totalFlights !== null
-                ? `${totalFlights.toLocaleString("id-ID")} penerbangan (Des 2015)`
+                ? `${totalFlights.toLocaleString("id-ID")} penerbangan (${monthLabel})`
                 : "Memuat database..."}
             </p>
           </div>

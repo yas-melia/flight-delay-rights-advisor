@@ -11,6 +11,7 @@ export default function HomePage() {
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
   const [stats, setStats] = useState<BoardStats>({
     activeOrigin: "",
+    monthLabel: "Feb 2015",
     count: 0,
     totalFlights: null,
     totalRoutes: null,
@@ -60,6 +61,7 @@ export default function HomePage() {
       {/* Live Flight Ops Hero Banner + Ticker */}
       <FlightHeroBanner
         activeOrigin={stats.activeOrigin}
+        monthLabel={stats.monthLabel}
         totalFlights={stats.totalFlights}
         totalRoutes={stats.totalRoutes}
         avgRiskPct={stats.avgRiskPct}

@@ -19,12 +19,44 @@ const AIRLINES = [
 ];
 const QUICK_ORIGINS = ["ALL", "JFK", "ATL", "ORD", "DEN", "LAX", "SEA"];
 const BOARD_LIMIT = 10;
+const MONTH_OPTIONS = [
+  { value: 2, label: "Feb 2015 (Default)" },
+  { value: 1, label: "Jan 2015" },
+  { value: 3, label: "Mar 2015" },
+  { value: 4, label: "Apr 2015" },
+  { value: 5, label: "Mei 2015" },
+  { value: 6, label: "Jun 2015" },
+  { value: 7, label: "Jul 2015" },
+  { value: 8, label: "Agu 2015" },
+  { value: 9, label: "Sep 2015" },
+  { value: 10, label: "Okt 2015" },
+  { value: 11, label: "Nov 2015" },
+  { value: 12, label: "Des 2015" },
+  { value: 0, label: "Semua Bulan (2015)" },
+];
+
+const MONTH_SHORT: Record<number, string> = {
+  0: "Semua 2015",
+  1: "Jan 2015",
+  2: "Feb 2015",
+  3: "Mar 2015",
+  4: "Apr 2015",
+  5: "Mei 2015",
+  6: "Jun 2015",
+  7: "Jul 2015",
+  8: "Agu 2015",
+  9: "Sep 2015",
+  10: "Okt 2015",
+  11: "Nov 2015",
+  12: "Des 2015",
+};
 
 type SortKey = "time" | "flight" | "route" | "gate" | "risk";
 type SortDir = "asc" | "desc";
 
 export interface BoardStats {
   activeOrigin: string;
+  monthLabel: string;
   count: number;
   totalFlights: number | null;
   totalRoutes: number | null;
@@ -44,6 +76,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   const [departures, setDepartures] = useState<DepartureItem[]>([]);
   const [source, setSource] = useState<string>("");
   const [originFilter, setOriginFilter] = useState<string>("");
+  const [monthFilter, setMonthFilter] = useState<number>(2);
   const [loadingBoard, setLoadingBoard] = useState<boolean>(true);
   const [boardError, setBoardError] = useState<string | null>(null);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
@@ -63,13 +96,13 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   const [prediction, setPrediction] = useState<PredictResponse | null>(null);
 
   const loadBoard = useCallback(
-    async (origin?: string) => {
+    async (origin?: string, month = 2) => {
       setLoadingBoard(true);
       setBoardError(null);
       try {
         const cleaned = origin?.trim().toUpperCase() || "";
         const validOrigin = cleaned.length === 3 ? cleaned : undefined;
-        const data = await fetchDepartures(validOrigin, BOARD_LIMIT);
+        const data = await fetchDepartures(validOrigin, BOARD_LIMIT, month);
         setDepartures(data.departures);
         setSource(data.source);
 
@@ -86,6 +119,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
           const highRiskCount = data.departures.filter((i) => i.probability >= 0.5).length;
           onStatsChange({
             activeOrigin: validOrigin || "",
+            monthLabel: MONTH_SHORT[month] || "2015",
             count,
             totalFlights: data.total_flights ?? count,
             totalRoutes: data.total_routes ?? fallbackRoutes,
@@ -110,7 +144,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   );
 
   useEffect(() => {
-    void loadBoard();
+    void loadBoard("", 2);
   }, [loadBoard]);
 
   const sortedDepartures = useMemo(() => {
@@ -205,7 +239,12 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
   function handleQuickOrigin(code: string) {
     const next = code === "ALL" ? "" : code;
     setOriginFilter(next);
-    void loadBoard(next);
+    void loadBoard(next, monthFilter);
+  }
+
+  function handleMonthChange(nextMonth: number) {
+    setMonthFilter(nextMonth);
+    void loadBoard(originFilter, nextMonth);
   }
 
   return (
@@ -223,7 +262,19 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
               Departure Board · Delay Risk
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={monthFilter}
+              onChange={(e) => handleMonthChange(Number(e.target.value))}
+              aria-label="Filter bulan 2015"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-amber-400"
+            >
+              {MONTH_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
               <input
@@ -232,7 +283,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
                 value={originFilter}
                 onChange={(e) => setOriginFilter(e.target.value.toUpperCase())}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") void loadBoard(originFilter);
+                  if (e.key === "Enter") void loadBoard(originFilter, monthFilter);
                 }}
                 placeholder="Origin (JFK)"
                 aria-label="Filter bandara asal"
@@ -241,7 +292,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
             </div>
             <button
               type="button"
-              onClick={() => void loadBoard(originFilter)}
+              onClick={() => void loadBoard(originFilter, monthFilter)}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-amber-500/60 hover:text-slate-950 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-white"
               title="Muat ulang papan keberangkatan"
             >
@@ -290,7 +341,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
             <p>{boardError}</p>
             <button
               type="button"
-              onClick={() => void loadBoard(originFilter)}
+              onClick={() => void loadBoard(originFilter, monthFilter)}
               className="mt-2 rounded bg-rose-500/20 px-2.5 py-1 font-medium transition hover:bg-rose-500/30"
             >
               Coba Lagi

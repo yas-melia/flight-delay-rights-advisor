@@ -62,10 +62,15 @@ export async function postChat(sessionId: string, message: string): Promise<Chat
   });
 }
 
-export async function fetchDepartures(origin?: string, limit = 10): Promise<DeparturesResponse> {
+export async function fetchDepartures(
+  origin?: string,
+  limit = 10,
+  month = 2,
+): Promise<DeparturesResponse> {
   const params = new URLSearchParams();
   if (origin) params.set("origin", origin);
   params.set("limit", String(limit));
+  params.set("month", String(month));
   return requestJson<DeparturesResponse>(`/departures?${params.toString()}`, {
     method: "GET",
     cache: "no-store",
