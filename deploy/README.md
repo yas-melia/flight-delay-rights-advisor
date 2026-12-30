@@ -75,6 +75,7 @@ Pastikan variabel berikut terisi di `.env`:
 - `PUBLIC_HTTP_PORT=80`
 - `PUBLIC_HTTPS_PORT=443`
 - `NEXT_PUBLIC_API_URL=/api`
+- `API_ROOT_PATH=/api` (agar Swagger UI di `/api/docs` memuat `/api/openapi.json` dengan benar)
 - `CORS_ORIGINS=https://gatewise.domainanda.com`
 - `POSTGRES_PASSWORD`, `APP_PASSWORD`, `OPENROUTER_API_KEY`
 - `RATE_LIMIT_CHAT_PER_MINUTE=10` (menjaga kuota OpenRouter tetap aman)
@@ -93,6 +94,8 @@ Caddy (`deploy/Caddyfile`) otomatis menerbitkan & memperbarui sertifikat TLS Let
 ```bash
 curl -fsS https://gatewise.domainanda.com/health
 ```
+- **Web UI**: `https://gatewise.domainanda.com`
+- **Swagger UI**: `https://gatewise.domainanda.com/api/docs`
 
 ---
 
