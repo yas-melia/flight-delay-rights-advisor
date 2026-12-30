@@ -143,7 +143,7 @@ def _risk_level(probability: float) -> str:
 
 
 def _lookup_route_distance_db(origin: str, destination: str) -> int | None:
-    """Ambil jarak rata-rata rute dari tabel flights_clean (user read-only)."""
+    """Ambil satu jarak rute dari data Desember di flights_clean."""
     if not config.PGHOST or not config.PGPASSWORD:
         return None
     try:
@@ -157,10 +157,14 @@ def _lookup_route_distance_db(origin: str, destination: str) -> int | None:
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT ROUND(AVG(distance))::int
+                    SELECT distance
                     FROM flights_clean
-                    WHERE (origin_airport = %s AND destination_airport = %s)
-                       OR (origin_airport = %s AND destination_airport = %s)
+                    WHERE month = 12
+                      AND (
+                        (origin_airport = %s AND destination_airport = %s)
+                        OR (origin_airport = %s AND destination_airport = %s)
+                      )
+                    LIMIT 1
                     """,
                     (origin, destination, destination, origin),
                 )

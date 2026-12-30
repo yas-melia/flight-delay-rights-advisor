@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { GatewiseApiError, postChat } from "@/lib/api";
-import type { ChatMessage, SourceItem } from "@/lib/types";
+import type { ChatMessage, PredictResponse, SourceItem } from "@/lib/types";
 import { PredictionCard } from "./PredictionCard";
 import { SourceModal } from "./SourceModal";
 
@@ -43,6 +43,28 @@ const QUICK_CHIPS = [
     prompt: "Jika penerbangan domestik AS saya dibatalkan maskapai, apakah saya berhak refund penuh?",
   },
 ];
+
+function ChatPredictions({ message }: { message: ChatMessage }) {
+  const calls = message.tool_trace?.filter((step) => step.tool === "predict_delay") ?? [];
+  if (calls.length < 2) {
+    return message.prediction ? <PredictionCard prediction={message.prediction} compact /> : null;
+  }
+
+  return calls
+    .filter((step) => step.status === "ok")
+    .map((step) => {
+      const { airline, origin_airport, destination_airport, flight_date, scheduled_departure } =
+        step.arguments;
+      return (
+        <PredictionCard
+          key={step.step}
+          prediction={step.result as PredictResponse}
+          routeLabel={`${airline} ${origin_airport} → ${destination_airport} · ${flight_date} ${scheduled_departure}`}
+          compact
+        />
+      );
+    });
+}
 
 interface ChatPanelProps {
   queuedPrompt: string | null;
@@ -228,7 +250,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
               <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
 
               {/* Inline Prediction Card */}
-              {msg.prediction && <PredictionCard prediction={msg.prediction} compact />}
+              <ChatPredictions message={msg} />
 
               {/* Clickable Source Chips */}
               {msg.sources && msg.sources.length > 0 && (

@@ -52,7 +52,7 @@ services:
 
   doc-ingest:
     build: ./llm
-    image: gatewise-integration-llm
+    image: ${COMPOSE_PROJECT_NAME}-llm
     depends_on:
       qdrant:
         condition: service_healthy
@@ -226,7 +226,7 @@ services:
       - caddy_config:/config
 
   chat:
-    image: gatewise-integration-llm
+    image: ${COMPOSE_PROJECT_NAME}-llm
     profiles: ["cli"]
     command: ["python", "-m", "llm.cli"]
     stdin_open: true
