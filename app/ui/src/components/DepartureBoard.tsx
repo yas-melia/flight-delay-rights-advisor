@@ -67,12 +67,23 @@ export interface BoardStats {
   source: string;
 }
 
+export interface ActiveRoute {
+  origin: string;
+  destination: string;
+  flightCode: string;
+}
+
 interface DepartureBoardProps {
   onAskAboutFlight: (prompt: string) => void;
   onStatsChange?: (stats: BoardStats) => void;
+  onActiveRouteChange?: (route: ActiveRoute) => void;
 }
 
-export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoardProps) {
+export function DepartureBoard({
+  onAskAboutFlight,
+  onStatsChange,
+  onActiveRouteChange,
+}: DepartureBoardProps) {
   const [departures, setDepartures] = useState<DepartureItem[]>([]);
   const [source, setSource] = useState<string>("");
   const [originFilter, setOriginFilter] = useState<string>("");
@@ -105,6 +116,15 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
         const data = await fetchDepartures(validOrigin, BOARD_LIMIT, month);
         setDepartures(data.departures);
         setSource(data.source);
+
+        if (onActiveRouteChange && data.departures.length > 0) {
+          const top = data.departures[0];
+          onActiveRouteChange({
+            origin: top.origin_airport,
+            destination: top.destination_airport,
+            flightCode: top.flight_code,
+          });
+        }
 
         if (onStatsChange) {
           const count = data.departures.length;
@@ -140,7 +160,7 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
         setLoadingBoard(false);
       }
     },
-    [onStatsChange],
+    [onStatsChange, onActiveRouteChange],
   );
 
   useEffect(() => {
@@ -207,6 +227,13 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
         destination_airport: form.destination_airport.trim().toUpperCase(),
       });
       setPrediction(res);
+      if (onActiveRouteChange) {
+        onActiveRouteChange({
+          origin: form.origin_airport.trim().toUpperCase(),
+          destination: form.destination_airport.trim().toUpperCase(),
+          flightCode: form.airline.trim().toUpperCase(),
+        });
+      }
     } catch (err) {
       setPrediction(null);
       if (err instanceof GatewiseApiError) {
@@ -233,6 +260,13 @@ export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoa
       label: item.label,
       model_version: item.model_version,
     });
+    if (onActiveRouteChange) {
+      onActiveRouteChange({
+        origin: item.origin_airport,
+        destination: item.destination_airport,
+        flightCode: item.flight_code,
+      });
+    }
     setPredictError(null);
   }
 

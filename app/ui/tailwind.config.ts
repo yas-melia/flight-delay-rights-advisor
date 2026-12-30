@@ -30,11 +30,11 @@ const config: Config = {
           "100%": { transform: "translateX(-50%)" },
         },
         "fly-across": {
-          "0%": { transform: "translateX(-10%) translateY(6px) rotate(-6deg)", opacity: "0" },
-          "15%": { opacity: "1" },
-          "50%": { transform: "translateX(45%) translateY(-8px) rotate(0deg)", opacity: "1" },
-          "85%": { opacity: "1" },
-          "100%": { transform: "translateX(100%) translateY(6px) rotate(6deg)", opacity: "0" },
+          "0%": { left: "0%", transform: "translateY(3px) scale(0.9)", opacity: "0" },
+          "10%": { opacity: "1" },
+          "50%": { left: "50%", transform: "translateY(-6px) scale(1.05)", opacity: "1" },
+          "90%": { opacity: "1" },
+          "100%": { left: "calc(100% - 18px)", transform: "translateY(3px) scale(0.9)", opacity: "0" },
         },
         "pulse-glow": {
           "0%, 100%": { opacity: "0.55", transform: "scale(1)" },

@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { Plane, ShieldCheck } from "lucide-react";
 import { ChatPanel } from "@/components/ChatPanel";
-import { type BoardStats, DepartureBoard } from "@/components/DepartureBoard";
+import { type ActiveRoute, type BoardStats, DepartureBoard } from "@/components/DepartureBoard";
 import { FlightHeroBanner } from "@/components/FlightHeroBanner";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -22,8 +22,18 @@ export default function HomePage() {
     source: "",
   });
 
+  const [activeRoute, setActiveRoute] = useState<ActiveRoute>({
+    origin: "JFK",
+    destination: "LAX",
+    flightCode: "AA 105",
+  });
+
   const handleStatsChange = useCallback((next: BoardStats) => {
     setStats(next);
+  }, []);
+
+  const handleActiveRouteChange = useCallback((next: ActiveRoute) => {
+    setActiveRoute(next);
   }, []);
 
   return (
@@ -61,6 +71,9 @@ export default function HomePage() {
       {/* Live Flight Ops Hero Banner + Ticker */}
       <FlightHeroBanner
         activeOrigin={stats.activeOrigin}
+        routeOrigin={activeRoute.origin}
+        routeDestination={activeRoute.destination}
+        routeFlightCode={activeRoute.flightCode}
         monthLabel={stats.monthLabel}
         totalFlights={stats.totalFlights}
         totalRoutes={stats.totalRoutes}
@@ -80,6 +93,7 @@ export default function HomePage() {
           <DepartureBoard
             onAskAboutFlight={(prompt) => setQueuedPrompt(prompt)}
             onStatsChange={handleStatsChange}
+            onActiveRouteChange={handleActiveRouteChange}
           />
         </div>
         <div

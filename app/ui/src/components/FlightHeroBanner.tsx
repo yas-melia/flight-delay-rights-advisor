@@ -7,6 +7,9 @@ import type { HealthResponse } from "@/lib/types";
 
 interface FlightHeroBannerProps {
   activeOrigin: string;
+  routeOrigin: string;
+  routeDestination: string;
+  routeFlightCode: string;
   monthLabel: string;
   totalFlights: number | null;
   totalRoutes: number | null;
@@ -27,6 +30,9 @@ const TICKER_ITEMS = [
 
 export function FlightHeroBanner({
   activeOrigin,
+  routeOrigin,
+  routeDestination,
+  routeFlightCode,
   monthLabel,
   totalFlights,
   totalRoutes,
@@ -78,24 +84,31 @@ export function FlightHeroBanner({
       <div className="relative p-4 sm:p-5">
         {/* Top row: Animated flight corridor + Live clock */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+          <div className="flex flex-1 items-center gap-3 min-w-[260px]">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               <Radar className="h-3.5 w-3.5 animate-spin" style={{ animationDuration: "6s" }} />
               Flight Ops Live
             </span>
-            <div className="hidden items-center gap-2 font-mono text-xs sm:flex">
-              <span className="font-bold text-slate-800 dark:text-white">
-                {activeOrigin || "JFK"}
+            <div className="hidden flex-1 max-w-md items-center gap-2.5 font-mono text-xs sm:flex">
+              <span className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-white">
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
+                {routeOrigin || "JFK"}
               </span>
-              <div className="relative h-6 w-36 overflow-hidden">
-                <div className="absolute top-1/2 h-px w-full -translate-y-1/2 border-t border-dashed border-amber-500/60 dark:border-amber-400/50" />
-                <div className="absolute inset-y-0 left-0 flex items-center animate-fly-across">
-                  <Plane className="h-4 w-4 text-amber-500 dark:text-amber-400" />
+              <div className="relative h-7 flex-1 overflow-hidden">
+                <div className="absolute top-1/2 h-px w-full -translate-y-1/2 border-t-2 border-dashed border-amber-500/50 dark:border-amber-400/45" />
+                <div className="absolute top-1/2 -translate-y-1/2 animate-fly-across">
+                  <Plane className="h-4 w-4 rotate-45 text-amber-500 drop-shadow dark:text-amber-400" />
                 </div>
               </div>
-              <span className="font-bold text-slate-800 dark:text-white">
-                {activeOrigin ? "US" : "LAX"}
+              <span className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-white">
+                {routeDestination || "LAX"}
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
               </span>
+              {routeFlightCode && (
+                <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {routeFlightCode}
+                </span>
+              )}
             </div>
           </div>
 
