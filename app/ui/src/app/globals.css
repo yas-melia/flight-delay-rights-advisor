@@ -1,8 +1,47 @@
+@import "leaflet/dist/leaflet.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #0b1120;
-  color: #e2e8f0;
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(251, 191, 36, 0.16), transparent 34%),
+      radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.16), transparent 36%),
+      radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.09), transparent 40%),
+      radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+    background-size: auto, auto, auto, 24px 24px;
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    @apply bg-[#070d1a] text-slate-100;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.11), transparent 36%),
+      radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.13), transparent 38%),
+      radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.08), transparent 42%),
+      radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+    background-size: auto, auto, auto, 24px 24px;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.65);
 }
