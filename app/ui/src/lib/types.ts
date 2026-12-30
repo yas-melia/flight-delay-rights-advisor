@@ -62,6 +62,18 @@ export interface DeparturesResponse {
   source: string;
 }
 
+export interface ServiceCheck {
+  status: string;
+  detail?: string | null;
+}
+
+export interface HealthResponse {
+  status: string;
+  service: string;
+  version: string;
+  checks: Record<string, ServiceCheck>;
+}
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";

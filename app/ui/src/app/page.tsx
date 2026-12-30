@@ -1,18 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Plane, ShieldCheck } from "lucide-react";
 import { ChatPanel } from "@/components/ChatPanel";
-import { DepartureBoard } from "@/components/DepartureBoard";
+import { type BoardStats, DepartureBoard } from "@/components/DepartureBoard";
+import { FlightHeroBanner } from "@/components/FlightHeroBanner";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function HomePage() {
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
+  const [stats, setStats] = useState<BoardStats>({
+    count: 0,
+    avgRiskPct: null,
+    highRiskCount: 0,
+    source: "",
+  });
+
+  const handleStatsChange = useCallback((next: BoardStats) => {
+    setStats(next);
+  }, []);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
       {/* Top bar */}
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 pb-4 transition-colors dark:border-slate-800 animate-fade-in-up">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 pb-4 transition-colors dark:border-slate-800 animate-fade-in-up">
         <div className="flex items-center gap-3">
           <div className="group flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/25 transition-transform duration-300 hover:scale-105">
             <Plane className="h-5 w-5 animate-float-slow transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -41,17 +52,28 @@ export default function HomePage() {
         </div>
       </header>
 
+      {/* Live Flight Ops Hero Banner + Ticker */}
+      <FlightHeroBanner
+        flightCount={stats.count}
+        avgRiskPct={stats.avgRiskPct}
+        highRiskCount={stats.highRiskCount}
+        dataSource={stats.source}
+      />
+
       {/* Main grid: Departure Board + Predictor on left, Chat on right */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div
           className="lg:col-span-5 animate-fade-in-up"
-          style={{ animationDelay: "60ms" }}
+          style={{ animationDelay: "80ms" }}
         >
-          <DepartureBoard onAskAboutFlight={(prompt) => setQueuedPrompt(prompt)} />
+          <DepartureBoard
+            onAskAboutFlight={(prompt) => setQueuedPrompt(prompt)}
+            onStatsChange={handleStatsChange}
+          />
         </div>
         <div
           className="lg:col-span-7 animate-fade-in-up"
-          style={{ animationDelay: "120ms" }}
+          style={{ animationDelay: "140ms" }}
         >
           <ChatPanel
             queuedPrompt={queuedPrompt}

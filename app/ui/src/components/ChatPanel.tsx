@@ -9,6 +9,7 @@ import {
   ChevronUp,
   RotateCcw,
   Send,
+  Sparkles,
   User,
   Wrench,
 } from "lucide-react";
@@ -22,6 +23,25 @@ const STARTER_PROMPTS = [
   "Bandingkan peluang delay AA JFK ke LAX tanggal 2015-12-23 jam 08:30 vs 17:30",
   "Apa hak penumpang jika penerbangan dari Paris ke Jakarta ditunda 4 jam menurut EU 261?",
   "Jika penerbangan domestik AS saya dibatalkan maskapai, apakah saya berhak refund penuh?",
+];
+
+const QUICK_CHIPS = [
+  {
+    label: "✈ Cek Delay JFK→LAX",
+    prompt: "Penerbangan AA dari JFK ke LAX tanggal 2015-12-23 jam 17:30, berapa peluang delay-nya?",
+  },
+  {
+    label: "⏱ Bandingkan Pagi vs Sore",
+    prompt: "Bandingkan peluang delay AA JFK ke LAX tanggal 2015-12-23 jam 08:30 vs 17:30",
+  },
+  {
+    label: "🇪🇺 Hak EU 261 (4 jam)",
+    prompt: "Apa hak penumpang jika penerbangan dari Paris ke Jakarta ditunda 4 jam menurut EU 261?",
+  },
+  {
+    label: "🇺🇸 Refund US DOT",
+    prompt: "Jika penerbangan domestik AS saya dibatalkan maskapai, apakah saya berhak refund penuh?",
+  },
 ];
 
 interface ChatPanelProps {
@@ -121,17 +141,23 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
   }
 
   return (
-    <section className="flex h-[680px] flex-col rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75">
+    <section className="flex h-[710px] flex-col rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-200/90 px-4 py-3 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:bg-amber-400/15 dark:text-amber-400">
-            <Bot className="h-4 w-4" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400/25 to-sky-400/20 text-amber-600 dark:text-amber-400">
+            <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-              Gatewise Advisor Chat
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                Gatewise Advisor Chat
+              </h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Online
+              </span>
+            </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Tool calling: prediksi delay MLflow &amp; hak penumpang bersumber (US DOT / EU 261)
             </p>
@@ -151,8 +177,8 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
         {/* Empty state */}
         {messages.length === 0 && !loading && (
           <div className="flex h-full flex-col items-center justify-center text-center animate-fade-in-up">
-            <div className="max-w-md rounded-2xl border border-slate-200 bg-slate-50/90 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:bg-amber-400/15 dark:text-amber-400">
+            <div className="max-w-md rounded-2xl border border-slate-200 bg-slate-50/90 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950/65">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/25 to-sky-400/20 text-amber-600 dark:text-amber-400">
                 <Bot className="h-6 w-6 animate-float-slow" />
               </div>
               <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
@@ -169,7 +195,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
                     type="button"
                     onClick={() => void sendMessage(prompt)}
                     style={{ animationDelay: `${idx * 55}ms` }}
-                    className="animate-fade-in-up rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/60 hover:bg-amber-50/50 hover:shadow active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:bg-slate-800"
+                    className="animate-fade-in-up rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/60 hover:bg-amber-50/60 hover:shadow active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:bg-slate-800"
                   >
                     {prompt}
                   </button>
@@ -319,15 +345,32 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
         <div ref={bottomRef} />
       </div>
 
-      {/* Input bar */}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void sendMessage(input);
-        }}
-        className="border-t border-slate-200/90 p-3 dark:border-slate-800"
-      >
-        <div className="flex gap-2">
+      {/* Quick Action Bar + Input */}
+      <div className="border-t border-slate-200/90 p-3 dark:border-slate-800">
+        <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <Sparkles className="h-3 w-3 text-amber-500" /> Cepat:
+          </span>
+          {QUICK_CHIPS.map((chip) => (
+            <button
+              key={chip.label}
+              type="button"
+              disabled={loading}
+              onClick={() => void sendMessage(chip.prompt)}
+              className="rounded-full border border-slate-200 bg-slate-100/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-amber-400 hover:bg-amber-50 active:scale-95 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-slate-800"
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void sendMessage(input);
+          }}
+          className="flex gap-2"
+        >
           <input
             type="text"
             value={input}
@@ -335,7 +378,7 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
             placeholder="Tanyakan risiko delay atau hak penumpang Anda..."
             maxLength={1000}
             disabled={loading}
-            className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-amber-400"
+            className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-400/25 focus:outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-amber-400"
           />
           <button
             type="submit"
@@ -344,8 +387,8 @@ export function ChatPanel({ queuedPrompt, onConsumeQueuedPrompt }: ChatPanelProp
           >
             <Send className="h-4 w-4" /> Kirim
           </button>
-        </div>
-      </form>
+        </form>
+      </div>
 
       <SourceModal source={activeSource} onClose={() => setActiveSource(null)} />
     </section>

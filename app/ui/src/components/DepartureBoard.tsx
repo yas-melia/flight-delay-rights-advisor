@@ -9,12 +9,21 @@ import { PredictionCard } from "./PredictionCard";
 const AIRLINES = [
   "AA", "AS", "B6", "DL", "EV", "F9", "HA", "MQ", "NK", "OO", "UA", "US", "VX", "WN",
 ];
+const QUICK_ORIGINS = ["ALL", "JFK", "ATL", "ORD", "DEN", "LAX", "SEA"];
+
+export interface BoardStats {
+  count: number;
+  avgRiskPct: number | null;
+  highRiskCount: number;
+  source: string;
+}
 
 interface DepartureBoardProps {
   onAskAboutFlight: (prompt: string) => void;
+  onStatsChange?: (stats: BoardStats) => void;
 }
 
-export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
+export function DepartureBoard({ onAskAboutFlight, onStatsChange }: DepartureBoardProps) {
   const [departures, setDepartures] = useState<DepartureItem[]>([]);
   const [source, setSource] = useState<string>("");
   const [originFilter, setOriginFilter] = useState<string>("");
@@ -34,24 +43,39 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
   const [predictError, setPredictError] = useState<string | null>(null);
   const [prediction, setPrediction] = useState<PredictResponse | null>(null);
 
-  const loadBoard = useCallback(async (origin?: string) => {
-    setLoadingBoard(true);
-    setBoardError(null);
-    try {
-      const cleaned = origin?.trim().toUpperCase();
-      const data = await fetchDepartures(cleaned && cleaned.length === 3 ? cleaned : undefined);
-      setDepartures(data.departures);
-      setSource(data.source);
-    } catch (err) {
-      if (err instanceof GatewiseApiError) {
-        setBoardError(`[${err.errorCode}] ${err.message}`);
-      } else {
-        setBoardError("Gagal memuat papan keberangkatan. Pastikan backend API aktif.");
+  const loadBoard = useCallback(
+    async (origin?: string) => {
+      setLoadingBoard(true);
+      setBoardError(null);
+      try {
+        const cleaned = origin?.trim().toUpperCase();
+        const data = await fetchDepartures(cleaned && cleaned.length === 3 ? cleaned : undefined);
+        setDepartures(data.departures);
+        setSource(data.source);
+
+        if (onStatsChange) {
+          const count = data.departures.length;
+          const avgRiskPct =
+            count > 0
+              ? Math.round(
+                  (data.departures.reduce((sum, item) => sum + item.probability, 0) / count) * 100,
+                )
+              : null;
+          const highRiskCount = data.departures.filter((i) => i.probability >= 0.5).length;
+          onStatsChange({ count, avgRiskPct, highRiskCount, source: data.source });
+        }
+      } catch (err) {
+        if (err instanceof GatewiseApiError) {
+          setBoardError(`[${err.errorCode}] ${err.message}`);
+        } else {
+          setBoardError("Gagal memuat papan keberangkatan. Pastikan backend API aktif.");
+        }
+      } finally {
+        setLoadingBoard(false);
       }
-    } finally {
-      setLoadingBoard(false);
-    }
-  }, []);
+    },
+    [onStatsChange],
+  );
 
   useEffect(() => {
     void loadBoard();
@@ -98,12 +122,22 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
     setPredictError(null);
   }
 
+  function handleQuickOrigin(code: string) {
+    const next = code === "ALL" ? "" : code;
+    setOriginFilter(next);
+    void loadBoard(next);
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {/* Departure Board */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
+            </span>
             <PlaneTakeoff className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               Departure Board · Delay Risk
@@ -135,6 +169,27 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
               Refresh
             </button>
           </div>
+        </div>
+
+        {/* Quick Airport Filter Chips */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {QUICK_ORIGINS.map((code) => {
+            const active = (code === "ALL" && !originFilter) || originFilter === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                onClick={() => handleQuickOrigin(code)}
+                className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-all active:scale-95 ${
+                  active
+                    ? "bg-amber-400 text-slate-950 shadow-sm"
+                    : "border border-slate-200 bg-slate-100/80 text-slate-600 hover:border-amber-400/60 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400 dark:hover:text-white"
+                }`}
+              >
+                {code}
+              </button>
+            );
+          })}
         </div>
 
         {/* Loading state */}
@@ -170,7 +225,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
             <span className="font-mono font-semibold text-amber-600 dark:text-amber-300">
               {originFilter || "-"}
             </span>
-            . Kosongkan filter untuk melihat semua rute.
+            . Klik <strong>ALL</strong> untuk melihat semua rute.
           </div>
         )}
 
@@ -205,7 +260,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                       style={{ animationDelay: `${idx * 40}ms` }}
                       className={`animate-fade-in-up cursor-pointer transition-all duration-150 ${
                         isSelected
-                          ? "bg-amber-500/10 dark:bg-amber-400/10"
+                          ? "bg-amber-500/15 dark:bg-amber-400/15"
                           : "hover:bg-slate-100/90 dark:hover:bg-slate-800/60"
                       }`}
                       title="Klik untuk memuat ke panel prediksi"
@@ -213,8 +268,13 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                       <td className="py-2.5 pr-2 font-medium text-amber-700 dark:text-amber-200">
                         {item.scheduled_departure}
                       </td>
-                      <td className="py-2.5 pr-2 font-semibold text-slate-900 dark:text-white">
-                        {item.flight_code}
+                      <td className="py-2.5 pr-2">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
+                          <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] text-slate-700 dark:bg-slate-800 dark:text-amber-300">
+                            {item.airline}
+                          </span>
+                          {item.flight_code.replace(`${item.airline} `, "")}
+                        </span>
                       </td>
                       <td className="py-2.5 pr-2 text-slate-600 dark:text-slate-300">
                         {item.origin_airport} &rarr; {item.destination_airport}
@@ -224,7 +284,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
                       </td>
                       <td className="py-2.5 text-right">
                         <span
-                          className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-transform hover:scale-105 ${badge}`}
+                          className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-transform hover:scale-110 ${badge}`}
                         >
                           {pct}%
                         </span>
@@ -243,7 +303,7 @@ export function DepartureBoard({ onAskAboutFlight }: DepartureBoardProps) {
       </section>
 
       {/* Quick Delay Predictor Panel */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">
             Cek Prediksi Delay

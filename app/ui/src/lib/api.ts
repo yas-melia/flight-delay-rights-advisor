@@ -2,6 +2,7 @@ import type {
   ApiErrorBody,
   ChatResponse,
   DeparturesResponse,
+  HealthResponse,
   PredictRequest,
   PredictResponse,
 } from "./types";
@@ -64,6 +65,13 @@ export async function postChat(sessionId: string, message: string): Promise<Chat
 export async function fetchDepartures(origin?: string): Promise<DeparturesResponse> {
   const qs = origin ? `?origin=${encodeURIComponent(origin)}` : "";
   return requestJson<DeparturesResponse>(`/departures${qs}`, {
+    method: "GET",
+    cache: "no-store",
+  });
+}
+
+export async function fetchHealth(): Promise<HealthResponse> {
+  return requestJson<HealthResponse>("/health", {
     method: "GET",
     cache: "no-store",
   });
