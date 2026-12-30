@@ -77,12 +77,16 @@ interface DepartureBoardProps {
   onAskAboutFlight: (prompt: string) => void;
   onStatsChange?: (stats: BoardStats) => void;
   onActiveRouteChange?: (route: ActiveRoute) => void;
+  onDeparturesChange?: (items: DepartureItem[]) => void;
+  externalSelectedFlight?: DepartureItem | null;
 }
 
 export function DepartureBoard({
   onAskAboutFlight,
   onStatsChange,
   onActiveRouteChange,
+  onDeparturesChange,
+  externalSelectedFlight,
 }: DepartureBoardProps) {
   const [departures, setDepartures] = useState<DepartureItem[]>([]);
   const [source, setSource] = useState<string>("");
@@ -116,6 +120,7 @@ export function DepartureBoard({
         const data = await fetchDepartures(validOrigin, BOARD_LIMIT, month);
         setDepartures(data.departures);
         setSource(data.source);
+        onDeparturesChange?.(data.departures);
 
         if (onActiveRouteChange && data.departures.length > 0) {
           const top = data.departures[0];
@@ -160,12 +165,19 @@ export function DepartureBoard({
         setLoadingBoard(false);
       }
     },
-    [onStatsChange, onActiveRouteChange],
+    [onStatsChange, onActiveRouteChange, onDeparturesChange],
   );
 
   useEffect(() => {
     void loadBoard("", 2);
   }, [loadBoard]);
+
+  useEffect(() => {
+    if (externalSelectedFlight) {
+      handleSelectFlight(externalSelectedFlight);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalSelectedFlight]);
 
   const sortedDepartures = useMemo(() => {
     const copy = [...departures];

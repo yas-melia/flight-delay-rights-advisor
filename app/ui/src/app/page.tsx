@@ -5,7 +5,9 @@ import { Plane, ShieldCheck } from "lucide-react";
 import { ChatPanel } from "@/components/ChatPanel";
 import { type ActiveRoute, type BoardStats, DepartureBoard } from "@/components/DepartureBoard";
 import { FlightHeroBanner } from "@/components/FlightHeroBanner";
+import { FlightRouteMap } from "@/components/FlightRouteMap";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import type { DepartureItem } from "@/lib/types";
 
 export default function HomePage() {
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
@@ -27,6 +29,8 @@ export default function HomePage() {
     destination: "LAX",
     flightCode: "AA 105",
   });
+  const [boardDepartures, setBoardDepartures] = useState<DepartureItem[]>([]);
+  const [mapSelectedFlight, setMapSelectedFlight] = useState<DepartureItem | null>(null);
 
   const handleStatsChange = useCallback((next: BoardStats) => {
     setStats(next);
@@ -34,6 +38,10 @@ export default function HomePage() {
 
   const handleActiveRouteChange = useCallback((next: ActiveRoute) => {
     setActiveRoute(next);
+  }, []);
+
+  const handleDeparturesChange = useCallback((items: DepartureItem[]) => {
+    setBoardDepartures(items);
   }, []);
 
   return (
@@ -84,6 +92,14 @@ export default function HomePage() {
         dataSource={stats.source}
       />
 
+      {/* Interactive US Flight Corridor Radar Map */}
+      <FlightRouteMap
+        departures={boardDepartures}
+        activeOrigin={activeRoute.origin}
+        activeDestination={activeRoute.destination}
+        onSelectFlight={(item) => setMapSelectedFlight(item)}
+      />
+
       {/* Main grid: Departure Board + Predictor on left, Chat on right */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div
@@ -94,6 +110,8 @@ export default function HomePage() {
             onAskAboutFlight={(prompt) => setQueuedPrompt(prompt)}
             onStatsChange={handleStatsChange}
             onActiveRouteChange={handleActiveRouteChange}
+            onDeparturesChange={handleDeparturesChange}
+            externalSelectedFlight={mapSelectedFlight}
           />
         </div>
         <div
