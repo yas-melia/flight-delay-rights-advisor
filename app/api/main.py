@@ -34,6 +34,7 @@ app = FastAPI(
         "API prediksi keterlambatan keberangkatan (>= 15 menit) dan chatbot hak penumpang "
         "(US DOT & EU 261/2004)."
     ),
+    root_path=config.API_ROOT_PATH,
 )
 
 app.add_middleware(
@@ -148,8 +149,9 @@ def chat(payload: ChatRequest, request: Request) -> ChatResponse:
 def departures(
     request: Request,
     origin: str | None = Query(default=None, min_length=3, max_length=3),
-    limit: int = Query(default=8, ge=1, le=20),
+    limit: int = Query(default=10, ge=1, le=20),
+    month: int = Query(default=2, ge=0, le=12, description="0=Semua 2015, 1-12=Jan-Des"),
 ) -> DeparturesResponse:
     """Daftar penerbangan untuk Departure Board Gatewise dengan risiko delay."""
     _enforce_rate_limit(general_limiter, request)
-    return services.get_departures(origin=origin, limit=limit)
+    return services.get_departures(origin=origin, limit=limit, month=month)
