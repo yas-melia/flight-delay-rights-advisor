@@ -53,6 +53,11 @@ Urutan start otomatis di `docker-compose.yml`:
 - **API / Swagger**: http://localhost:8001/docs
 - **Health check**: http://localhost:8001/health
 
+### Akses Publik (Live Production)
+- **Web UI**: https://gatewise.spatialbase.id
+- **API / Swagger UI**: https://gatewise.spatialbase.id/api/docs
+- **Health check**: https://gatewise.spatialbase.id/health
+
 ---
 
 ## 3. Deploy ke VM Cloud Publik (HTTPS Otomatis via Caddy)
